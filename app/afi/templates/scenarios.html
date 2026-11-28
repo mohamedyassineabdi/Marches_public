@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Scénarios de la Direction Générale</h1>
+<p class="doux">Projections documentées : chaque scénario affiche ses hypothèses et leur origine. Les durées non réglementaires sont des hypothèses modifiables, jamais des délais légaux. Aucun scénario ne modifie les données.</p>
+{% if resultat %}<div class="carte"><h2>{{ resultat.titre }}</h2><p class="doux">{{ resultat.cree_par }}, {{ resultat.cree_le }}</p>
+<p><b>{{ resultat.resultat.conclusion }}</b></p>
+<h3>Hypothèses</h3><table><tr><th>Hypothèse</th><th>Valeur</th><th>Origine</th></tr>
+{% for h in resultat.resultat.hypotheses %}<tr><td>{{ h.libelle }}</td><td>{{ h.valeur }}</td><td class="doux">{{ h.origine }}</td></tr>{% endfor %}</table>
+<h3>Calcul</h3><ul class="etapes">{% for e in resultat.resultat.etapes %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+
+<div class="grille2">
+<div class="carte"><h3>Retard sur une procédure en cours</h3>
+<form method="post" class="champs"><input type="hidden" name="type" value="retard_procedure">
+<div class="large"><label>Procédure</label><select name="procedure_id">{% for p in procedures %}<option value="{{ p.id }}">{{ p.reference or '' }} · {{ p.objet[:70] }}</option>{% endfor %}</select></div>
+<div><label>Retard supposé (jours)</label><input type="text" name="jours" value="0"></div>
+{% for k, lib, v, src in HYP if k != 'preparation' and k != 'publicite' %}<div><label>{{ lib }} (jours) <span class="doux">{{ src }}</span></label><input type="text" name="h_{{ k }}" value="{{ v }}"></div>{% endfor %}
+<div><button>Projeter</button></div></form>
+<p class="doux">Résultat : date de signature projetée et marge avant l'expiration de la validité des offres.</p></div>
+
+<div class="carte"><h3>Glissement d'un marché</h3>
+<form method="post" class="champs"><input type="hidden" name="type" value="glissement_marche">
+<div class="large"><label>Marché</label><select name="marche_id">{% for m in marches %}<option value="{{ m.id }}" {{ 'selected' if request.query_params.get('marche') == m.id|string }}>{{ m.reference }} · {{ m.objet[:70] }}</option>{% else %}<option value="">(aucun marché saisi)</option>{% endfor %}</select></div>
+<div><label>Glissement supposé (jours)</label><input type="text" name="jours" value="30"></div><div><button>Projeter</button></div></form>
+<p class="doux">Résultat : retard total et pénalités exposées (art. 171, plafond de la fiche marché).</p></div>
+
+<div class="carte"><h3>Relance après infructuosité</h3>
+<form method="post" class="champs"><input type="hidden" name="type" value="relance">
+<div class="large"><label>Procédure (optionnel)</label><select name="procedure_id"><option value="">(aucune)</option>{% for p in procedures %}<option value="{{ p.id }}">{{ p.reference or '' }} · {{ p.objet[:70] }}</option>{% endfor %}</select></div>
+<div><label>Départ de la relance</label><input type="date" name="depart"></div>
+{% for k, lib, v, src in HYP %}<div><label>{{ lib }} (jours) <span class="doux">{{ src }}</span></label><input type="text" name="h_{{ k }}" value="{{ v }}"></div>{% endfor %}
+<div><button>Projeter</button></div></form></div>
+</div>
+
+<h2>Scénarios enregistrés</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Scénario</th><th>Par</th></tr>
+{% for s in liste %}<tr><td>{{ s.cree_le }}</td><td><a href="/scenarios?sid={{ s.id }}">{{ s.titre }}</a></td><td>{{ s.cree_par }}</td></tr>
+{% else %}<tr><td colspan="3" class="doux">Aucun scénario.</td></tr>{% endfor %}</table></div>
+{% endblock %}

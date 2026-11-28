@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import table_echeances %}
+{% block contenu %}
+<h1>Historique</h1>
+<p class="doux">Situation à une date passée, recalculs d'échéances, modifications des règles et validations humaines. Le journal complet est dans la page <a href="/journal">Journal</a>.</p>
+<div class="carte"><form method="get" class="filtres"><div><label>Reconstituer la situation au</label><input type="date" name="date" value="{{ date }}"></div><div><button>Afficher</button></div></form>
+<p class="doux">Les faits datés après cette date sont ignorés ; les règles utilisées sont les règles actuelles (leurs modifications passées sont listées plus bas). Pour les marchés, les décomptes et ordres de service sont filtrés sur leur date de départ.</p></div>
+{% if situation %}
+<h2>Alertes au {{ fr(situation.date) }} ({{ situation.alertes|length }})</h2>
+{{ table_echeances(situation.alertes, fr, CATEGORIES, avec_objet=True) }}
+<details><summary>Toutes les échéances calculées à cette date ({{ situation.echeances|length }})</summary>{{ table_echeances(situation.echeances, fr, CATEGORIES, avec_objet=True) }}</details>
+{% endif %}
+<h2>Recalculs d'échéances</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Objet</th><th>Échéance</th><th>Ancienne</th><th>Nouvelle</th><th>Motif</th><th>Par</th></tr>
+{% for h in echeances_hist %}<tr><td>{{ h.date }}</td><td><a href="/{{ 'procedures' if h.objet == 'procedure' else 'marches' }}/{{ h.objet_id }}">{{ h.objet }} {{ h.objet_id }}</a></td><td>{{ h.code }}</td>
+<td>{{ fr(h.ancienne) }}</td><td>{{ fr(h.nouvelle) }}</td><td>{{ h.motif }}</td><td>{{ h.utilisateur }}</td></tr>
+{% else %}<tr><td colspan="7" class="doux">Aucun recalcul enregistré.</td></tr>{% endfor %}</table></div>
+<h2>Modifications des règles</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Règle</th><th>Par</th><th>Motif</th><th>Avant / après</th></tr>
+{% for h in regles_hist %}<tr><td>{{ h.date }}</td><td>{{ h.code }}</td><td>{{ h.utilisateur }}</td><td>{{ h.motif }}</td>
+<td><details><summary>voir</summary><div class="passage">{{ h.avant }}</div><div class="passage">{{ h.apres }}</div></details></td></tr>
+{% else %}<tr><td colspan="5" class="doux">Aucune modification.</td></tr>{% endfor %}</table></div>
+<h2>Validations humaines</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Objet</th><th>Détails</th></tr>
+{% for j in validations %}<tr><td>{{ j.date }}</td><td>{{ j.utilisateur }}</td><td>{{ j.action }}</td><td>{{ j.objet }} {{ j.objet_id }}</td><td class="doux">{{ j.details[:200] }}</td></tr>
+{% else %}<tr><td colspan="5" class="doux">Aucune validation.</td></tr>{% endfor %}</table></div>
+{% endblock %}

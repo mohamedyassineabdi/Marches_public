@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Rôles, droits et classification des données</h1>
+<p class="doux">Matrice appliquée par l'application. Le détail de la politique d'usage du modèle externe est dans <code>POLITIQUE_DONNEES.md</code>. À valider par l'AFI (point CONF-09).</p>
+<h2>Droits par rôle</h2>
+<div class="carte table-boite"><table><tr><th>Action</th>{% for k, v in ROLES.items() %}<th title="{{ v }}">{{ k }}</th>{% endfor %}</tr>
+{% for action, roles in DROITS.items() %}<tr><td>{{ action }}</td>{% for k in ROLES %}<td class="centre">{{ '✔' if k in roles else '' }}</td>{% endfor %}</tr>{% endfor %}</table>
+<p class="doux">{% for k, v in ROLES.items() %}<b>{{ k }}</b> : {{ v }}{{ ' · ' if not loop.last }}{% endfor %}</p></div>
+<h2>Classification des données</h2>
+<div class="carte table-boite"><table><tr><th>Données</th><th>Classe</th><th>Accès</th><th>Mesures</th></tr>
+{% for d, c, a, m in CLASSIFICATION %}<tr><td>{{ d }}</td><td><b>{{ c }}</b></td><td>{{ a }}</td><td class="doux">{{ m }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

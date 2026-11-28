@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Relecture des transcriptions</h1>
+<p class="doux">Documents dont le texte vient de la reconnaissance de caractères. Priorité : pages transcrites par Tesseract (qualité moindre), puis textes de rang élevé (décrets, CCAG, circulaires). Ouvrir le document, comparer avec l'original (lien « source »), puis marquer les pages relues dans la fiche du document.</p>
+<div class="carte table-boite"><table><tr><th>Document</th><th>Nature</th><th class="num">Pages OCR</th><th class="num">dont Tesseract</th><th class="num">Relues</th><th>État</th></tr>
+{% for d in docs %}<tr><td dir="auto"><a href="/referentiel/{{ d.id }}#relecture">{{ d.titre }}</a></td><td>{{ d.nature }}</td><td class="num">{{ d.pages_ocr }}</td>
+<td class="num">{% if d.pages_tess %}<span class="badge b-attention">{{ d.pages_tess }}</span>{% else %}0{% endif %}</td><td class="num">{{ d.relues }}</td>
+<td>{{ d.relecture or 'non relu' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

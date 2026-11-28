@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% from "macros.html" import etat %}
+{% block contenu %}
+{% set ind = {} %}{% for i in I.indicateurs %}{% set _ = ind.update({i.code: i}) %}{% endfor %}
+{% macro nombre(v) -%}
+{% if v is none %}—{% elif v is number and v > 9999 %}{{ '{:,.0f}'.format(v).replace(',', ' ') }}{% else %}{{ v }}{% endif %}
+{%- endmacro %}
+<div class="entete-page">
+  <div>
+    <p class="surtitre">{{ fr(aujourdhui) }}</p>
+    <h1>{{ t('Bonjour') }}{% if u.nom %}, {{ u.nom.split(' ')[0] }}{% endif %}</h1>
+    <p class="doux">Vue d’ensemble des appels d’offres, des alertes et du plan annuel.</p>
+  </div>
+</div>
+
+<div class="chiffres">
+  {% for code, ton in [('escalades', 'danger'), ('alertes', 'attention'), ('lancees', 'info'), ('attribue_montant', 'ok')] if ind.get(code) %}
+  {% set i = ind[code] %}
+  <a class="chiffre ton-{{ ton }}" href="{{ i.lien }}" title="{{ libelle(i.definition) }}">
+    <span class="chiffre-valeur nombre">{{ nombre(i.valeur) }}</span>
+    <span class="chiffre-lib">{{ libelle(i.libelle) }}</span>
+  </a>
+  {% endfor %}
+</div>
+
+<section class="carte priorites" aria-labelledby="titre-priorites">
+  <div class="carte-tete">
+    <h2 id="titre-priorites">{{ t('A traiter en priorite') }}</h2>
+    <a class="lien-discret" href="/alertes">{{ t('Alertes') }} ({{ ind.alertes.valeur if ind.get('alertes') else '' }}) →</a>
+  </div>
+  {% for e in critiques.elements %}
+  <a class="priorite" href="{{ e.lien }}">
+    <span class="priorite-rang">{{ loop.index }}</span>
+    <span class="priorite-corps">
+      {% set sans_ref = not e.reference or e.reference.startswith('(') %}
+      <span class="priorite-titre">{% if not sans_ref %}<b>{{ e.reference }}</b> {% endif %}<span dir="auto">{{ ((e.titre or '').replace(e.reference or '', '') if not sans_ref else e.titre or '')[:110] }}</span></span>
+      <span class="priorite-motif">{% if e.premier %}{{ etat(e.premier.etat) }} {{ libelle(e.premier.libelle) }} · échéance {{ e.premier.echeance }}{% if e.premier.jours %} <b class="nombre">(+{{ e.premier.jours }} j)</b>{% endif %}{% endif %}{% if e.motifs|length > 1 %} <span class="doux">· {{ e.motifs|length - 1 }} autre(s) alerte(s)</span>{% endif %}</span>
+    </span>
+    <span class="priorite-score" title="Score de criticité (méthode affichée dans l'assistant, outil « marchés critiques »)">{{ e.score }}</span>
+  </a>
+  {% else %}<p class="doux">Rien d'urgent{{ ' pour votre service' if alertes_dediees }} : aucune échéance dépassée.</p>{% endfor %}
+</section>
+
+<div class="grille2">
+  <section class="carte">
+    <div class="carte-tete"><h2>{{ t('Mes alertes') if alertes_dediees else t('Alertes') }}</h2><a class="lien-discret" href="/alertes">{{ t('Voir tout') }} →</a></div>
+    <div class="table-boite"><table class="cliquable compact">
+      {% for a in alertes %}
+      <tr><td>{{ etat(a.etat) }}</td><td><a href="{{ a.lien }}">{{ a.titre }}</a><div class="doux">{{ libelle(a.libelle) }} · {{ epure(a.source) }}{% if a.article %} · {{ epure(a.article) }}{% endif %}</div></td>
+          <td class="num">{{ fr(a.echeance) }}</td></tr>
+      {% else %}<tr><td class="doux">{{ 'Aucune échéance proche ou dépassée pour votre service.' if alertes_dediees else 'Aucune alerte.' }}</td></tr>{% endfor %}
+    </table></div>
+  </section>
+  <div>
+    <section class="carte">
+      <div class="carte-tete"><h2>{{ t('Procedures par etape') }}</h2><a class="lien-discret" href="/procedures">{{ t('Procedures') }} →</a></div>
+      {% set maxs = (I.statuts|map(attribute='nombre')|list + [1])|max %}
+      <div class="etapes-barres">
+        {% for s in I.statuts if s.nombre %}
+        <a class="etape-barre" href="{{ s.lien }}"><span class="etape-lib">{{ libelle(s.libelle) }}</span>
+          <span class="etape-piste"><span style="width:{{ (s.nombre / maxs * 100)|round }}%"></span></span><b class="nombre">{{ s.nombre }}</b></a>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="carte">
+      <div class="carte-tete"><h2>Plan contre réel</h2><span class="doux">lancements par mois</span></div>
+      {% set maxi = (chrono|map(attribute='prevu')|list + chrono|map(attribute='reel')|list + [1])|max %}
+      <div class="barres" role="img" aria-label="Lancements prévus au plan et lancements réels sur TUNEPS, par mois">
+        {% for c in chrono %}
+        <div class="col" title="{{ c.mois }} : prévu {{ c.prevu }}, réel {{ c.reel }}">
+          <div class="pile">
+            <span class="b p" style="height:{{ (c.prevu / maxi * 100)|round }}%"></span>
+            <span class="b r" style="height:{{ (c.reel / maxi * 100)|round }}%"></span>
+          </div>{{ c.mois[5:] }}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="legende doux"><span class="p"></span>annonce prévue au plan<span class="r"></span>insertion réelle sur TUNEPS</div>
+    </section>
+  </div>
+</div>
+
+<details class="section-repliable" open>
+  <summary><h2>{{ t('Tous les indicateurs') }}</h2></summary>
+  <div class="grille">
+  {% for i in I.indicateurs %}
+    <a class="tuile" href="{{ i.lien }}">
+      <div class="lib">{{ libelle(i.libelle) }}</div>
+      <div class="valeur">{{ nombre(i.valeur) }}</div>
+      <div class="def">{{ libelle(i.definition) }}</div>
+    </a>
+  {% endfor %}
+  </div>
+</details>
+
+<section class="carte">
+  <div class="carte-tete"><h2>{{ t('Projets') }}</h2><a class="lien-discret" href="/projets">Tous →</a></div>
+  <div class="table-boite"><table>
+    <tr><th>Zone / projet</th><th class="num">Lignes du plan</th><th class="num">Estimation (kDT)</th><th class="num">Attribué (DT TTC)</th></tr>
+    {% for p in projets %}<tr><td dir="auto">{{ p.nom }}</td><td class="num">{{ p.lignes_plan }}</td><td class="num">{{ '{:,.0f}'.format(p.estimation_kdt).replace(',', ' ') }}</td>
+      <td class="num">{{ '{:,.0f}'.format(p.attribue_ttc).replace(',', ' ') }}</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}

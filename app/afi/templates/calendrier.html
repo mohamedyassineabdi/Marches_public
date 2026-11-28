@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Calendrier des commissions et responsables</h1>
+<p class="doux">Séances, échéances des commissions, jours fériés et responsables habilités (DON-04).</p>
+<div class="grille2">
+<div class="carte"><h2>Échéances à venir</h2><table><tr><th>Date</th><th>Échéance</th><th>Objet</th></tr>
+{% for e in avis %}<tr><td>{{ fr(e.echeance) }}</td><td>{{ e.libelle }}<div class="doux">{{ e.article }}</div></td><td><a href="{{ e.lien }}">{{ e.titre[:60] }}</a></td></tr>
+{% else %}<tr><td colspan="3" class="doux">Aucune.</td></tr>{% endfor %}</table></div>
+<div class="carte"><h2>Jours fériés</h2><table>{% for f in feries %}<tr><td>{{ fr(f.date) }}</td><td>{{ f.libelle }}</td><td class="doux">{{ f.statut }}</td></tr>{% endfor %}</table></div>
+</div>
+<h2>Séances</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Commission</th><th>Procédure</th><th>Convocation</th><th>Présents</th><th>PV</th></tr>
+{% for s in seances %}<tr><td>{{ fr(s.date) }} {{ s.heure }}</td><td><a href="/commissions/{{ s.commission_id }}">{{ s.commission }}</a></td><td>{{ s.reference or '' }}</td>
+<td>{{ fr(s.convocation_le) }}</td><td>{{ s.membres_presents if s.membres_presents is not none else '' }} / {{ s.nb_membres if s.nb_membres is not none else '' }}</td><td>{{ s.pv }}</td></tr>
+{% else %}<tr><td colspan="6" class="doux">Aucune séance saisie.</td></tr>{% endfor %}</table></div>
+<div class="grille2">
+<div class="carte"><h2>Responsables habilités (comptes)</h2><table>{% for r in responsables %}<tr><td>{{ r.nom }}</td><td>{{ ROLES[r.role] }}</td><td class="doux">{{ r.direction }}</td></tr>{% endfor %}</table></div>
+<div class="carte"><h2>Membres des commissions</h2><table>{% for m in membres %}<tr><td>{{ m.nom }}</td><td>{{ m.qualite }}</td><td class="doux">{{ m.commission }}</td></tr>{% else %}<tr><td class="doux">Compositions non renseignées.</td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}

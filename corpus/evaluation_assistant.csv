@@ -1,0 +1,7 @@
+﻿id;langue;article;article_cite;modele;duree;erreur
+Q01;fr;5;True;gemini-3.5-flash;24.6;
+Q16;fr;54;True;gemini-3-flash-preview;15.2;
+Q31;ar;5;True;gemini-3-flash-preview;6.5;
+Q46;ar;72;False;gemini-3-flash-preview;12.2;
+Q61;tn;5;True;gemini-4-hydrogen;77.3;
+Q76;tn;76;False;gemini-4-hydrogen;114.5;

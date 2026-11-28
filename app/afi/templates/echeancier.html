@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "macros.html" import table_echeances %}
+{% block contenu %}
+<h1>Échéancier à venir <span class="doux">({{ echeances|length }})</span></h1>
+{{ table_echeances(echeances, fr, CATEGORIES, True) }}
+{% endblock %}

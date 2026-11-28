@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Commissions</h1>
+<p class="doux">Composition, décisions de désignation, séances, convocations et quorum. Les compositions réelles de l'AFI n'ont pas été fournies : à renseigner.</p>
+<div class="carte table-boite"><table><tr><th>Commission</th><th>Fondement</th><th>Membres</th><th>Séances</th><th>Points à régulariser</th></tr>
+{% for c in commissions %}<tr><td><a href="/commissions/{{ c.id }}">{{ c.nom }}</a></td><td class="doux">{{ c.fondement }}</td>
+<td>{% for m in c.membres if m.actif %}{{ m.nom }}{% if m.qualite == 'president' %} (président){% endif %}{{ ', ' if not loop.last }}{% else %}<span class="doux">non renseignés</span>{% endfor %}</td>
+<td class="num">{{ c.nb_seances }}</td>
+<td>{% for x in c.problemes %}<div class="avert">{{ x }}</div>{% else %}<span class="badge b-ok">conforme</span>{% endfor %}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

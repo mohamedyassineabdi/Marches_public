@@ -1,0 +1,155 @@
+Modeles utilisables : gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-4-hydrogen, gemini-3-flash-preview, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemma-4-31b-it, gemma-4-26b-a4b-it
+En attente de la fin du traitement en cours...
+15 pages a traiter, 18 requetes simultanees au maximum
+    gemini-3.8-flash : quota du jour epuise
+    gemini-3.5-flash : quota du jour epuise
+    attente 10 s (HTTP 503)
+    gemini-3.6-flash : quota du jour epuise
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+[1/15] mp_circulaire_14_2021_penalites_covid p. 3 (gemini-3-flash-preview)
+    document complet : mp_circulaire_14_2021_penalites_covid
+[2/15] jort_1990_067_fr p. 26 (gemini-4-hydrogen)
+    document complet : jort_1990_067_fr
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    lot mp_arrete_2023_modeles_cautions_fr [5, 6, 7] refuse (reponse incomplete), reprise page par page
+    lot mp_arrete_2023_modeles_cautions_fr [2, 3, 4] refuse (reponse incomplete), reprise page par page
+    attente 10 s (HTTP 503)
+    gemini-4-hydrogen : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemini-3.6-flash : aucune reponse en 180 s, mis au repos 180 s
+[3/15] mp_guide_fournitures_services_ar p. 2 (gemma-4-26b-a4b-it)
+    document complet : mp_guide_fournitures_services_ar
+    attente 10 s (HTTP 503)
+    gemini-4-hydrogen : aucune reponse en 180 s, mis au repos 180 s
+    lot mp_arrete_2023_modeles_cautions_ar [5, 6] refuse (reponse incomplete), reprise page par page
+    attente 10 s (HTTP 503)
+[4/15] mp_arrete_2023_modeles_cautions_ar p. 5 (gemini-3.1-flash-lite)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    lot mp_guide_risques_ancien_fr [7, 8, 9] refuse (RECITATION), reprise page par page
+    gemma-4-26b-a4b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemini-3-flash-preview : aucune reponse en 180 s, mis au repos 180 s
+    gemini-3.1-flash-lite : aucune reponse en 180 s, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 13 s (HTTP 429)
+    gemma-4-26b-a4b-it : HTTP 503, mis au repos 180 s
+    attente 60 s (HTTP 429)
+[5/15] mp_guide_risques_ancien_fr p. 7 (gemini-3.5-flash-lite)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemini-4-hydrogen : HTTP 503, mis au repos 180 s
+    gemini-4-hydrogen : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemini-3-flash-preview : quota du jour epuise
+    attente 10 s (HTTP 503)
+    gemma-4-26b-a4b-it : HTTP 503, mis au repos 180 s
+    gemini-4-hydrogen : quota du jour epuise
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-26b-a4b-it : aucune reponse en 180 s, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-26b-a4b-it : HTTP 503, mis au repos 180 s
+[6/15] mp_arrete_2023_modeles_cautions_ar p. 6 (gemma-4-26b-a4b-it)
+    document complet : mp_arrete_2023_modeles_cautions_ar
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-26b-a4b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-26b-a4b-it : aucune reponse en 180 s, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-26b-a4b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-26b-a4b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+    attente 10 s (HTTP 503)
+    gemma-4-31b-it : HTTP 503, mis au repos 180 s
+Pages transcrites pendant cette execution : 6
+Pages en echec : [('mp_arrete_2023_modeles_cautions_fr', 7), ('mp_arrete_2023_modeles_cautions_fr', 4), ('mp_arrete_2023_modeles_cautions_fr', 6), ('mp_circulaire_16_2015_penalites', 1), ('mp_arrete_2023_modeles_cautions_fr', 2), ('mp_arrete_2023_modeles_cautions_fr', 5), ('mp_guide_risques_ancien_fr', 8), ('mp_arrete_2023_modeles_cautions_fr', 3), ('mp_guide_risques_ancien_fr', 9)]
+Pages transcrites par Gemini : 544 / 553 ; par Tesseract seulement : 9 ; sans texte : 0
+Documents complets : 53 / 53 (dont 50 entierement par Gemini)
+Pages refusees au moins une fois par le filtre RECITATION : 3

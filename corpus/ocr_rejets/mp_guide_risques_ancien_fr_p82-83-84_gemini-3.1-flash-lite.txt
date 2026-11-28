@@ -1,0 +1,71 @@
+<<<PAGE 82>>>
+
+| Post adjudication | Gestion des contrats | | | |
+| :--- | :--- | :--- | :--- | :--- |
+| | | | | variation des prix des intrants et à la fluctuation du taux de change |
+| Post adjudication | Gestion des contrats | Assurer la bonne exécution du marché conformément aux cahiers des charges | Suivi/ et ou supervision de l'exécution du contrôle faible/ insuffisant ou absent<br>- Capacité insuffisante des agents publics pour gérer le contrat<br>- Non-respect des clauses du contrat en cours d'exécution<br>- Modifications substantielles des conditions du contrat ou apparition de prestations non prévues<br>- Sous-traitance sans l'accord préalable de l'acheteur public<br>- Absence de mise en œuvre des garanties demandées en cas d'exécution non conforme<br>- Défaillance du titulaire du marché<br>- Fluctuation du taux de change et augmentation des prix des intrants<br>- Avantage(s) injustifié(s) accordé(s) au titulaire du marché | Modification de « l'équilibre financier » du contrat en faveur du titulaire du marché<br>- Coûts supplémentaires (couts supplémentaires, intérêts moratoires, etc.)<br>- Retard d'exécution et retard de livraison<br>- Dépassement budgétaire<br>- Résiliation du marché<br>- Litiges<br>- Crédibilité et réputation de l'entité publique remises en question<br>- Introduction d'avenants prolongeant les délais d'exécution avec ou non des coûts plus élevés<br>- Mauvaise gestion des deniers publics |
+| | Réception | Réception des biens, services et travaux à temps et conformément à la quantité et la qualité déterminées dans le contrat de marché | Livraison de biens ou prestation de services ou travaux non conforme aux conditions du marché (en termes de quantités livrées et de qualité)<br>- Substitution de produits ou travaux de mauvaise qualité ou service non conformes aux spécifications du contrat | |
+| | Paiement | Respecter les délais de paiement réglementaire<br>- Payer les prestations et livraisons effectuées | Absence de séparation entre les fonctions financières et/ou manque de supervision des agents publics<br>- Fausse ou double facturation de produits et services non fournis<br>- Suivi inadéquat de la gestion financière du contrat<br>- Cumul de tâches incompatibles (agents-responsables de passation des marchés et de l'administration financière et comptable)<br>- Mauvaise ou non application de la formule de révision des prix<br>- Retard de paiement<br>- Formule de variation des prix/ coefficients de pondération consentis non appliqués correctement<br>- Fausse comptabilité et mauvaise répartition des coûts et/ou migration des coûts entre les contrats | |
+
+<<<PAGE 83>>>
+
+Annexe 5 : La Méthode des « 5 pourquoi ? »
+
+➤ Exemple 1 d'un formulaire des 5-Pourquoi :
+
+Définir le problème:
+[                                                                         ]
+Pourquoi cet évènement risque de se produire? (Identifiez-chacun des évènements comme des éléments sur lesquels vous n'avez «aucun contrôle», ou que vous ne pouvez pas «influencer» mais que vous souhaitez maitriser/ contrôler.
+Posez autant de questions que nécessaire afin d'arriver à la cause- racine.
+
+1.                                     -> Pourquoi cela arrive-t-il? ->
+
+2.                                     -> Pourquoi cela arrive-t-il? ->
+
+3.                                     -> Pourquoi cela arrive-t-il? ->
+
+4.                                     -> Pourquoi cela arrive-t-il? ->
+
+5.
+
+Attention:
+Si votre dernière réponse est impossible à maitriser retour à la réponse précédente.
+
+Il y a toujours une cause racine, les autres raisons sont probablement des conséquences sous-jacentes
+
+Mesures correctives: Comment pouvons-nous empêcher que cela se produise?
+[                                                                                                                                                                                                            ]
+
+➤ Exemple 2 d'un formulaire des 5-Pourquoi :
+
+| Quelle est la condition ou le problème anormal ? | Insert problem statement. | Confirmation | Cause racine? | Mesure corrective |
+| :--- | :--- | :--- | :--- | :--- |
+| Pourquoi cela s'est-il produit (1)? | Why? | Oui O<br>No O | -> | [ ] |
+| Pourquoi cela s'est-il produit (2)? | Why? | Oui O<br>No O | -> | [ ] |
+| Pourquoi cela s'est-il produit (3)? | Why? | Oui O<br>No O | -> | [ ] |
+| Pourquoi cela s'est-il produit (4)? | Why? | Oui O<br>No O | -> | [ ] |
+| Pourquoi cela s'est-il produit (5)? | Why? | Oui O<br>No O | -> | [ ] |
+
+Cause Racine
+
+<<<PAGE 84>>>
+
+Annexe 6 : Fiche simple pour l'identification des risques
+
+| Phases du processus | Activités | Objectifs | Risques | Causes | Conséquences |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

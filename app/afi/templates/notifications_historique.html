@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="entete-page">
+  <div>
+    <h1>{{ t('Historique des notifications') }} <span class="doux">({{ evenements|length }})</span></h1>
+    <p class="doux">{{ ROLES[u.role] }} · {{ perimetre.resume }} Douze derniers mois, reconstitués à partir des échéances calculées et des dates saisies.</p>
+  </div>
+  <a class="bouton second" href="/alertes">{{ t('Voir mes alertes') }} →</a>
+</div>
+{% set mois_fr = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] %}
+{% if evenements %}
+<div class="carte">
+{% for groupe in evenements|groupby('date_notification.year')|reverse %}
+  {% for sous in groupe.list|groupby('date_notification.month')|reverse %}
+  <h2 class="histoire-mois">{{ mois_fr[sous.grouper - 1]|capitalize }} {{ groupe.grouper }}</h2>
+  <ul class="histoire">
+    {% for n in sous.list %}
+    <li><a class="cloche-element ancienne" href="/notifications/ouvrir?cle={{ n.cle|urlencode }}">
+      <span class="cloche-point ton-{{ n.ton }}" aria-hidden="true"></span>
+      <span class="cloche-corps">
+        <span class="cloche-titre">{{ libelle(n.libelle) }}</span>
+        <span class="cloche-objet" dir="auto">{{ n.titre }}</span>
+        <span class="cloche-quand ton-{{ n.ton }}">{{ n.quand }}</span>
+      </span>
+      <time class="cloche-date nombre" datetime="{{ n.date_notification }}">{{ fr(n.date_notification) }}</time>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+{% endfor %}
+</div>
+{% else %}
+<div class="carte"><p class="doux">{{ t('Aucune notification pour votre service.') }}</p></div>
+{% endif %}
+{% endblock %}

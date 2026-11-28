@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Projets') }}</h1>
+<p class="doux">Zones industrielles déduites de l'objet des lignes du plan et des procédures (regroupement automatique).</p>
+<div class="carte table-boite"><table>
+<tr><th>Zone / projet</th><th class="num">Lignes du plan</th><th class="num">Procédures</th><th class="num">Estimation (kDT)</th><th class="num">Attribué (DT TTC)</th><th class="num">Marchés suivis</th></tr>
+{% for p in projets %}<tr><td>{{ p.nom }}</td><td class="num">{{ p.lignes_plan }}</td><td class="num"><a href="/procedures?q={{ p.nom|urlencode }}">{{ p.procedures }}</a></td>
+<td class="num">{{ '{:,.0f}'.format(p.estimation_kdt).replace(',', ' ') }}</td><td class="num">{{ '{:,.0f}'.format(p.attribue_ttc).replace(',', ' ') }}</td><td class="num">{{ p.marches }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block contenu %}
+<p class="doux"><a href="/referentiel">← {{ t('Referentiel') }}</a></p>
+<h1 dir="auto">{{ d.titre }}</h1>
+<div class="carte">
+  <p>{{ NATURES_DOC.get(d.nature, (d.nature,))[0] }} · langue {{ d.langue }} · statut <b>{{ d.statut }}</b> · validation <b>{{ d.validation }}</b> · texte {{ d.qualite_texte }}</p>
+  <p class="doux">Éditeur : {{ d.editeur }} · collecté le {{ d.date_collecte }} · empreinte {{ (d.sha256 or '')[:16] }}… {% if d.notes %}· {{ d.notes }}{% endif %}</p>
+  <p>{% if d.url %}<a href="{{ d.url }}" target="_blank" rel="noopener">Source officielle en ligne</a> · {% endif %}<a href="/original/{{ d.id }}" target="_blank">Fichier original</a></p>
+  {% if non_indexe %}<div class="avert">Non indexé pour la recherche : {{ non_indexe }}.</div>{% endif %}
+  {% if d.qualite_texte == 'ocr' %}<div class="doux">Texte issu d’une reconnaissance automatique de caractères ; le fichier original reste la référence.</div>{% endif %}
+</div>
+{% if peut('valider_regles') %}
+<details class="carte"><summary>Qualifier ou valider ce document (administrateur juridique)</summary>
+<form method="post" class="champs">
+  <div><label>Statut</label><select name="statut">{% for s in ['non confirme', 'en vigueur', 'en vigueur, modifie', 'modifie', 'abroge', 'remplace', 'projet'] %}<option {{ 'selected' if d.statut == s }}>{{ s }}</option>{% endfor %}</select></div>
+  <div><label>Nature</label><select name="nature">{% for k, v in NATURES_DOC.items() %}<option value="{{ k }}" {{ 'selected' if d.nature == k }}>{{ v[0] }}</option>{% endfor %}</select></div>
+  <div><label>Référence</label><input type="text" name="reference" value="{{ d.reference or '' }}"></div>
+  <div><label>Date du texte</label><input type="date" name="date_texte" value="{{ d.date_texte or '' }}"></div>
+  <div><label>Date d'entrée en vigueur</label><input type="date" name="date_effet" value="{{ d.date_effet or '' }}"></div>
+  <div><label>Remplacé par</label><input type="text" name="remplace_par" value="{{ d.remplace_par or '' }}"></div>
+  <div><label>Modifié par</label><input type="text" name="modifie_par" value="{{ d.modifie_par or '' }}"></div>
+  <div class="large"><label>Notes</label><textarea name="notes">{{ d.notes or '' }}</textarea></div>
+  <div class="large"><button>{{ t('Enregistrer') }}</button> <button name="valider" value="1" class="second">{{ t('Enregistrer') }} et {{ t('Valider') }}</button></div>
+</form></details>{% endif %}
+{% if d.qualite_texte == 'ocr' %}<details class="carte" id="relecture"><summary>Relecture de la transcription · {{ d.relecture or 'non relue' }}</summary>
+{% if peut('gerer_referentiel') %}<form method="post" action="/relecture/{{ d.id }}" class="champs">
+  <div><label>Pages relues (ex. 1,2,5)</label><input type="text" name="pages"></div>
+  <div><label><input type="checkbox" name="tout" value="1"> toutes les pages</label></div>
+  <div><label>Résultat</label><select name="etat"><option>relue conforme</option><option>relue avec corrections a reporter</option><option>illisible, a ressaisir</option></select></div>
+  <div class="large"><label>Corrections relevées (chiffres, délais, articles)</label><textarea name="corrections"></textarea></div>
+  <div><button class="petit">{{ t('Enregistrer') }}</button></div></form>{% endif %}
+<p class="doux">Comparer avec le fichier original. Les pages de qualité moindre (Tesseract) sont signalées dans chaque passage.</p></details>{% endif %}
+<h2>Contenu {% if article %}· article {{ article }} <a class="doux" href="/referentiel/{{ d.id }}">(tout le document)</a>{% endif %} <span class="doux">({{ passages|length }} passages)</span></h2>
+{% for p in passages %}<div class="passage" dir="auto"><div class="doux">p. {{ p.page }}{% if p.article %} · art. {{ p.article }}{% endif %} · {{ p.origine }}</div>{{ p.texte }}</div>{% endfor %}
+{% endblock %}

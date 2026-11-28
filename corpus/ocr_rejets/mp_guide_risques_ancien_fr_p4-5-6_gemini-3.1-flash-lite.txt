@@ -1,0 +1,81 @@
+<<<PAGE 4>>>
+Guide de Management des Risques dans les Marchés Publics en Tunisie 2
+
+Ce guide est une initiative conjointe de l’Organisation de Coopération et de Développement Économiques – OCDE et de la Haute Instance de la Commande Publique – HAICOP. Sous la direction et la supervision de Mr Paulo Magina, Responsable des marchés publics à l’OCDE, de Mme Kenza Khachani, Analyste des politiques à l’OCDE, et de Mme Rim Zehri, présidente de l'Observatoire National des Marchés Publics au sein de la HAICOP, ce guide a été préparé par Mme Faten KHACHROUM Chef de Département à la Direction Management des Risques au sein de la STEG et Tutrice à l’Université Virtuelle de Tunis en Management des Risques.
+
+L’OCDE et la HAICOP expriment leurs gratitudes à l’ensemble des parties prenantes qui ont permis de réaliser ce guide.
+
+<<<PAGE 5>>>
+Guide de Management des Risques dans les Marchés Publics en Tunisie 3
+
+1. Objectif : Pourquoi ce guide ? ........................................................................................................... 9
+2. Population cible: A qui s’adresse ce guide ?..................................................................................... 10
+3. Champ d’application ........................................................................................................................ 11
+4. Enjeux et bénéfices de la démarche de management des risques dans les marchés publics....... 11
+5. Définitions et concepts de base........................................................................................................ 12
+    5.1 Qu’est-ce qu’un risque ? ........................................................................................................... 12
+    5.2 Moyens de maîtrise ................................................................................................................... 13
+    5.3 Caractéristiques d’un risque :.................................................................................................... 14
+    5.4 Qu’est ce que le management des risques dans les marchés publics ? ................................... 16
+    5.5 Qu’est ce que la cartographie des risques ?............................................................................... 16
+    5.6 Qu’est ce que le registre des risques ? ...................................................................................... 18
+6. Typologie des risques........................................................................................................................ 19
+    6.1 Risques Contextuels : Économique, politique et social / environnemental............................... 20
+    6.2 Risques Financiers ..................................................................................................................... 21
+    6.3 Risques de Conformité, Opérationnels et Technologiques........................................................ 21
+    6.4 Risques d’Intégrité..................................................................................................................... 22
+7. Approche de management des risques............................................................................................. 23
+8. Préalables à l’implémentation du management des risques dans les marchés publics ............. 24
+    8.1 Vision claire, orientations et objectifs stratégiques biendéfinis .............................................. 24
+    8.2 Engagement de la haute direction, désignation d’un comité de pilotage de management
+        des risques ................................................................................................................................. 24
+    8.3 Segmentation du processus de passation des marchés en activités ......................................... 27
+    8.4 Fixation d’objectifs SMART pour chaque activité des marchés publics.................................... 28
+    8.5 Allocation des ressources nécessaires (humaines, logistiques, formations, etc.) ................... 30
+9. Implémentation du management des risques dans les marchés publics au sein des entités
+publiques : Démarche détaillée du processus...................................................................................... 31
+    9.1 Communication et Consultation .............................................................................................. 31
+        9.1.1 Communication ................................................................................................................. 32
+        9.1.1.1 Populations cibles .......................................................................................................... 32
+        9.1.1.2 Caractéristiques .............................................................................................................. 33
+        9.1.1.3 Canaux de communication ............................................................................................ 34
+    9.1.2 Consultation ...................................................................................................................... 35
+    9.2 Domained’application, Contexte et Critères............................................................................. 35
+    9.2.1 Domaine d’application ....................................................................................................... 36
+
+<<<PAGE 6>>>
+Guide de Management des Risques dans les Marchés Publics en Tunisie 4
+
+9.2.2 Contexte ................................................................................................................................. 37
+    9.2.2.1 Contexte interne ............................................................................................................. 38
+    9.2.2.2 Contexte externe ............................................................................................................ 39
+9.2.3 Critères................................................................................................................................... 42
+    9.2.3.1 Vraisemblance et gravité................................................................................................. 42
+    9.2.3.2 Échelle de Criticité .......................................................................................................... 44
+    9.2.3.3 Échelle de l’efficacité des contrôles ou des moyens de maîtrise existants..................... 45
+    9.2.3.4 Échelle d’appétence au risque ....................................................................................... 45
+9.3 Appréciation des risques............................................................................................................ 46
+    9.3.1 Identification des risques .................................................................................................. 46
+    9.3.1.1 Qui est en charge de l’identification des risques ? ......................................................... 47
+    9.3.1.2 Comment identifier les risques ? .................................................................................... 47
+    9.3.1.3 Quelles sont les catégories de risques qui peuvent impacter les marchés publics? .48
+    9.3.1.4 Quels sont les outils et techniques utilisés pour l’identification des risques ? ......... 49
+    9.3.1.5 Comment renseigner l’identification des risques dans l’outil Excel? .......................... 51
+    9.3.2 Analyse des risques............................................................................................................ 52
+    9.3.2.1 Qui est en charge de l’analyse des risques ? .................................................................. 52
+    9.3.2.2 Comment analyser le risque? ......................................................................................... 52
+    9.3.2.3 Quels sont les outils et techniques utilisés pour l’analyse des risques ? ...................... 53
+    9.3.2.4 Comment renseigner l’analyse des risques dans l’outil Excel? ..................................... 53
+    9.3.3 Évaluation des risques........................................................................................................ 54
+    9.3.3.1 Qui est en charge de l’évaluation des risques ? ............................................................. 55
+    9.3.3.2 Comment évaluer le risque?........................................................................................... 55
+    9.3.3.3 Quels sont les outils et techniques utilisés pour l’évaluation des risques ? ............... 56
+    9.3.3.4 Comment renseigner l’évaluation des risques dans l’outil Excel? ................................ 56
+    9.3.3.5 Comment cartographier les risques? ............................................................................. 57
+9.4 Traitement des risques ............................................................................................................... 59
+    9.4.1 Outils et techniques utilisés pour le traitement des risques.............................................. 59
+    9.4.2 Options de traitement du risque ....................................................................................... 60
+    9.4.2.1 Acceptation du risque .................................................................................................... 60
+    9.4.2.2 Refus du risque ............................................................................................................... 61
+    9.4.2.3 Partage/Transfert du risque ........................................................................................... 61
+    9.4.2.4 Réduction des risques .................................................................................................... 62

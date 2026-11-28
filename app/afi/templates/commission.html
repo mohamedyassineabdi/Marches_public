@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs, constats %}
+{% from "macros.html" import bloc_pieces with context %}
+{% block contenu %}
+<p class="doux"><a href="/commissions">← Commissions</a></p>
+<h1>{{ c.nom }}</h1>
+<p class="doux">Fondement : {{ c.fondement }}</p>
+{% for x in problemes %}<div class="avert">{{ x }}</div>{% endfor %}
+<div class="carte"><form method="post" class="champs">
+  <div class="large"><label>Décision de création ou de désignation (référence, date)</label><input type="text" name="decision_creation" value="{{ c.decision_creation }}"></div>
+  <div class="large"><label>Notes</label><textarea name="notes">{{ c.notes }}</textarea></div>
+  {% if peut('saisir_passation') %}<div><button class="petit">{{ t('Enregistrer') }}</button></div>{% endif %}</form></div>
+
+<h2 id="membres">Membres</h2>
+<div class="carte table-boite"><table><tr><th>Nom</th><th>Qualité</th><th>Fonction</th><th>Suppléant</th><th>Désignation</th><th>Actif</th><th></th></tr>
+{% for m in membres %}<tr><td>{{ m.nom }}</td><td>{{ m.qualite }}</td><td>{{ m.fonction }}</td><td>{{ 'oui' if m.suppleant }}</td><td class="doux">{{ m.decision }}</td><td>{{ 'oui' if m.actif else 'non' }}</td>
+<td>{% if peut('saisir_passation') %}<details><summary>modifier</summary><form method="post" action="/commissions/{{ c.id }}/membres" class="champs">
+<input type="hidden" name="id" value="{{ m.id }}">{{ champs(F_MEMBRE, m, t) }}<div><button class="petit">{{ t('Enregistrer') }}</button></div></form></details>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="doux">Aucun membre saisi.</td></tr>{% endfor %}</table>
+{% if peut('saisir_passation') %}<details><summary>{{ t('Ajouter') }} un membre</summary><form method="post" action="/commissions/{{ c.id }}/membres" class="champs">
+{{ champs(F_MEMBRE[:-1], {}, t) }}<div><button class="petit">{{ t('Ajouter') }}</button></div></form></details>{% endif %}</div>
+
+<h2 id="seances">Séances</h2>
+{% for s in seances %}<div class="carte"><h3>{{ fr(s.date) }} {{ s.heure }} · {{ s.objet }}{% if s.procedure_id %} · <a href="/procedures/{{ s.procedure_id }}/controle#seances">{{ s.reference or 'procédure' }}</a>{% endif %}</h3>
+<p class="doux">Convocation : {{ fr(s.convocation_le) or 'non saisie' }} · présents : {{ s.membres_presents if s.membres_presents is not none else '?' }} / {{ s.nb_membres if s.nb_membres is not none else '?' }} · président {{ 'présent' if s.president_present else 'absent ou non saisi' }} · PV : {{ s.pv or 'non saisi' }}</p>
+{{ constats(s.controles) }}</div>
+{% else %}<p class="doux">Aucune séance.</p>{% endfor %}
+{% if peut('saisir_passation') %}<details class="carte"><summary>{{ t('Ajouter') }} une séance</summary><form method="post" action="/commissions/{{ c.id }}/seances" class="champs">
+<div class="large"><label>Procédure</label><select name="procedure_id"><option value="">(aucune)</option>{% for p in procedures %}<option value="{{ p.id }}">{{ p.reference or '' }} · {{ p.objet[:80] }}</option>{% endfor %}</select></div>
+{{ champs(F_SEANCE[:2] + F_SEANCE[3:], {}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+
+{{ bloc_pieces('commission', c.id, '/commissions/%d#pieces' % c.id) }}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Rapprochement financier</h1>
+<p class="doux">Comparaison entre l'export du système financier de l'AFI (référence du marché, montant engagé, montant payé) et les marchés et décomptes saisis dans l'application. Les en-têtes sont reconnus en français et en arabe. Aucun montant n'est corrigé automatiquement.</p>
+{% if peut('saisir_finance') %}<div class="carte"><form method="post" enctype="multipart/form-data" class="champs">
+<div><label>Export financier (.xlsx ou .csv)</label><input type="file" name="fichier"></div><div><button>Importer et rapprocher</button></div></form>
+<p class="doux">Colonnes attendues : référence du marché (obligatoire), engagé, payé, libellé, date. Exemple : <code>reference;engage;paye</code>.</p></div>{% endif %}
+{% if res.import_id %}
+<h2>Résultat (import n° {{ res.import_id }})</h2>
+<p>{{ res.lignes_finance }} référence(s) financière(s) · {{ res.marches }} marché(s) dans l'application · {{ res.rapproches }} rapproché(s) · <b>{{ res.ecarts|length }} écart(s)</b></p>
+<div class="carte table-boite"><table><tr><th>Référence</th><th>Écart</th><th>Détail</th></tr>
+{% for e in res.ecarts %}<tr><td>{% if e.lien %}<a href="{{ e.lien }}">{{ e.reference }}</a>{% else %}{{ e.reference }}{% endif %}</td><td><span class="badge b-attention">{{ e.type }}</span></td><td>{{ e.detail }}</td></tr>
+{% else %}<tr><td colspan="3" class="doux">Aucun écart.</td></tr>{% endfor %}</table></div>
+{% else %}<p class="doux">Aucun export financier importé.</p>{% endif %}
+{% if imports %}<h3>Imports</h3><ul>{% for i in imports %}<li><a href="/rapprochement?import_id={{ i.id }}">n° {{ i.id }}</a> · {{ i.date }} · {{ i.utilisateur }} · {{ i.resume }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

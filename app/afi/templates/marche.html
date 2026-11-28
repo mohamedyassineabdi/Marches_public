@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs, etat, table_echeances %}
+{% from "macros.html" import bloc_pieces with context %}
+{% block contenu %}
+<p class="doux"><a href="/marches">← {{ t('Marches') }}</a>{% if m.procedure_id %} · <a href="/procedures/{{ m.procedure_id }}">procédure</a>{% endif %}</p>
+<h1>{{ m.reference }} · <span dir="auto">{{ m.objet }}</span></h1>
+<div class="ligne-actions"><span class="badge">{{ libelle(m.statut) }}</span><span dir="auto">{{ m.titulaire }}</span>
+  <span class="doux">HT {{ montant(m.montant_ht) }} · TTC {{ montant(m.montant_ttc) }} · délai {{ m.delai_jours or '?' }} j · CCAG {{ m.ccag or '?' }}</span></div>
+{% for c in controles %}<div class="avert">{{ c }}</div>{% endfor %}
+
+<div class="grille2">
+  <div class="carte">
+    <h3>Délai d'exécution</h3>
+    {% if retard %}
+      <p>Fin contractuelle : <b>{{ fr(retard.fin) }}</b>{% if retard.retard %} · <span class="badge b-depassee">retard {{ retard.retard }} jours</span>{% endif %}
+        {% if retard.provisoire %}<span class="doux">(au {{ fr(retard.reference) }}, sans réception provisoire)</span>{% endif %}</p>
+      <ul class="etapes">{% for s in retard.etapes %}<li>{{ phrase(s) }}</li>{% endfor %}</ul>
+    {% else %}<p class="doux">Saisir l'ordre de service de commencement et le délai du marché.</p>{% endif %}
+  </div>
+  <div class="carte">
+    <h3>{{ t('Penalites de retard') }} <span class="doux"> (indicatif)</span></h3>
+    {% if penalite and penalite.ok %}
+      <p><b>{{ montant(penalite.montant) }}</b></p><ul class="etapes">{% for s in penalite.etapes %}<li>{{ phrase(s) }}</li>{% endfor %}</ul>
+      <p class="doux">{{ penalite.source }}</p><p class="avert">{{ penalite.avertissement }}</p>
+    {% else %}<p class="doux">Renseigner le montant HT, la fraction journalière (ex. 1000) et l'OS de commencement. Retard partiel : utiliser <a href="/outils">l'outil de calcul</a> avec le montant de la partie concernée.</p>{% endif %}
+  </div>
+</div>
+
+<div class="grille2">
+  <div class="carte">
+    <h3>Intérêts moratoires <span class="doux">(indicatif)</span></h3>
+    {% if interets.periodes %}
+      <div class="table-boite"><table class="compact">
+        <tr><th>Décompte</th><th>Retard sur</th><th class="num">Jours</th><th class="num">Intérêts</th></tr>
+        {% for x in interets.periodes %}
+        <tr><td>{{ x.decompte }}</td><td>{{ libelle(x.objet) }} <span class="doux">({{ x.article }}, du {{ fr(x.debut) }} au {{ fr(x.fin) }}{{ ', en cours' if x.en_cours }})</span>{% if x.note %}<div class="doux">{{ x.note }}</div>{% endif %}</td>
+          <td class="num">{{ x.jours }}</td><td class="num">{% if x.interets is not none %}{{ montant(x.interets) }}<div class="doux petit-texte">{{ x.formule }}</div>{% else %}—{% endif %}</td></tr>
+        {% endfor %}
+      </table></div>
+      {% if interets.manque_taux %}<p class="avert">Renseignez le taux moyen du marché monétaire (TMM) publié par la BCT dans <a href="/regles#parametres">Règles et délais</a> pour chiffrer les intérêts.</p>
+      {% else %}<p><b>Total : {{ montant(interets.total) }}</b> <span class="doux">(TMM {{ interets.taux }} %{{ ', ' ~ interets.tmm_date if interets.tmm_date }})</span></p>{% endif %}
+      <p class="doux">{{ interets.source }} {{ interets.avertissement }}</p>
+    {% else %}<p class="doux">Aucun retard de constatation, de notification des motifs ou de mandatement (art. 101 à 103).</p>{% endif %}
+  </div>
+  <div class="carte">
+    <h3>Variations dans la masse</h3>
+    {% if variations.base %}
+      <p>Avenants cumulés : <b>{{ montant(variations.total_avenants) }}</b> soit <b>{{ variations.taux_avenants }} %</b> du marché{% if variations.taux_final is not none %} · décompte final : <b>{{ variations.taux_final }} %</b>{% endif %}.</p>
+      <p class="doux">Limite : {{ variations.limite }} % ({{ variations.limite_source }}). Au-delà, ou en cas de changement de nature des prestations : projet d'avenant soumis à l'avis préalable de la commission de contrôle (art. 85).</p>
+    {% else %}<p class="doux">Renseignez le montant du marché pour suivre les variations (art. 84 et 85).</p>{% endif %}
+  </div>
+</div>
+
+<h2>{{ t('Echeances') }}</h2>
+{{ table_echeances(echeances, fr, CATEGORIES) }}
+{% if historique %}<details><summary>Historique des échéances recalculées ({{ historique|length }})</summary><table>
+{% for h in historique %}<tr><td>{{ h.date[:16] }}</td><td>{{ h.code }}</td><td>{{ h.ancienne }} → {{ h.nouvelle }}</td><td>{{ h.motif }}</td><td>{{ h.utilisateur }}</td></tr>{% endfor %}</table></details>{% endif %}
+
+{% for cle, (lib, spec, lignes) in sous.items() %}
+<h2 id="{{ cle }}">{{ lib }}</h2>
+<div class="carte table-boite"><table>
+<tr>{% for f in spec %}<th>{{ f[1] }}</th>{% endfor %}<th></th></tr>
+{% for l in lignes %}<tr>{% for f in spec %}<td {{ 'class=num' if f[2] in ('number', 'date') }}>{% if f[2] == 'date' %}{{ fr(l[f[0]]) }}{% elif f[2] == 'number' and l[f[0]] is not none %}{{ '%g' % l[f[0]] }}{% elif f[2] == 'check' %}{{ 'oui' if l[f[0]] else 'non' }}{% else %}{{ l[f[0]] or '' }}{% endif %}</td>{% endfor %}
+<td>{% if peut('saisir_execution') %}<details><summary>modifier</summary><form method="post" action="/marches/{{ m.id }}/{{ cle }}" class="champs"><input type="hidden" name="id" value="{{ l.id }}">{{ champs(spec, l, t) }}<div><button class="petit">{{ t('Enregistrer') }}</button></div></form>
+<form method="post" action="/supprimer/{{ cle }}/{{ l.id }}"><input type="hidden" name="retour" value="/marches/{{ m.id }}#{{ cle }}"><button class="petit danger-b">{{ t('Supprimer') }}</button></form></details>{% endif %}</td></tr>
+{% else %}<tr><td colspan="{{ spec|length + 1 }}" class="doux">Aucun élément.</td></tr>{% endfor %}
+</table>
+{% if peut('saisir_execution') %}<details><summary>{{ t('Ajouter') }}</summary><form method="post" action="/marches/{{ m.id }}/{{ cle }}" class="champs">{{ champs(spec, {}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+</div>
+{% endfor %}
+
+<h2>{{ t('Documents') }}</h2>
+<div class="carte ligne-actions">
+  {% for k in MODELES_MARCHE %}<span>{{ modeles[k][1] if langue == 'ar' else modeles[k][0] }} : <a href="/documents/{{ k }}?marche_id={{ m.id }}&langue=ar">عربي</a> · <a href="/documents/{{ k }}?marche_id={{ m.id }}&langue=fr">FR</a></span>{% endfor %}
+  {% if m.procedure_id %}<span>Lettre de notification : <a href="/documents/notification_marche?procedure_id={{ m.procedure_id }}&marche_id={{ m.id }}&langue=ar">عربي</a> · <a href="/documents/notification_marche?procedure_id={{ m.procedure_id }}&marche_id={{ m.id }}&langue=fr">FR</a></span>{% endif %}
+</div>
+<p class="doux">Projets à valider : la mise en demeure reprend les manquements saisis dans le champ « pièces » de l'adresse ; aucun document n'est envoyé par l'application.</p>
+
+{% if peut('saisir_execution') %}
+{{ bloc_pieces('marche', m.id, '/marches/%d#pieces' % m.id) }}
+<p><a class="bouton second" href="/scenarios?marche={{ m.id }}">Scénario de glissement (pénalités exposées)</a></p>
+<h2>Modifier la fiche</h2>
+<details class="carte"><summary>Ouvrir le formulaire</summary>
+<form method="post" action="/marches/{{ m.id }}" class="champs">{{ champs(F_MARCHE, m, t) }}<div class="large"><button>{{ t('Enregistrer') }}</button></div></form>
+</details>{% endif %}
+{% endblock %}

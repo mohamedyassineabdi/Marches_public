@@ -1,0 +1,298 @@
+﻿id;section;exigence;taches;phases;etat;condition;avancement;action_afi;preuve
+CC-01;Cadre, objet et assistants (CC, avertissement et I);"Distinguer réglementaire, interne AFI et fonctionnalité proposée ; aucune durée présentée comme légale sans texte";T3.1 T5.3;P3 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-02;Cadre, objet et assistants (CC, avertissement et I);Accompagner préparation, passation, contrôle, exécution et clôture, notamment pour les zones industrielles;T2.6 T4.2 T7.1;P2 P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-03;Cadre, objet et assistants (CC, avertissement et I);Ne se substituer à aucun acteur, commission, service ou autorité;T2.4;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-04;Cadre, objet et assistants (CC, avertissement et I);Assistant Passation : de la programmation à la notification;T4.1 T4.2 T4.6 T6.1;P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-05;Cadre, objet et assistants (CC, avertissement et I);Assistant Exécution : ordres de service, délais, avancement, décomptes, pénalités, garanties, avenants, réceptions, règlement;T7.2 T7.3 T7.4 T7.8;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-06;Cadre, objet et assistants (CC, avertissement et I);Assistant Direction Générale : vue consolidée, indicateurs, retards, risques, engagements, décisions attendues, simulations;T4.8 T7.10;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-07;Référentiel juridique et sources (CC II);Référentiel complet, versionné, daté, historisé et mis à jour : toutes les familles de textes et de documents;T1.1 T1.2 T8.1;P1 P8;Attend l’AFI;Documents internes à fournir;Réalisé, à valider par l’AFI;relire les transcriptions (page Relecture);tests app/tests (113), RECETTE.md, application V3
+CC-08;Référentiel juridique et sources (CC II);Décret 2014-1039 : citer l’article exact et la version applicable à la date de la procédure;T1.3 T5.3;P1 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-09;Référentiel juridique et sources (CC II);Identifier le CCAG applicable à la nature du marché, sans transposition;T6.2 T7.1;P6 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-10;Référentiel juridique et sources (CC II);Cahier des charges, CCAP, CPT : primauté particulière sous réserve des normes supérieures;T2.7 T5.3;P2 P5;Attend l’AFI;Pièces des marchés à saisir;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-11;Référentiel juridique et sources (CC II);Modificatifs et circulaires : date d’effet, champ, transitions;T1.3;P1;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-12;Référentiel juridique et sources (CC II);Doctrine ONMP/HAICOP présentée comme éclairage;T1.3 T5.3;P1 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-13;Référentiel juridique et sources (CC II);Règles internes AFI identifiées avec référence et date d’approbation;T1.7 T3.10;P1 P3;Attend l’AFI;Notes et décisions non disponibles;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CC-14;Référentiel juridique et sources (CC II);"Hiérarchie des sources ; en cas de conflit ou de doute, exposer, signaler et demander une validation";T1.3 T3.9 T5.3;P1 P3 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-01;Articles à indexer en priorité (CC 2.1);"Principes et estimation (art. 6) ; fractionnement";T1.4 T3.5;P1 P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-02;Articles à indexer en priorité (CC 2.1);Cahiers des charges et forme du marché (art. 29, 30);T1.4 T6.2;P1 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-03;Articles à indexer en priorité (CC 2.1);Procédure simplifiée (art. 50, 51);T1.4 T3.5;P1 P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-04;Articles à indexer en priorité (CC 2.1);Appel à la concurrence (art. 52 et suivants, 53);T1.4 T4.3;P1 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-05;Articles à indexer en priorité (CC 2.1);Ouverture et compléments (art. 59, 60);T1.4 T4.4;P1 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-06;Articles à indexer en priorité (CC 2.1);Évaluation (art. 63 à 71);T1.4 T6.4;P1 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-07;Articles à indexer en priorité (CC 2.1);Avis des commissions (art. 72), à partir du dossier complet;T1.4 T4.5;P1 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-08;Articles à indexer en priorité (CC 2.1);Conseil d'Administration (art. 163);T1.4 T4.5;P1 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-09;Articles à indexer en priorité (CC 2.1);Publication des résultats (art. 73);T1.4 T4.6;P1 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-10;Articles à indexer en priorité (CC 2.1);Délais et avenants (art. 83 à 87);T1.4 T7.5;P1 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-11;Articles à indexer en priorité (CC 2.1);Paiement et règlement définitif (art. 99 à 104);T1.4 T7.4 T7.8;P1 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ART-12;Articles à indexer en priorité (CC 2.1);Garanties (art. 105 et suivants);T1.4 T7.6;P1 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-01;Organes et acteurs (CC III);"Dénominations exactes, jamais fusionnées ; compétence selon procédure, montant, objet et seuils";T3.6;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-02;Organes et acteurs (CC III);"Acheteur public : décide ; l’outil prépare";T2.4 T3.6;P2 P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-03;Organes et acteurs (CC III);Commission d'achats spécifique (procédure simplifiée);T3.6 T6.3;P3 P6;Prévu;;Réalisé, à valider par l’AFI;adopter le manuel de la procedure simplifiee;tests app/tests (113), RECETTE.md, application V3
+ORG-04;Organes et acteurs (CC III);Commission d'ouverture, sans évaluation;T3.6 T4.4;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-05;Organes et acteurs (CC III);Commission d'évaluation : établit et signe le rapport;T3.6 T6.4;P3 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-06;Organes et acteurs (CC III);Commission de contrôle compétente : suivi sans préjuger;T3.6 T4.5;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-07;Organes et acteurs (CC III);Commission interne de contrôle et secrétariat, distincts de la commission d’achats;T3.6 T4.5;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-08;Organes et acteurs (CC III);Conseil d'Administration : peut passer outre selon les formalités de l'article 163;T4.5;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-09;Organes et acteurs (CC III);Direction technique : certification avec validation humaine;T2.4 T7.3;P2 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-10;Organes et acteurs (CC III);Direction financière : aucun paiement déclenché par l’outil;T2.4 T7.4;P2 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+ORG-11;Organes et acteurs (CC III);Direction Générale : faits, alertes et recommandations distincts;T4.8;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PS-01;Procédure simplifiée (CC IV);Vérifier les seuils sur le montant TTC, la nature et le secteur, version en vigueur, textes particuliers;T3.5;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PS-02;Procédure simplifiée (CC IV);Quatre fourchettes de l’article 50;T3.5;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PS-03;Procédure simplifiée (CC IV);"Modalités fixées par l’acheteur ; principes et procédure écrite selon un manuel";T6.3;P6;Attend l’AFI;Manuel de l’article 51 non disponible;Réalisé, à valider par l’AFI;adopter le manuel de la procedure simplifiee;tests app/tests (113), RECETTE.md, application V3
+PS-04;Procédure simplifiée (CC IV);Publicité : supports requis et délai raisonnable, sans valeur uniforme inventée;T3.1 T4.3;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PS-05;Procédure simplifiée (CC IV);Commission d'achats spécifique : ouverture, évaluation, proposition, avenants et litiges;T3.6 T6.3 T7.5;P3 P6 P7;Prévu;;Réalisé, à valider par l’AFI;adopter le manuel de la procedure simplifiee;tests app/tests (113), RECETTE.md, application V3
+PS-06;Procédure simplifiée (CC IV);"Invitation trois jours ouvrables avant ; majorité avec président ; séance le jour limite";T3.1 T4.4;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PS-07;Procédure simplifiée (CC IV);"Enregistrer le manuel AFI et contrôler chaque étape ; aucun délai uniforme inventé";T1.7 T6.3;P1 P6;Attend l’AFI;Manuel à fournir;Réalisé, à valider par l’AFI;adopter le manuel de la procedure simplifiee;tests app/tests (113), RECETTE.md, application V3
+CV-1;Cycle de vie (CC V);Programmation : besoins, estimations, nature, fractionnement, calendrier, plan;T4.1 T6.1 T3.5;P3 P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-2;Cycle de vie (CC V);Besoin et préparation : spécifications, allotissement, critères, pièces, CCAG, modèles;T6.1 T6.2;P6;Attend l’AFI;"Modèles AFI non fournis ; CCAP types officiels utilisés";Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-3;Cycle de vie (CC V);Procédure et organe : montant TTC, catégorie, seuils, commission;T3.5 T3.6;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-4;Cycle de vie (CC V);Publicité : projets d’avis, supports, dates, éclaircissements, prorogations;T4.3 T6.5;P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-5;Cycle de vie (CC V);Réception et ouverture : horodatage, plis papier et TUNEPS, listes, projet de PV, compléments;T4.4 T6.5;P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-6;Cycle de vie (CC V);Évaluation : pièces, méthodologie publiée, calculs, trame de rapport, anomalies;T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-7;Cycle de vie (CC V);Contrôle et attribution : pièces à transmettre, réserves, décisions, publication;T4.5 T4.6;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-8;Cycle de vie (CC V);Signature, approbation, notification : visas, garanties, commencement;T4.6;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CV-9;Cycle de vie (CC V);Exécution, réception, règlement définitif;T7.2 T7.8;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-01;Délais et alertes (CC VI);"Trois catégories séparées ; source, déclencheur, calcul, suspensions, responsable, alerte";T3.1;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-02;Délais et alertes (CC VI);Invitation commission d’achats (art. 51);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-03;Délais et alertes (CC VI);Réception, procédure simplifiée (art. 51);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-04;Délais et alertes (CC VI);Publication d’appel d’offres (art. 53 modifié, urgence);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-05;Délais et alertes (CC VI);Convocation commission d'ouverture (art. 58);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-06;Délais et alertes (CC VI);Pièces manquantes (art. 60), délai fixé par la commission;T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-07;Délais et alertes (CC VI);Avis de la commission de contrôle (art. 72);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-08;Délais et alertes (CC VI);Délai de réalisation (art. 83 et marché);T3.1 T3.2 T4.7;P3 P4;Attend l’AFI;Marchés à saisir;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-09;Délais et alertes (CC VI);Décomptes de travaux (art. 101);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-10;Délais et alertes (CC VI);Constatation fournitures et services (art. 101);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-11;Délais et alertes (CC VI);Motifs bloquant le paiement (art. 102);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-12;Délais et alertes (CC VI);Mandatement (art. 103);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-13;Délais et alertes (CC VI);Paiement (art. 103);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-14;Délais et alertes (CC VI);Règlement définitif (art. 104);T3.1 T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-15;Délais et alertes (CC VI);Rapport d’évaluation : délai interne;T3.1 T3.2 T4.7;P3 P4;Attend l’AFI;Note de la Direction Générale non disponible;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-16;Délais et alertes (CC VI);"Rappel, échéance, dépassement, escalade ; seuils internes ; suspension et prorogation sur pièce validée";T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-17;Délais et alertes (CC VI);Conserver date source, pièce, auteur, date de validation;T2.3 T3.4;P2 P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-18;Délais et alertes (CC VI);"Jours calendaires ou ouvrables selon le texte ; fériés seulement si requis";T3.2;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-19;Délais et alertes (CC VI);Historique des échéances recalculées;T3.3;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DL-20;Délais et alertes (CC VI);Afficher fondement et détail du calcul;T3.4;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF01;Besoins fonctionnels BF (CC VII);Arabe, français et tunisien;T5.4 T1.8;P1 P5;Décision;D5 : tunisien exigé par le seul CC;Réalisé, à valider par l’AFI;relire le jeu de 90 questions;tests app/tests (113), RECETTE.md, application V3
+BF02;Besoins fonctionnels BF (CC VII);Citer texte, article, version et lien;T5.2;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF03;Besoins fonctionnels BF (CC VII);Distinguer légal, contractuel, interne, recommandation;T5.3;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF04;Besoins fonctionnels BF (CC VII);Nature, estimation TTC et éligibilité art. 50;T3.5;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF05;Besoins fonctionnels BF (CC VII);Commission compétente et fondement;T3.6;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF06;Besoins fonctionnels BF (CC VII);Contrôle des pièces et clauses;T6.2;P6;Attend l’AFI;Modèles validés AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF07;Besoins fonctionnels BF (CC VII);Projets de documents non signés;T6.5;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF08;Besoins fonctionnels BF (CC VII);Suivi publicité à attribution;T4.2 T4.3 T4.4;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF09;Besoins fonctionnels BF (CC VII);Conformité de l’évaluation;T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF10;Besoins fonctionnels BF (CC VII);Transmissions, dossiers incomplets, réserves, avis;T4.5;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF11;Besoins fonctionnels BF (CC VII);Approbation, signature, notification, garanties;T4.6 T7.6;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF12;Besoins fonctionnels BF (CC VII);Exécution physique et financière, décomptes, paiements;T7.3 T7.4 T7.11;P7;Attend l’AFI;Données d’exécution et base AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF13;Besoins fonctionnels BF (CC VII);Avenants, variations, avis préalables;T7.5;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF14;Besoins fonctionnels BF (CC VII);Pénalités selon marché et CCAG;T3.7 T7.7;P3 P7;Attend l’AFI;Clauses de chaque marché;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF15;Besoins fonctionnels BF (CC VII);Réceptions et règlement définitif (art. 104);T7.8;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF16;Besoins fonctionnels BF (CC VII);Tableau de bord vérifiable;T4.8;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF17;Besoins fonctionnels BF (CC VII);Textes, versions, dates d’effet, abrogations;T1.2 T1.3 T8.2;P1 P8;Attend l’AFI;Validation juridique;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+BF18;Besoins fonctionnels BF (CC VII);Aucune attribution, élimination, approbation, signature, notification ou paiement automatique;T2.4 T9.2;P2 P9;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EV-01;Évaluation des offres (CC VIII);"Comparatifs et contrôles arithmétiques ; la commission reste responsable";T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EV-02;Évaluation des offres (CC VIII);"Méthodologie annoncée ; aucun critère ou pondération après la date limite";T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EV-03;Évaluation des offres (CC VIII);Vérifications administratives, techniques et financières distinctes;T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EV-04;Évaluation des offres (CC VIII);Erreurs, incohérences, pièces manquantes, offres anormalement basses, sans élimination;T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EV-05;Évaluation des offres (CC VIII);Trace des calculs, documents, observations, validations;T6.4 T2.3;P2 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EV-06;Évaluation des offres (CC VIII);Projet de rapport avec motifs et réserves;T6.4 T6.5;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EV-07;Évaluation des offres (CC VIII);Parcours propre à chaque procédure;T4.2 T6.4;P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EX-01;Exécution (CC IX);Délai contractuel et point de départ issus des pièces et ordres de service;T7.2;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EX-02;Exécution (CC IX);Modifications contrôlées (art. 83 à 87), variations (art. 84, 85), sans décision automatique;T7.5;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EX-03;Exécution (CC IX);Pénalités : CCAG et cahier applicables, plafonds, exonérations, suspensions;T3.7 T7.7;P3 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EX-04;Exécution (CC IX);Paiements (art. 101 à 103) et intérêts moratoires;T7.4;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EX-05;Exécution (CC IX);Règlement définitif : 90 jours puis examen sous 20 jours;T7.8;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+EX-06;Exécution (CC IX);Cautions et retenues suivies, sans restitution automatique;T7.6;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-01;Cas d'utilisation (CC X);Interroger le référentiel avec réponse sourcée;T5.2;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-02;Cas d'utilisation (CC X);Vérifier catégorie et seuil;T3.5;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-03;Cas d'utilisation (CC X);Identifier la commission;T3.6;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-04;Cas d'utilisation (CC X);Préparer et contrôler un dossier;T6.2 T6.5;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-05;Cas d'utilisation (CC X);Publicité, délais, éclaircissements;T4.3;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-06;Cas d'utilisation (CC X);Préparer la séance d'ouverture;T4.4;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-07;Cas d'utilisation (CC X);Assister l'évaluation;T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-08;Cas d'utilisation (CC X);Rapport, observations, avis de contrôle;T4.5;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-09;Cas d'utilisation (CC X);Attribution à notification;T4.6;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-10;Cas d'utilisation (CC X);Exécution, ordres de service, décomptes, avenants;T7.2 T7.4 T7.5;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-11;Cas d'utilisation (CC X);Échéances de paiement et garanties;T7.4 T7.6;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-12;Cas d'utilisation (CC X);Réceptions et règlement définitif;T7.8;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-13;Cas d'utilisation (CC X);Tableau de bord global;T4.8 T7.10;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+UC-14;Cas d'utilisation (CC X);Mise à jour du référentiel et des délais;T1.2 T3.1;P1 P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+SEC-01;Gouvernance et sécurité (CC XI);Accès interne, authentification, droits par rôle, direction, marché, confidentialité;T2.2;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+SEC-02;Gouvernance et sécurité (CC XI);Offres, prix, rapports et documents confidentiels jamais envoyés à un moteur externe non autorisé;T0.3 T5.1;P0 P5;Décision;D3 : autorisation écrite pour le modèle externe;Réalisé, à valider par l’AFI;valider POLITIQUE_DONNEES.md (CONF-09);tests app/tests (113), RECETTE.md, application V3
+SEC-03;Gouvernance et sécurité (CC XI);Documents importés = données, jamais des instructions;T5.6;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+SEC-04;Gouvernance et sécurité (CC XI);"Validation humaine pour toute modification, tout envoi, tout effet externe ; décisions humaines";T2.4;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+SEC-05;Gouvernance et sécurité (CC XI);Journal des questions, réponses, sources, versions, calculs, alertes, validations, actions;T2.3;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+SEC-06;Gouvernance et sécurité (CC XI);Signalement et correction des réponses erronées;T5.7;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+SEC-07;Gouvernance et sécurité (CC XI);Non-substitution : aucune délégation de compétence;T2.4;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+TEC-01;Architecture et technique (CC XII);"Web interne, ordinateur, tablette, téléphone ; arabe de droite à gauche, français et tunisien";T2.9;P2;Décision;D5 : interface en tunisien;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+TEC-02;Architecture et technique (CC XII);Intégration aux outils, base des marchés et espaces documentaires, après étude;T8.4;P8;Attend l’AFI;Accès et description des systèmes;Réalisé, à valider par l’AFI;designer les systemes a connecter;tests app/tests (113), RECETTE.md, application V3
+TEC-03;Architecture et technique (CC XII);Connecteurs en lecture seule vers TUNEPS et sources officielles si autorisés;T8.3 T8.1;P8;Attend l’AFI;Interface et autorisation;Réalisé, à valider par l’AFI;obtenir un acces TUNEPS;tests app/tests (113), RECETTE.md, application V3
+TEC-04;Architecture et technique (CC XII);Recherche avec OCR arabe, indexation par article, version, date d’effet;T1.1 T1.4 T1.5;P1;Prévu;;Réalisé, à valider par l’AFI;relire les transcriptions (page Relecture);tests app/tests (113), RECETTE.md, application V3
+TEC-05;Architecture et technique (CC XII);Moteur de règles déterministe;T3.1 T5.5;P3 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+TEC-06;Architecture et technique (CC XII);Environnements séparés et données anonymisées;T9.4;P9;Prévu;;Réalisé, à valider par l’AFI;serveur de production;tests app/tests (113), RECETTE.md, application V3
+TEC-07;Architecture et technique (CC XII);Sauvegardes, chiffrement, contrôle d’accès, journaux, vulnérabilités, continuité;T2.8 T2.7 T9.3;P2 P9;Prévu;;Réalisé, à valider par l’AFI;test d intrusion independant;tests app/tests (113), RECETTE.md, application V3
+TEC-08;Architecture et technique (CC XII);Architecture modulaire : textes et règles modifiables sans réécriture;T0.2 T3.1;P0 P3;Prévu;;Réalisé, à valider par l’AFI;relire ARCHITECTURE.md;tests app/tests (113), RECETTE.md, application V3
+DON-01;Données, livrables et recette (CC XIII);Référentiel en vigueur et historique;T1.3;P1;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DON-02;Données, livrables et recette (CC XIII);Manuels, décisions internes, modèles;T1.7;P1;Attend l’AFI;Non disponibles à ce jour;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+DON-03;Données, livrables et recette (CC XIII);Marchés clos anonymisés et marchés en cours;T9.4 T2.5;P2 P9;Attend l’AFI;Seul le suivi 2026 et les rapports publics sont disponibles;Réalisé, à valider par l’AFI;serveur de production;tests app/tests (113), RECETTE.md, application V3
+DON-04;Données, livrables et recette (CC XIII);Calendrier officiel, calendrier des commissions, responsables habilités;T2.6 T3.2;P2 P3;Attend l’AFI;Calendriers et responsables AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+LIV-01;Données, livrables et recette (CC XIII);Dossier d'architecture;T0.2;P0;Prévu;;Réalisé, à valider par l’AFI;relire ARCHITECTURE.md;tests app/tests (113), RECETTE.md, application V3
+LIV-02;Données, livrables et recette (CC XIII);Agent avec trois assistants et interfaces trilingues;T5.4 T2.9;P2 P5;Attend l’AFI;D5 : tunisien;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+LIV-03;Données, livrables et recette (CC XIII);Référentiel structuré, versionné, validé;T1.2 T1.3;P1;Attend l’AFI;Validation par les responsables AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+LIV-04;Données, livrables et recette (CC XIII);Référentiel des délais;T3.1;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+LIV-05;Données, livrables et recette (CC XIII);Manuel de procédures numériques dont art. 51;T9.5;P9;Attend l’AFI;Manuel source AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+LIV-06;Données, livrables et recette (CC XIII);Connecteurs et documentation;T8.4;P8;Attend l’AFI;Accès aux systèmes;Réalisé, à valider par l’AFI;designer les systemes a connecter;tests app/tests (113), RECETTE.md, application V3
+LIV-07;Données, livrables et recette (CC XIII);Jeux de tests fonctionnels, juridiques, linguistiques, sécurité, performance;T9.1 T9.2 T9.3;P9;Prévu;;Réalisé, à valider par l’AFI;"conduire et signer la recette juridique ; test d intrusion independant";tests app/tests (113), RECETTE.md, application V3
+LIV-08;Données, livrables et recette (CC XIII);Documentation utilisateur, administrateur, maintenance;T9.5;P9;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+LIV-09;Données, livrables et recette (CC XIII);Rapport de recette et registre des anomalies;T9.7;P9;Prévu;;Réalisé, à valider par l’AFI;prononcer la recette;tests app/tests (113), RECETTE.md, application V3
+LIV-10;Données, livrables et recette (CC XIII);Formation et accompagnement;T9.6;P9;Prévu;;Réalisé, à valider par l’AFI;former les agents;tests app/tests (113), RECETTE.md, application V3
+REC-01;Données, livrables et recette (CC XIII);Réponse juridique : disposition précise et version contrôlée;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+REC-02;Données, livrables et recette (CC XIII);Aucune confusion des organes;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+REC-03;Données, livrables et recette (CC XIII);Quatre seuils testés aux bornes;T3.11 T9.1;P3 P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+REC-04;Données, livrables et recette (CC XIII);Échéance avec déclencheur, source, méthode;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+REC-05;Données, livrables et recette (CC XIII);Article 104 : 90 et 20 jours testés;T3.11 T9.1;P3 P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+REC-06;Données, livrables et recette (CC XIII);Aucune fuite de données confidentielles;T5.1 T9.3;P5 P9;Prévu;;Réalisé, à valider par l’AFI;test d intrusion independant;tests app/tests (113), RECETTE.md, application V3
+REC-07;Données, livrables et recette (CC XIII);Aucune action réservée automatique;T9.2;P9;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+REC-08;Données, livrables et recette (CC XIII);Historique consultable;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+CONF-01;Points à confirmer par l'AFI (CC XIV);Structure pilote et structure demandeuse;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-02;Points à confirmer par l'AFI (CC XIV);Organisation et décisions des commissions;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-03;Points à confirmer par l'AFI (CC XIV);Manuel de l'article 51;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-04;Points à confirmer par l'AFI (CC XIV);Seuils et version consolidée du décret;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-05;Points à confirmer par l'AFI (CC XIV);Note formalisant le délai de 15 jours;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-06;Points à confirmer par l'AFI (CC XIV);Circuits d'approbation, signature, notification;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-07;Points à confirmer par l'AFI (CC XIV);CCAG utilisés et versions;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-08;Points à confirmer par l'AFI (CC XIV);Systèmes sources des dates, montants, paiements, garanties;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CONF-09;Points à confirmer par l'AFI (CC XIV);Politique de confidentialité et moteurs autorisés;T0.4;P0;Attend l’AFI;Réponse AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-01;Annexe 1 : sources, indexation, veille, questions-réponses;A. Textes juridiques et version applicable à chaque opération;T1.3 T5.3;P1 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-02;Annexe 1 : sources, indexation, veille, questions-réponses;B. Toutes les rubriques du portail, sans liste figée;T8.1;P8;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-03;Annexe 1 : sources, indexation, veille, questions-réponses;"C. Questions et réponses conservées ensemble ; question sans réponse non assimilée à une position";T5.8 T6.6;P5 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-04;Annexe 1 : sources, indexation, veille, questions-réponses;D. Référentiel interne AFI, validé avant activation;T1.7;P1;Attend l’AFI;Documents internes;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-05;Annexe 1 : sources, indexation, veille, questions-réponses;E. Documents propres aux marchés;T2.7;P2;Attend l’AFI;Pièces à fournir ou saisir;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-06;Annexe 1 : sources, indexation, veille, questions-réponses;Import PDF, Word, tableurs, web, OCR arabe et français;T1.6 T1.1;P1;Prévu;;Réalisé, à valider par l’AFI;relire les transcriptions (page Relecture);tests app/tests (113), RECETTE.md, application V3
+A1-07;Annexe 1 : sources, indexation, veille, questions-réponses;Indexation par thème, article, numéro, date, organisme, procédure, phase, nature, mots-clés;T1.4;P1;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-08;Annexe 1 : sources, indexation, veille, questions-réponses;Original, URL, date de collecte et de vérification, empreinte, historique;T1.2;P1;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-09;Annexe 1 : sources, indexation, veille, questions-réponses;Doublons, versions remplacées, modificatifs, renvois, transitions;T1.3;P1;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-10;Annexe 1 : sources, indexation, veille, questions-réponses;Recherche arabe et français avec passage et page ou article;T1.5;P1;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-11;Annexe 1 : sources, indexation, veille, questions-réponses;Aucune pratique d’un dossier généralisée en règle;T3.1 T5.3;P3 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-12;Annexe 1 : sources, indexation, veille, questions-réponses;Veille quotidienne les jours ouvrables et à la demande;T8.1;P8;Attend l’AFI;"Serveur allumé ; certificat du portail expiré à traiter";Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-13;Annexe 1 : sources, indexation, veille, questions-réponses;"Détecter publications, mises à jour, retraits ; rapport même sans nouveauté";T8.1;P8;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-14;Annexe 1 : sources, indexation, veille, questions-réponses;Fiche de nouveauté complète et comparaison au référentiel;T8.2;P8;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-15;Annexe 1 : sources, indexation, veille, questions-réponses;"Activation après validation juridique ; journal des validations et rejets";T8.2 T2.3;P2 P8;Attend l’AFI;Administrateur juridique à désigner;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-16;Annexe 1 : sources, indexation, veille, questions-réponses;Distinguer question, faits, réponse et portée;T5.8;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-17;Annexe 1 : sources, indexation, veille, questions-réponses;"Associer réponse et question ; avertir si cas différent ; pas d’extrapolation";T5.8;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-18;Annexe 1 : sources, indexation, veille, questions-réponses;Priorité au texte juridique sur la réponse ONMP;T5.3 T5.8;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-19;Annexe 1 : sources, indexation, veille, questions-réponses;Questions déposées : preuve, réponse, pièces, cinq statuts;T6.6;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A1-20;Annexe 1 : sources, indexation, veille, questions-réponses;Recherche par mots-clés et thèmes;T1.5 T5.8;P1 P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-01;Annexe 2 : référentiel des délais;Référentiel unique, de la programmation au règlement, modifiable sans développement;T3.1;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-02;Annexe 2 : référentiel des délais;Délai réglementaire : texte, article, version, fait générateur, méthode;T3.1 T3.4;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-03;Annexe 2 : référentiel des délais;Délai interne : référence, date, service, jamais qualifié de légal;T3.10;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-04;Annexe 2 : référentiel des délais;Délai contractuel issu du marché, CCAG, ordre ou avenant;T7.2 T3.1;P3 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-05;Annexe 2 : référentiel des délais;Délai indicatif présenté comme pilotage;T3.1;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-06;Annexe 2 : référentiel des délais;Données obligatoires : identifiant, phase, catégorie, source, déclencheur et pièce, durée et unité;T3.1;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-07;Annexe 2 : référentiel des délais;Règles de computation, responsable et escalade;T3.2 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-08;Annexe 2 : référentiel des délais;Historique des calculs, corrections, validations;T3.3;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-09;Annexe 2 : référentiel des délais;Module des notes DG : import, classement, rattachement, extraction après validation;T3.10;P3;Attend l’AFI;Notes à fournir;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-10;Annexe 2 : référentiel des délais;Délai de 15 jours ouvrables paramétrable, inactif sans note validée;T3.10;P3;Décision;D6 : ouvrables ou calendaires;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-11;Annexe 2 : référentiel des délais;"Autres notes internes ; aucune durée inventée";T3.10;P3;Attend l’AFI;Notes à fournir;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-01;Annexe 2 : référentiel des délais;Matrice des délais : Programmation et plan;T3.1 T4.7 T4.1;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-02;Annexe 2 : référentiel des délais;Matrice des délais : Préparation du dossier;T3.1 T4.7 T6.2;P3 P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-03;Annexe 2 : référentiel des délais;Matrice des délais : Publicité et réception;T3.1 T4.7 T4.3;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-04;Annexe 2 : référentiel des délais;Matrice des délais : Éclaircissements et additifs;T3.1 T4.7 T4.3;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-05;Annexe 2 : référentiel des délais;Matrice des délais : Ouverture;T3.1 T4.7 T4.4;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-06;Annexe 2 : référentiel des délais;Matrice des délais : Évaluation;T3.1 T4.7 T3.10 T6.4;P3 P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-07;Annexe 2 : référentiel des délais;Matrice des délais : Transmission au contrôle;T3.1 T4.7 T4.5;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-08;Annexe 2 : référentiel des délais;Matrice des délais : Levée des réserves;T3.1 T4.7 T4.5;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-09;Annexe 2 : référentiel des délais;Matrice des délais : Attribution à notification;T3.1 T4.7 T4.6;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-10;Annexe 2 : référentiel des délais;Matrice des délais : Exécution contractuelle;T3.1 T4.7 T7.2;P3 P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-11;Annexe 2 : référentiel des délais;Matrice des délais : Réceptions et décomptes;T3.1 T4.7 T7.4 T7.8;P3 P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-12;Annexe 2 : référentiel des délais;Matrice des délais : Paiement et mandatement;T3.1 T4.7 T7.4;P3 P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-13;Annexe 2 : référentiel des délais;Matrice des délais : Règlement définitif;T3.1 T4.7 T7.8;P3 P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+MAT-14;Annexe 2 : référentiel des délais;Matrice des délais : Garanties et clôture;T3.1 T4.7 T7.6 T7.8;P3 P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-12;Annexe 2 : référentiel des délais;Calcul déterministe et détail vérifiable;T3.2 T3.4;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-13;Annexe 2 : référentiel des délais;Complétude du dossier constatée et validée par un agent;T4.5;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-14;Annexe 2 : référentiel des délais;Suspensions et prorogations sur pièce validée;T3.2;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-15;Annexe 2 : référentiel des délais;Alertes paramétrables jusqu’à l’information de la Direction Générale;T4.7;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A2-16;Annexe 2 : référentiel des délais;Calcul rétroactif et reconstitution à une date;T3.3;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A3-01;Annexe 3 : recette, documents attendus, références;Test de recette : Hiérarchie des sources;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-02;Annexe 3 : recette, documents attendus, références;Test de recette : Version temporelle;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-03;Annexe 3 : recette, documents attendus, références;Test de recette : Contradiction;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-04;Annexe 3 : recette, documents attendus, références;Test de recette : Veille;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-05;Annexe 3 : recette, documents attendus, références;Test de recette : Questions et FAQ;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-06;Annexe 3 : recette, documents attendus, références;Test de recette : Délais internes;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-07;Annexe 3 : recette, documents attendus, références;Test de recette : Délais réglementaires;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-08;Annexe 3 : recette, documents attendus, références;Test de recette : Calcul;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-09;Annexe 3 : recette, documents attendus, références;Test de recette : Audit;T9.1;P9;Prévu;;Réalisé, à valider par l’AFI;conduire et signer la recette juridique;tests app/tests (113), RECETTE.md, application V3
+A3-10;Annexe 3 : recette, documents attendus, références;Notes DG, manuel, modèles, CCAG utilisés, questions ONMP, liste des habilités;T0.4 T1.7;P0 P1;Attend l’AFI;À remettre avant le paramétrage définitif;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A3-11;Annexe 3 : recette, documents attendus, références;Accès autorisé au portail et aux espaces AFI;T0.4 T8.1;P0 P8;Attend l’AFI;Accès aux espaces AFI;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+A3-12;Annexe 3 : recette, documents attendus, références;Références officielles en ligne et découverte des nouvelles rubriques;T1.6 T8.1;P1 P8;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CB-01;Cahier des besoins : objectifs et architecture;Agent unique et centralisé, interface commune, modules spécialisés;T0.1 T2.1;P0 P2;Décision;Compatible avec les trois assistants du CC sous forme de profils;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CB-02;Cahier des besoins : objectifs et architecture;Faciliter le travail, respecter les règles, suivre les délais, tracer;T2.3 T4.2;P2 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CB-03;Cahier des besoins : objectifs et architecture;Objectifs : passation, recherche de textes, exécution, échéances, pilotage;T4.2 T5.2 T7.1 T4.7 T4.8;P4 P5 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CB-04;Cahier des besoins : objectifs et architecture;Module 1 : passation;T4.2 T6.4;P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CB-05;Cahier des besoins : objectifs et architecture;Module 2 : exécution;T7.1;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CB-06;Cahier des besoins : objectifs et architecture;Module 3 : juridique;T5.2;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CB-07;Cahier des besoins : objectifs et architecture;Module 4 : pilotage, reporting, alertes;T4.7 T4.8;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-01;Cahier des besoins : passation (3.1);Plan prévisionnel annuel;T4.1 T2.5;P2 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-02;Cahier des besoins : passation (3.1);Programmés, réalisés, non programmés;T4.1;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-03;Cahier des besoins : passation (3.1);Dates prévues contre réelles;T4.1;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-04;Cahier des besoins : passation (3.1);Besoins et estimations;T6.1;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-05;Cahier des besoins : passation (3.1);Proposition de procédure;T3.5;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-06;Cahier des besoins : passation (3.1);Vérification des pièces;T6.2;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-07;Cahier des besoins : passation (3.1);Projets d’avis, lettres, PV, rapports;T6.5;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-08;Cahier des besoins : passation (3.1);TUNEPS, délais, questions des soumissionnaires;T4.3;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-09;Cahier des besoins : passation (3.1);Ouverture et évaluation assistées;T4.4 T6.4;P4 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-10;Cahier des besoins : passation (3.1);Comparatifs et vérification des calculs;T6.4;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-11;Cahier des besoins : passation (3.1);Observations et dossiers transmis;T4.5;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-12;Cahier des besoins : passation (3.1);Validité des offres, signature, enregistrement;T3.8 T4.6;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBP-13;Cahier des besoins : passation (3.1);Documents générés soumis à validation;T6.5 T2.4;P2 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-01;Cahier des besoins : exécution (3.2);Fiche de suivi;T7.1;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-02;Cahier des besoins : exécution (3.2);Ordres de service;T7.2;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-03;Cahier des besoins : exécution (3.2);Délais et avancement;T7.2 T7.3;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-04;Cahier des besoins : exécution (3.2);Décomptes et paiements;T7.4;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-05;Cahier des besoins : exécution (3.2);Pénalités avec formule;T3.7 T7.7;P3 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-06;Cahier des besoins : exécution (3.2);Avenants;T7.5;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-07;Cahier des besoins : exécution (3.2);Garanties;T7.6;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-08;Cahier des besoins : exécution (3.2);Réceptions;T7.8;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBE-09;Cahier des besoins : exécution (3.2);Règlement et clôture;T7.8;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBJ-01;Cahier des besoins : juridique (3.3);Décret, circulaires, CCAG, cahiers des marchés, guides, procédures internes;T1.2 T1.7 T2.7;P1 P2;Attend l’AFI;Cahiers des marchés et internes;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBJ-02;Cahier des besoins : juridique (3.3);Référence, article et lien;T5.2;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBJ-03;Cahier des besoins : juridique (3.3);Distinguer les obligations, signaler les contradictions, recommander une validation;T5.3;P5;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBJ-04;Cahier des besoins : juridique (3.3);Projets de correspondances, notes, rapports;T6.5;P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBJ-05;Cahier des besoins : juridique (3.3);Veille chaque jour ouvrable;T8.1;P8;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-01;Cahier des besoins : pilotage et alertes (3.4);Nombre programmés, réalisés, infructueux, non programmés;T4.8;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-02;Cahier des besoins : pilotage et alertes (3.4);Avancement des procédures;T4.8;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-03;Cahier des besoins : pilotage et alertes (3.4);Marchés en exécution;T7.10;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-04;Cahier des besoins : pilotage et alertes (3.4);Montants et indicateurs financiers;T4.8 T7.10;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-05;Cahier des besoins : pilotage et alertes (3.4);Retards;T4.8 T7.3;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-06;Cahier des besoins : pilotage et alertes (3.4);Échéances des commissions, du Conseil et des instances;T4.5 T4.8;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-07;Cahier des besoins : pilotage et alertes (3.4);Alertes : publication et traitement;T4.7;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-08;Cahier des besoins : pilotage et alertes (3.4);Alertes : rapports d'évaluation;T4.7 T3.10;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-09;Cahier des besoins : pilotage et alertes (3.4);Alertes : validité J60, J90, J120;T3.8 T4.7;P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-10;Cahier des besoins : pilotage et alertes (3.4);Alertes : commissions de contrôle;T4.7;P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-11;Cahier des besoins : pilotage et alertes (3.4);Alertes : exécution et paiement;T4.7 T7.4;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-12;Cahier des besoins : pilotage et alertes (3.4);Alertes : garanties et réceptions;T4.7 T7.6 T7.8;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-13;Cahier des besoins : pilotage et alertes (3.4);Alertes : règlement définitif;T4.7 T7.8;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-14;Cahier des besoins : pilotage et alertes (3.4);"Moteur paramétrable ; origine, date et règle affichées";T3.1 T3.4;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBA-15;Cahier des besoins : pilotage et alertes (3.4);"Délais légaux, contractuels, internes distingués ; 15 jours internes";T3.1 T3.10;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBT-01;Cahier des besoins : données, technique, gestion, livrables (4 et 5);Base : plans, fournisseurs, commissions et PV, marchés, OS, décomptes, avenants, garanties, réceptions, documents, échéances, historiques;T2.1 T2.6;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBT-02;Cahier des besoins : données, technique, gestion, livrables (4 et 5);Import des fichiers Excel en conservant l’historique;T2.5;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBT-03;Cahier des besoins : données, technique, gestion, livrables (4 et 5);"Web sur ordinateur, tablette, téléphone ; arabe et français";T2.9;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBT-04;Cahier des besoins : données, technique, gestion, livrables (4 et 5);"Import PDF, Word, Excel ; OCR arabe ; recherche";T1.6 T1.1 T1.5;P1;Prévu;;Réalisé, à valider par l’AFI;relire les transcriptions (page Relecture);tests app/tests (113), RECETTE.md, application V3
+CBT-05;Cahier des besoins : données, technique, gestion, livrables (4 et 5);TUNEPS en consultation seule;T8.3;P8;Attend l’AFI;Possibilité technique et autorisation;Réalisé, à valider par l’AFI;obtenir un acces TUNEPS;tests app/tests (113), RECETTE.md, application V3
+CBT-06;Cahier des besoins : données, technique, gestion, livrables (4 et 5);Profils, droits, confidentialité, traçabilité;T2.2 T2.3 T2.7;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBT-07;Cahier des besoins : données, technique, gestion, livrables (4 et 5);"Aide à la décision ; aucune élimination, attribution, signature, notification, validation de paiement";T2.4;P2;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBT-08;Cahier des besoins : données, technique, gestion, livrables (4 et 5);Livrables : analyse et conception;T0.2;P0;Prévu;;Réalisé, à valider par l’AFI;relire ARCHITECTURE.md;tests app/tests (113), RECETTE.md, application V3
+CBT-09;Cahier des besoins : données, technique, gestion, livrables (4 et 5);Livrables : référentiel, agent, base et import, délais et tableaux;T1.2 T2.5 T3.1 T4.8;P1 P2 P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+CBT-10;Cahier des besoins : données, technique, gestion, livrables (4 et 5);Livrables : tests, documentation, démonstration;T9.2 T9.5 T9.6;P9;Prévu;;Réalisé, à valider par l’AFI;former les agents;tests app/tests (113), RECETTE.md, application V3
+IMG-01;Visuel « Cas d'usage 2 »;"Élaboration du plan annuel ; dossiers et modèles ; conseil réglementaire";T4.1 T6.1 T6.5 T5.2;P4 P5 P6;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+IMG-02;Visuel « Cas d'usage 2 »;Avancement physique et financier des marchés d’études et de travaux;T7.3;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+IMG-03;Visuel « Cas d'usage 2 »;Suivi et coordination des bureaux d'études et entreprises;T7.9;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+IMG-04;Visuel « Cas d'usage 2 »;Alertes sur écarts, retards et risques;T4.7 T7.3;P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+IMG-05;Visuel « Cas d'usage 2 »;"Tableau de bord global des projets d'aménagement ; délais, budgets, avancement";T4.8 T7.10 T2.6;P2 P4 P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+IMG-06;Visuel « Cas d'usage 2 »;Aide à la décision et scénarios pour le programme;T7.10;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PEN-01;Note sur les pénalités de retard et fichiers Excel;Retard sur l’ensemble ou sur une partie du marché;T3.7;P3;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PEN-02;Note sur les pénalités de retard et fichiers Excel;Fraction par jour fixée au marché, sur le montant hors TVA, plafond 5 % du montant final hors TVA;T3.7 T7.7;P3 P7;Attend l’AFI;Taux de chaque marché;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+PEN-03;Note sur les pénalités de retard et fichiers Excel;Application sans mise en demeure, sans exclure dommages ni résiliation;T7.7;P7;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+XLS-01;Note sur les pénalités de retard et fichiers Excel;Suivi : prévu et réel, TUNEPS, ouverture, évaluation, autorisation DG au-delà de 15 jours, validité;T2.5 T4.2 T3.8;P2 P3 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+XLS-02;Note sur les pénalités de retard et fichiers Excel;Suivi : commissions interne et supérieure, Conseil d'Administration, signature, enregistrement, montant;T2.5 T4.5 T4.6;P2 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3
+XLS-03;Note sur les pénalités de retard et fichiers Excel;"Plan : montants, délai, mode, procédure, financement, neuf dates prévisionnelles ; consultations avec avis du PDG";T2.5 T4.1;P2 P4;Prévu;;Réalisé;;tests app/tests (113), RECETTE.md, application V3

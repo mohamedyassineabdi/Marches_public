@@ -1,0 +1,21 @@
+﻿numero;gravite;domaine;constat;traitement;etat
+A01;majeure;Juridique;Toutes les regles, seuils et etapes sont au statut 'non validee'.;Validation par l'administrateur juridique de l'AFI (page Regles et delais, Parcours).;ouverte - AFI
+A02;majeure;Juridique;"Le cahier des charges attribue a l'art. 51 l'invitation de la commission d'achats 3 jours ouvrables avant l'ouverture ; ce delai ne figure pas dans le texte initial de l'art. 51 (JORT 22/2014).";Confirmer la source (manuel AFI ? modification ulterieure ?). Regle marquee 'a verifier'.;ouverte - AFI
+A03;majeure;Donnees;Aucune note DG, manuel de l'art. 51, decision de commission ni dossier de marche reel fourni.;Deposer ces documents (Referentiel, Notes internes, Commissions) puis valider.;ouverte - AFI
+A04;moyenne;Referentiel;Version consolidee du decret 2014-1039 absente : seules les modifications de 2018 (art. 53 et 77) sont enregistrees.;Le referent juridique verifie les autres modifications et les saisit (Coherence et versions).;ouverte - AFI
+A05;moyenne;Referentiel;"Textes arabes issus de la reconnaissance de caracteres non relus (Gemini ; Tesseract pour quelques pages, qualite moindre).";"Relecture prioritaire des CCAG et circulaires ; origine affichee a chaque citation.";ouverte
+A06;moyenne;Recherche;Jeu de questions : article attendu dans les 5 premiers resultats pour 83 % des questions en francais, 76 % en arabe, 66 % en dialecte tunisien (recherche seule). Le glossaire dialectal a ete ajuste sur ce meme jeu : le taux reel sur des questions nouvelles peut etre plus bas.;"Faire relire et completer le jeu par l'AFI (T1.8) avec des questions nouvelles ; l'assistant complete par lire_article.";ouverte
+A11;moyenne;Juridique;Quorum de la commission d'achats : le decret (art. 51, texte initial) exige tous les membres, le guide HAICOP la majorite.;"Le decret est applique ; point P-19 du registre a confirmer.";ouverte - AFI
+A12;mineure;Veille;Annonce HAICOP : droit de timbre de 20 DT par cahier des charges (loi de finances 2026, art. 20).;"Nouveaute a examiner ; applicabilite a l'AFI a verifier (P-13).";ouverte - AFI
+A07;moyenne;Integration;"TUNEPS : aucune API ni autorisation ; import d'export manuel seulement.";Demande d'acces a la HAICOP / unite d'achat en ligne.;ouverte - AFI
+A08;moyenne;Securite;"Hebergement sur un poste ; trafic non chiffre en mode --reseau ; pas de test d'intrusion independant.";Serveur interne AFI derriere HTTPS, test d'intrusion, conformite decret-loi 2023-17.;ouverte - AFI
+A09;moyenne;Modele;Gemini gratuit : quotas, indisponibilites, donnees exploitables par le fournisseur.;"Offre payante ou modele autorise ; ne pas saisir d'informations confidentielles.";ouverte - AFI
+A10;mineure;Calendrier;Fetes religieuses 2026-2027 estimees.;Confirmer chaque annee (Regles et delais).;ouverte - AFI
+C01;majeure;Referentiel;Articles 1 a 13 du decret melanges a un arrete publie dans le meme JORT.;Decoupage borne au texte du decret (FR et AR).;corrigee
+C02;majeure;Regles;Convocation de la commission d'ouverture en jours calendaires alors que l'art. 58 exige des jours ouvrables.;Regle corrigee (non validee).;corrigee
+C03;moyenne;Regles;Plafond des penalites superieur a 5 % signale comme anomalie alors que l'art. 171 autorise une derogation par les cahiers des charges.;Constat ramene a 'a verifier'.;corrigee
+C04;majeure;Securite;51 vulnerabilites connues dans 6 dependances (starlette, jinja2, python-multipart...).;"Dependances mises a jour ; pip-audit : aucune vulnerabilite connue.";corrigee
+C05;mineure;Securite;Caracteres de controle bidirectionnels litteraux dans le code (bandit B613).;Remplaces par des sequences d'echappement.;corrigee
+C06;majeure;Securite;Schema de l'API (/openapi.json) accessible sans connexion.;"Desactive ; test sur toutes les routes.";corrigee
+C07;majeure;Referentiel;CCAG arabes : articles numerotes en lettres non reconnus, tout le CCAG etudes range sous l'art. 1.;"Lecture des ordinaux arabes ; 25, 31 et 50 articles distincts.";corrigee
+C08;moyenne;Veille;"Page arabe de la legislation introuvable (404) ; rubriques du portail suivies selon une liste figee ; retraits non signales.";Adresse corrigee, decouverte automatique des rubriques, retraits enregistres.;corrigee

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Marches') }} <span class="doux">({{ marches|length }})</span></h1>
+<div class="ligne-actions">{% if peut('saisir_execution') %}<a class="bouton" href="/marches/nouveau">{{ t('Nouveau marche') }}</a>{% endif %}
+<span class="doux">Une fiche marché se crée aussi depuis un lot attribué (fiche de la procédure).</span></div>
+<div class="carte table-boite"><table>
+<tr><th>{{ t('Reference') }}</th><th>{{ t('Objet') }}</th><th>{{ t('Titulaire') }}</th><th class="num">Montant TTC</th><th class="num">Avancement</th><th>Fin contractuelle</th><th>Retard</th><th>{{ t('Statut') }}</th></tr>
+{% for m in marches %}
+<tr><td><a href="/marches/{{ m.id }}">{{ m.reference }}</a></td><td dir="auto">{{ m.objet[:100] }}</td><td dir="auto">{{ m.titulaire }}</td>
+<td class="num">{{ montant(m.montant_ttc) if m.montant_ttc else '' }}</td><td class="num">{{ '%g %%' % m.avancement_physique if m.avancement_physique is not none else '' }}</td>
+<td class="num">{{ fr(m.retard.fin) if m.retard else 'OS de commencement manquant' }}</td>
+<td>{% if m.retard and m.retard.retard %}<span class="badge b-depassee">{{ m.retard.retard }} j</span>{% endif %}</td><td>{{ m.statut }}</td></tr>
+{% else %}<tr><td colspan="8" class="doux">Aucun marché suivi. Aucune donnée d'exécution n'a été fournie : créez les fiches depuis les lots attribués.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

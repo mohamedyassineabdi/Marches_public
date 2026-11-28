@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Veille') }} <span class="doux">(portail national de la commande publique)</span></h1>
+<p class="doux">Relevé automatique chaque jour ouvrable (et à la demande), avec rapport même sans nouveauté. La collecte ne vaut pas validation : chaque nouveauté attend la décision de l'administrateur juridique. Le certificat du portail est expiré depuis le 16/11/2026 : seule la date d'expiration est ignorée, sur autorisation de l'AFI.</p>
+{% if peut('gerer_referentiel') %}<form method="post"><button>Lancer un relevé maintenant</button></form>{% endif %}
+<h2>FAQ officielle de l'ONMP</h2>
+<div class="carte">
+  <p>{% if faq %}<b>{{ faq.n }}</b> questions et réponses intégrées au référentiel (collecte du {{ (faq.date_collecte or '')[:16]|replace('T', ' ') }}), consultables dans <a href="/referentiel/onmp_faq_ar">le référentiel</a> et utilisées par l'assistant.{% else %}La FAQ n'est pas encore intégrée.{% endif %}</p>
+  <p class="doux">Les réponses de l'ONMP sont un éclairage officiel sur des cas particuliers, pas des textes réglementaires : l'assistant le rappelle à chaque citation. Contenu publié en arabe uniquement.</p>
+  {% if peut('gerer_referentiel') %}<form method="post" action="/veille/faq"><button class="second">Mettre à jour la FAQ depuis le portail</button></form>{% endif %}
+</div>
+<h2>Sources</h2>
+<div class="carte table-boite"><table><tr><th>Rubrique</th><th>Adresse</th><th>Dernière vérification</th><th>État</th></tr>
+{% for s in sources %}<tr><td>{{ s.nom }}</td><td class="doux" dir="ltr">{{ s.url }}</td><td>{{ (s.derniere_verification or '')[:16] }}</td><td class="doux">{{ s.statut }}</td></tr>{% endfor %}</table></div>
+<h2>Relevés</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Résumé</th><th>Détail</th><th>Déclenché par</th></tr>
+{% for r in releves %}<tr><td>{{ r.date[:16] }}</td><td>{{ r.resume }}</td><td class="doux">{{ r.details[:300] }}</td><td>{{ r.declenche_par }}</td></tr>{% else %}<tr><td class="doux" colspan="4">Aucun relevé.</td></tr>{% endfor %}</table></div>
+<h2>Nouveautés à examiner</h2>
+<div class="carte table-boite"><table><tr><th>Détectée le</th><th>Rubrique</th><th>Titre</th><th>Statut</th><th></th></tr>
+{% for n in nouveautes %}<tr><td>{{ n.detecte_le[:10] }}</td><td>{{ n.source }}</td><td dir="auto"><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.titre }}</a>{% if n.resume %}<div class="doux">{{ n.resume }}</div>{% endif %}</td>
+<td>{{ n.statut }} {{ n.traite_par or '' }}</td>
+<td>{% if peut('valider_regles') %}<details><summary>traiter</summary><form method="post" class="champs"><input type="hidden" name="nouveaute" value="{{ n.id }}">
+<div class="large"><label>Résumé fidèle</label><textarea name="resume">{{ n.resume }}</textarea></div>
+<div class="large"><label>Incidence potentielle (procédures, délais, règles touchées)</label><textarea name="incidence">{{ n.incidence }}</textarea></div>
+<div><label>Décision</label><select name="statut"><option>a examiner</option><option>integree</option><option>sans incidence</option><option>rejetee</option></select></div>
+<div><label>Motif</label><input type="text" name="motif" value="{{ n.motif }}"></div><div><button>{{ t('Enregistrer') }}</button></div></form></details>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="doux">Aucune nouveauté (le premier relevé enregistre l'état initial).</td></tr>{% endfor %}</table></div>
+{% endblock %}

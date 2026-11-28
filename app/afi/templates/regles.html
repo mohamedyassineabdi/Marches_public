@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Regles et delais') }}</h1>
+<p class="doux">Référentiel unique des délais : quatre catégories, source, déclencheur, durée et unité, calcul. Modifiable sans développement par l'administrateur juridique ; toute modification est historisée. Voir aussi les <a href="/notes">{{ t('Notes internes') }}</a> de la Direction Générale.</p>
+<div class="carte table-boite"><table>
+<tr><th>Règle</th><th>Catégorie</th><th>Source</th><th>Déclencheur</th><th class="num">Durée</th><th>Unité</th><th>Statut</th><th></th></tr>
+{% for r in regles %}
+<tr id="{{ r.code }}"><td><b>{{ r.libelle }}</b><div class="doux" dir="rtl">{{ r.libelle_ar }}</div><div class="doux">{{ r.code }} · {{ r.phase }} · {{ r.responsable }}</div></td>
+<td>{{ CATEGORIES[r.categorie] }}</td><td class="doux">{{ epure(r.source) }} {{ epure(r.article) }}</td><td class="doux">{{ r.declencheur }}</td>
+<td class="num">{{ r.duree if r.duree is not none else 'selon marché' }}</td><td>{{ r.unite }}{% if r.sens == 'avant' %} (avant){% endif %}</td>
+<td>{% if r.statut == 'validee' %}<span class="badge b-validee">validée</span>{% endif %}{% if not r.actif %} <span class="badge b-inactive">inactive</span>{% endif %}
+  {% if r.valide_par %}<div class="doux">{{ r.valide_par }} {{ r.valide_le[:10] }}</div>{% endif %}</td>
+<td>{% if epure(r.commentaire) %}<div class="doux">{{ epure(r.commentaire) }}</div>{% endif %}
+{% if peut('valider_regles') %}<details><summary>modifier</summary><form method="post" action="/regles/{{ r.code }}" class="champs">
+  <div><label>Libellé</label><input type="text" name="libelle" value="{{ r.libelle }}"></div>
+  <div><label>Source</label><input type="text" name="source" value="{{ r.source }}"></div>
+  <div><label>Article</label><input type="text" name="article" value="{{ r.article }}"></div>
+  <div><label>Version</label><input type="text" name="version" value="{{ r.version }}"></div>
+  <div><label>Déclencheur</label><input type="text" name="declencheur" value="{{ r.declencheur }}"></div>
+  <div><label>Durée</label><input type="number" name="duree" value="{{ r.duree if r.duree is not none }}"></div>
+  <div><label>Unité</label><select name="unite"><option {{ 'selected' if r.unite == 'calendaires' }}>calendaires</option><option {{ 'selected' if r.unite == 'ouvrables' }}>ouvrables</option></select></div>
+  <div><label>Sens</label><select name="sens"><option value="apres" {{ 'selected' if r.sens == 'apres' }}>après</option><option value="avant" {{ 'selected' if r.sens == 'avant' }}>avant</option></select></div>
+  <div><label>Rappel (jours avant)</label><input type="number" name="rappel_jours" value="{{ r.rappel_jours }}"></div>
+  <div><label>Responsable</label><input type="text" name="responsable" value="{{ r.responsable }}"></div>
+  <div><label>Date d'effet</label><input type="date" name="date_effet" value="{{ r.date_effet }}"></div>
+  <div><label><input type="checkbox" name="report_ferie" value="1" {{ 'checked' if r.report_ferie }}> reporter si jour non ouvrable</label>
+       <label><input type="checkbox" name="actif" value="1" {{ 'checked' if r.actif }}> active</label></div>
+  <div class="large"><label>Commentaire</label><input type="text" name="commentaire" value="{{ r.commentaire }}"></div>
+  <div class="large"><label>Motif de la modification</label><input type="text" name="motif"></div>
+  <div class="large"><button>{{ t('Enregistrer') }}</button> <button name="valider" value="1" class="second">{{ t('Enregistrer') }} et {{ t('Valider') }}</button></div>
+</form></details>{% endif %}</td></tr>
+{% endfor %}
+</table></div>
+
+<h2 id="seuils">Seuils (art. 5, 50 et 164)</h2>
+<div class="carte table-boite"><table>
+<tr><th>Type</th><th>Nature</th><th>Libellé</th><th class="num">Minimum</th><th class="num">Maximum</th><th>Source</th><th>Statut</th><th></th></tr>
+{% for s in seuils %}<tr><td>{{ s.type }}</td><td>{{ s.nature }}</td><td>{{ s.libelle }}<div class="doux">{{ s.organe }}</div></td>
+<td class="num">{{ montant(s.minimum) if s.minimum else '' }}</td><td class="num">{{ montant(s.maximum) if s.maximum else '' }}</td>
+<td class="doux">{{ s.article }} · effet {{ s.date_effet }}</td><td><span class="badge b-{{ s.statut|replace(' ', '_') }}">{{ s.statut }}</span></td>
+<td>{% if peut('valider_regles') %}<details><summary>modifier</summary><form method="post" action="/seuils/{{ s.id }}" class="champs">
+<div><label>Minimum</label><input type="number" name="minimum" value="{{ s.minimum if s.minimum is not none }}"></div>
+<div><label>Maximum</label><input type="number" name="maximum" value="{{ s.maximum if s.maximum is not none }}"></div>
+<div><label>Date d'effet</label><input type="date" name="date_effet" value="{{ s.date_effet }}"></div>
+<div><button>{{ t('Enregistrer') }}</button> <button name="valider" value="1" class="second">{{ t('Valider') }}</button></div></form></details>{% endif %}</td></tr>{% endfor %}
+</table></div>
+
+<h2 id="parametres">Paramètres</h2>
+<div class="carte"><form method="post" action="/parametres" class="champs">
+{% for p in parametres %}{% set modifiable = peut('valider_regles') or (peut('saisir_finance') and p.cle.startswith(('tmm_', 'interets_'))) %}<div><label>{{ p.libelle }}</label><input type="text" name="{{ p.cle }}" value="{{ p.valeur }}" {{ 'disabled' if not modifiable }}></div>{% endfor %}
+{% if peut('valider_regles') or peut('saisir_finance') %}<div><button>{{ t('Enregistrer') }}</button></div>{% endif %}
+</form></div>
+
+<h2 id="feries">Jours fériés</h2>
+<p class="doux">Les fêtes religieuses sont estimées et doivent être confirmées par le calendrier officiel. Utilisés uniquement pour les délais en jours ouvrables ou reportés.</p>
+<div class="carte table-boite"><table>
+{% for f in feries %}<tr><td class="num">{{ fr(f.date) }}</td><td>{{ f.libelle }}</td><td>{% if f.statut == 'confirme' %}<span class="badge b-validee">confirmé</span>{% endif %}</td>
+<td>{% if peut('valider_regles') %}<form method="post" action="/feries" class="en-ligne"><input type="hidden" name="date" value="{{ f.date }}"><input type="hidden" name="libelle" value="{{ f.libelle }}"><input type="hidden" name="confirme" value="1"><button class="petit second">confirmer</button></form>
+<form method="post" action="/feries" class="en-ligne"><input type="hidden" name="supprimer" value="{{ f.date }}"><button class="petit second">×</button></form>{% endif %}</td></tr>{% endfor %}
+</table>
+{% if peut('valider_regles') %}<form method="post" action="/feries" class="champs"><div><label>Date</label><input type="date" name="date"></div><div><label>Libellé</label><input type="text" name="libelle"></div>
+<div><label><input type="checkbox" name="confirme" value="1"> confirmé</label></div><div><button>{{ t('Ajouter') }}</button></div></form>{% endif %}
+</div>
+{% if historique %}<h2>Historique des modifications</h2><div class="carte table-boite"><table>{% for h in historique %}<tr><td>{{ h.date[:16] }}</td><td>{{ h.code }}</td><td>{{ h.utilisateur }}</td><td>{{ h.motif }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

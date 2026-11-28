@@ -1,0 +1,65 @@
+Liste des fournisseurs Cloud labélisés
+
+Version  Date                 Nature de modification
+
+  1.0    04/04/2024  Version initiale
+  1.1    12/07/2024  Ajout de 02 nouveaux fournisseurs Cloud labélisés
+  1.2    16/07/2024  Ajout de 03 nouveaux fournisseurs Cloud labélisés
+  1.3    19/07/2024  Ajout d’un 01 nouveau fournisseur Cloud labélisé
+  2.0    04/04/2025  Renouvellement d’un label N-Cloud pour un fournisseur
+  2.1    12/04/2025  Renouvellement d’un label N-Cloud pour un fournisseur
+  2.2    08/07/2025  Etat de suivi des demandes de renouvellement
+  2.3    12/07/2025  Etat de suivi des demandes de renouvellement
+  3.0    18/07/2025  Renouvellement d’un label N-Cloud pour un fournisseur
+  3.1    11/09/2025  Ajout d’un 01 nouveau fournisseur Cloud labélisé
+  3.2    18/11/2025  Renouvellement de deux labels N-Cloud pour deux fournisseurs
+                     Non renouvellement de deux labels N-Cloud pour deux fournisseurs
+  3.3    20/11/2025  Renouvellement d’un label N-Cloud pour un fournisseur
+
+                              Critère de diffusion
+
+Public               Interne  Confidentiel          Secret
+                                                                                                                      Version : 3.3
+
+                                        Liste des fournisseurs Cloud labélisés Date : 20/11/2025
+
+                           Liste des fournisseurs Cloud labélisés
+
+Identifiant                                                                         Dernier délais                                   Observations
+unique du                                                                            de dépôt du
+             Raison sociale    Type du  Type(s) de Service   Date de    Durée de      dossier de
+   label                        label                       délivrance   validité  renouvellement
+
+N0012025     Next Step IT      N-Cloud  IaaS                04/04/2025  1 an       03/01/2026
+
+N0022025     Focus Technology  N-Cloud  IaaS                12/04/2025  1 an       11/01/2026
+                   Solutions
+
+N0032025     Tunisie Télécom   N-Cloud  IaaS, Espace de     18/07/2025  1 an       17/04/2026
+                                           colocation
+
+N0042025     NEOLedge          N-Cloud  SaaS                11/09/2025  1 an       10/06/2026                                          ELISE en
+                                                                                                                                     mode SaaS
+
+                                                                                                                                                   2
+                                                                                                                     Version : 3.3
+
+                                       Liste des fournisseurs Cloud labélisés Date : 20/11/2025
+
+N0052025  Dataxion            N-Cloud  Espace de          12/07/2025  1 an  11/04/2026
+                                       colocation
+
+N0062025  Réseaux Formation   N-Cloud  IaaS,PaaS          12/07/2025  1 an  11/04/2026
+            et Conseils(RFC)                                          1 an  11/04/2026
+
+N0072025  Ooredoo Tunisie     N-Cloud  IaaS, PaaS, SaaS,  12/07/2025
+                                           Espace de
+                                           colocation
+
+N.B: Le fournisseur des services informatique en nuage labélisé doit notifier l'Agence Nationale de la Cyber Sécurité" de tout
+
+changement touchant la plateforme de gestion Cloud, les services Cloud fournis et le personnel intervenant pour ces
+services.
+
+                                                                                                                                    3
+

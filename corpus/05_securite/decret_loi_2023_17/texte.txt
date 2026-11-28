@@ -1,0 +1,409 @@
+   Prend le décret-loi dont la teneur suit :                   Prend le décret-loi dont la teneur suit :
+
+   Article premier - Est approuvée, la convention de           Article premier - Est approuvé, le contrat de prêt
+garantie annexée au présent décret-loi, signée à Tunis      annexé au présent décret-loi, conclu à Tunis le 22
+le 16 décembre 2022 et au Luxembourg le 28                  décembre 2022 entre la République tunisienne et
+décembre 2022 entre la République tunisienne et la          l'Institut allemand de crédit pour la reconstruction
+Banque européenne d'investissement, relative au prêt        (KFW), d’un montant jusqu’à concurrence de quatre-
+accordé à la Société tunisienne de l'électricité et du      vingt-dix millions trois cent mille (90.300.000,00)
+gaz d'un montant de soixante-dix millions                   d’Euros, relatif au « programme d'amélioration du
+(70.000.000) de Dollars américains, pour la                 système de stockage, de transfert et de protection
+contribution au financement du programme de                 contre les inondations en Tunisie (STPCI) ».
+transport et de distribution d'électricité.
+                                                               Art. 2 - Le présent décret-loi sera publié au Journal
+   Art. 2 - Le présent décret-loi sera publié au Journal    officiel de la République tunisienne.
+officiel de la République tunisienne.
+                                                               Tunis, le 10 mars 2023.
+   Tunis, le 10 mars 2023.
+                                                                                         Le Président de la République
+                             Le Président de la République
+                                                                                                      Kaïs Saïed
+                                          Kaïs Saïed
+                                                            Décret-loi n° 2023-17 du 11 mars 2023, relatif
+Décret-loi n° 2023-15 du 10 mars 2023, portant              à la cybersécurité.
+approbation de l’échange de lettres
+concernant l’octroi d’un prêt pour financer le                 La Président de la République,
+projet d’appui au renforcement de la
+protection sociale conclu le 27 janvier 2023                   Après délibération du Conseil des ministres.
+entre le Gouvernement de la République
+tunisienne et le Gouvernement du Japon.                        Prend le décret-loi dont la teneur suit :
+
+   Le Président de la République,                                                 Chapitre premier
+
+   Après délibération du Conseil des ministres.                               Dispositions générales
+
+   Prend le décret-loi dont la teneur suit :                   Article premier - Le présent décret-loi vise à
+                                                            réglementer le domaine de la cybersécurité et à fixer
+   Article premier - Est approuvé l’échange de lettres      les missions de l’Agence nationale de la cybersécurité
+concernant l’octroi d’un prêt pour financer le projet       et les mécanismes qui lui sont attribués pour assurer la
+d’appui au renforcement de la protection sociale, d’un      sécurité de l’espace cybernétique national dans le
+montant jusqu’à concurrence de douze milliards              cadre de ses attributions.
+(12.000.000.000) de Yens, annexé au présent décret-
+loi et conclu à Tunis le 27 janvier 2023 entre le              Art. 2 - Sont exclus de l’application des dispositions
+Gouvernement de la République tunisienne et le              du présent décret-loi les systèmes d’informations et
+Gouvernement du Japon.                                      équipements électroniques par lesquels sont traitées des
+                                                            données relatives à la sécurité publique ou à la défense
+   Art. 2 - Le présent décret-loi sera publié au Journal    nationale et qui affectent la sécurité nationale et l'intérêt
+officiel de la République tunisienne.                       suprême de l’Etat.
+
+   Tunis, le 10 mars 2023.                                     La liste des structures qui exploitent les systèmes
+                                                            d’informations et équipements électroniques
+                             Le Président de la République  concernés par l'exception mentionnée au premier
+                                                            paragraphe du présent article est fixée par décret.
+                                          Kaïs Saïed
+                                                               Art. 3 - Au sens du présent décret-loi, on entend
+Décret-loi n° 2023-16 du 10 mars 2023, portant              par :
+approbation du contrat de prêt conclu le 22
+décembre 2022 entre la République                               Espace cybernétique : Espace numérique
+tunisienne et l'Institut allemand de crédit pour            connectant les systèmes de traitement numérique des
+la reconstruction (KFW), relatif au                         données aux réseaux informatiques et de
+« programme d'amélioration du système de                    télécommunications, et comprenant des composants
+stockage, de transfert et de protection contre              matériels et immatériels tels que les ordinateurs, les
+les inondations en Tunisie (STPCI) ».                       serveurs, les systèmes d’exploitation, les logiciels, les
+                                                            réseaux de télécommunications, le contenu
+   Le Président de la République,                           numérique, les usagers, soient opérateurs ou
+                                                            utilisateurs de service et toutes les opérations faites à
+   Après délibération du Conseil des ministres.             l’aide de ces composants.
+
+Page 534  Journal Officiel de la République Tunisienne — 11 mars 2023  N° 26
+    Réseau informatique : Système qui                         La menace cybernétique : L’ensemble de
+interconnecte deux ou plusieurs dispositifs, afin          facteurs externes ou internes, accidentels ou
+d'échanger des informations en utilisant les               intentionnels, susceptibles d'affecter ou de nuire à une
+technologies de communication et de partager les           ou plusieurs composantes du cyberespace.
+ressources et les données disponibles.
+                                                               Le risque cybernétique : La possibilité qu'une
+    Réseau de télécommunications : Ensemble               cyber menace accidentelle ou intentionnelle contourne
+de dispositifs interconnectés par des moyens de            les mécanismes de cybersécurité, en exploitant les
+télécommunications filaires ou sans fil qui leur           vulnérabilités présentes dans un ou plusieurs
+permettent d'assurer les échanges en se basant sur des     composants du cyberespace avec la possibilité de
+protocoles conventionnels.                                 causer des dommages.
+
+    Infrastructure numérique d’importance                     Label « sécurisé » : Le résultat du processus
+vitale : systèmes d'information qui abritent des actifs    de certification selon lequel un logiciel ou un
+et des services sensibles au niveau national, dont         dispositif électronique est classé après avoir été vérifié
+l’arrêt ou la perturbation de leurs sécurités pourrait     étant conforme à un ensemble de normes techniques
+affecter la sûreté nationale.                              de sécurité.
+
+    La cybersécurité : Ensemble des mesures et                Nuage ou Cloud : Un centre de données
+des mécanismes techniques et non techniques mises          accessible par des réseaux de télécommunications.
+en place afin d’assurer la protection du cyber espace
+et de renforcer la capacité d’anticipation, de                 Informatique en nuage ou Cloud
+prévention contre les risques cybernétiques, de            computing : Le modèle de transfert des ressources, de
+détection rapide des incidents et des attaques             transfert du traitement et de transfert du stockage des
+cybernétiques et de réponse en cas d’urgence, et ce        données vers le Cloud, et les modalités d’accès de
+dans le but de réduire les dommages et afin d’assurer      l'usager à ces éléments à travers le réseau de
+la continuité de l’activité dans le cas des crises         télécommunications.
+cybernétiques.
+                                                               Fournisseur de services Cloud
+    La crise cybernétique : Un état de                    gouvernemental « G-Cloud » : Une personne morale
+perturbation dû à un incident cybernétique qui             publique ou privée spécialisée dans l’hébergement des
+endommage, de manière continue, une ou plusieurs           systèmes, des plateformes électroniques et
+composantes du cyberespace et qui entraîne une             infrastructures numériques gouvernementaux. Il doit
+interruption de la continuité des services.                être impérativement relié au réseau national intégré de
+                                                           l'administration et à la plateforme nationale
+    Système d’information : Ensemble de                   d’interopérabilité.
+ressources matérielles et immatérielles, logiciels,
+outils et dispositifs isolés ou interconnectés,             Réseau          National     Intégré     de
+permettant la gestion de l'information et assurant les
+opérations de collecte, de stockage, de traitement,        l’Administration : Un réseau informatique privé qui
+d'envoi et de diffusion des données.
+                                                           fournit des services intégrés et qui se compose d'un
+    La vulnérabilité : Le point faible ou le défaut
+au niveau d'un composant du cyberespace qui le rend        groupe de sites administratifs qui permettent l'échange
+vulnérable aux incidents et aux attaques
+cybernétiques.                                             de données entre les serveurs et les ordinateurs qui
+
+    Cyber attaque : L'ensemble des actions                leur sont connectés via des protocoles unifiés et un
+techniques délibérées et non autorisées qui exploitent
+les vulnérabilités et causent des dommages dans le but     adressage privé.
+de pénétrer, de causer un déni de service, d'affaiblir ou
+de perturber le fonctionnement des dispositifs, des            Fournisseur de services Cloud national « N-
+réseaux et systèmes d'information, ou dans le but          Cloud » : Une personne morale publique ou privée
+d’intercepter, de modifier ou de détruire les données.     spécialisée dans l’hébergement des systèmes, des
+                                                           plateformes électroniques et d’infrastructures
+    Cyber incident : Un acte ou un problème               numériques nationaux.
+accidentel ou intentionnel qui cause des dommages
+matériels ou immatériels à un ou plusieurs                                   Chapitre II
+composants du cyberespace.
+                                                           De l'Agence nationale de la cybersécurité
+
+                                                              Art. 4 - Il est créé un établissement public à
+                                                           caractère non administratif doté de la personnalité
+                                                           morale et de l'autonomie financière dénommé «
+                                                           Agence nationale de la cybersécurité », soumis dans
+                                                           ses rapports avec les tiers à la législation
+                                                           commerciale. Son siège est situé à Tunis, et ci-après
+                                                           désignée « l’Agence ».
+
+N° 26  Journal Officiel de la République Tunisienne — 11 mars 2023                                 Page 535
+   L'Agence est placée sous la tutelle du ministère          Elaborer les indicateurs de mesure du niveau
+chargé des technologies de la communication.             national de cybersécurité et publier les tableaux de
+                                                         bord de façon périodique.
+   L'organisation administrative et financière et les
+modalités de fonctionnement de l'Agence sont fixées          Mener des campagnes périodiques de
+par décret.                                              communication et de sensibilisation dans le domaine
+                                                         de la cybersécurité, notamment lors des crises
+   Art. 5 - L'Agence est chargée, en coordination avec   cybernétiques.
+les différentes structures impliquées dans le domaine,
+de la supervision de la sécurité des systèmes                Assurer la veille technologique et suivre les
+d'information et de communication des structures         évolutions dans le domaine de la cybersécurité,
+publiques et privées de l’espace cybernétique national
+et exerce principalement les missions suivantes :            La coopération internationale et la
+                                                         coordination avec les structures étrangères officielles
+    Elaborer et mettre à jour les politiques et         compétentes conformément aux accords conclus à cet
+mécanismes de gouvernance et de la sécurité de           effet à l’échelle bilatérale, régionale et internationale.
+l’espace cybernétique national et les mettre à la
+disposition des secteurs et organismes concernés.           Et d'une manière générale, toute autre activité qui
+                                                         lui est confiée par l'autorité de tutelle et en rapport
+    Suivre la mise en œuvre des plans d’actions         avec son domaine d'intervention.
+pour la sécurité de l’espace cybernétique national
+concernant :                                                                      Chapitre III
+
+    Les mesures proactives pour éviter les               De l’audit obligatoire de la sécurité des systèmes
+menaces délibérées et accidentelles sur l’espace                                d’information
+cybernétique national.
+                                                            Art. 6 - Sont soumis à un système d’audit
+    Les mesures préventives pour se protéger            obligatoire et périodique les systèmes d’information et
+contre les risques cybernétiques.                        les réseaux relevant des organismes publics et privés
+                                                         suivants :
+    Les mécanismes de détection et de signalement
+instantanés des incidents et des attaques                    Les opérateurs de réseaux publics de
+cybernétiques.                                           télécommunications et les fournisseurs des services de
+                                                         télécommunications et d'internet,
+    La réponse urgente en cas d’urgences pour
+faire face aux attaques cybernétiques et atténuer leurs      Les entreprises dont les réseaux informatiques
+impacts.                                                 sont interconnectés à travers des réseaux de
+                                                         télécommunications,
+    La reprise rapide suite à effets des incidents et
+des attaques cybernétiques pour assurer la continuité        Les fournisseurs des services d’hébergement et
+de l’activité.                                           d’informatique en nuages.
+
+    L’enquête et l’investigation numérique pour             Les entreprises qui procèdent au traitement
+diagnostiquer les incidents et déterminer les            automatisé des données personnelles de leurs usagers
+responsabilités en relation avec la cyber sécurité.      dans le cadre de la fourniture de leurs services à
+                                                         travers les réseaux de télécommunications.
+    Elaborer et suivre la mise en œuvre des
+programmes de développement des compétences dans             Les infrastructures numériques d’importance
+le domaine de la cybersécurité à travers :               vitale
+
+    La participation à l’élaboration des                   Les critères techniques d'audit et les modalités de
+programmes académiques et professionnels                 suivi de la mise en œuvre des recommandations
+spécialisés dans le domaine de la cyber sécurité.        contenues dans le rapport d'audit sont fixés par arrêté
+                                                         du ministre chargé des technologies de la
+    La validation des programmes de formation           communication.
+dans le domaine de la cyber sécurité et leur
+publication sur le site officiel de l'Agence.               Art. 7 - L'opération d'audit obligatoire de sécurité
+                                                         des systèmes d’information est effectuée par des
+    L’organisation des sessions de formations           experts exerçant leurs activités conformément à la
+spécialisées dans le domaine de la cybersécurité.        législation en vigueur de manière périodique une fois
+                                                         au moins tous les douze (12) mois.
+    Élaborer et publier les référentiels, les modèles
+et les guides liés à la cybersécurité dont les              L’Agence publie et met à jour la liste des experts et
+organismes publics et privés doivent adopter.            des organismes autorisés à exercer l’activité d’audit
+                                                         dans le domaine de la sécurité cybernétique.
+
+Page 536  Journal Officiel de la République Tunisienne — 11 mars 2023  N° 26
+   Art. 8 - Les organismes soumis à l’audit de sécurité         Les procédures et les conditions d’octroi, de
+des systèmes d’information remettent à l’Agence une          renouvellement et de retrait du label « Fournisseur de
+copie électronique protégée du rapport d’audit dans un       services informatique en nuage gouvernemental (G-
+délai ne dépassant pas dix (10) jours après la fin des       cloud) » et du label « Fournisseur de services
+opérations d’audit.                                          informatique en nuage national (N-cloud) » seront
+                                                             fixées par arrêté du ministre chargé des technologies
+   Les organismes visés au premier paragraphe du             de la communication.
+présent article doivent mettre en œuvre toutes les
+recommandations de sécurité contenues dans le                   L’Agence publie et met à jour la liste des
+rapport.                                                     fournisseurs de services informatique en nuage qui ont
+                                                             obtenu le label.
+   Art. 9 - Il est interdit aux agents de l'Agence et aux
+experts chargés des opérations d'audit de divulguer             Art. 13 - Le label « Fournisseur de services
+toutes informations dont ils ont eu connaissance lors        informatique en nuage gouvernemental (G-cloud) » et
+de l'exercice de leurs missions.                             le label « Fournisseur de services informatique en
+                                                             nuage national (N-cloud) » sont renouvelés
+   Sont passibles des sanctions prévues à l'article 254      annuellement.
+du code pénal, quiconque divulgue, participe ou incite
+à la divulgation de ces informations.                           Le label octroyé peut retirer avant l’expiration de
+                                                             la durée de la validité en cas de manquement à l’une
+                        Chapitres IV                         des conditions techniques fixées par l’arrêté
+                                                             mentionné à l’article 12 du présent décret-loi.
+      De la sécurité des logiciels et équipements
+                        électroniques                           Art. 14 - Les organismes visés à l'article 6 du
+                                                             présent décret-loi sont tenus d'héberger les systèmes et
+   Art. 10 - L’Agence, sur demande du développeur            services électroniques gouvernementaux auprès des
+ou de l'importateur, attribue le label « sécurisé » à        fournisseurs de services informatique en nuage ayant
+chaque logiciel ou équipement électronique                   obtenu le label conformément aux conditions
+                                                             techniques mentionnées à l’arrêté cité à l’article 12 du
+   La demande du label est facultative et basée sur un       présent décret-loi.
+rapport d’audit de sécurité détaillé présenté par les
+experts-auditeurs exerçant leurs activités                                            Chapitre VI
+conformément à la législation en vigueur.
+                                                                 De la classification selon le degré de sécurité
+   Art. 11 - Le label « Sécurisé » délivré au logiciel
+ou équipement électronique est renouvelé tous les               Art. 15 - Les organismes cités à l’article 6 du
+trois (3) ans, et il peut être retiré avant l’expiration de  présent décret-loi sont soumis à un système de
+la durée de la validité en cas de modification des           classification obligatoire et périodique.
+caractéristiques techniques ou survenance de
+changement technologique qui introduit des failles au           L’Agence classe les organismes concernés selon le
+logiciel ou équipement électronique.                         degré de confiance numérique en trois (03) niveaux
+                                                             comme suit :
+   Les procédures et conditions d’octroi du label «
+sécurisé » et de son retrait seront fixées par arrêté du         Premier niveau : organisme classifié premier
+ministre chargé des technologies de la                       degré.
+communication.
+                                                                 Deuxième niveau : organisme classifié
+   L’Agence est chargée de tenir et publier un registre      deuxième degré.
+national des logiciels et équipements électroniques
+ayant obtenu le label « sécurisé », qui sera mis à jour          Troisième niveau : organisme non classifié.
+périodiquement
+                                                                Les niveaux de classifications sont déterminés en
+                         Chapitre V                          fonction des critères suivants :
+
+   Du classement des fournisseurs des services de                L’engagement de l’organisme de l’audit
+    l’informatique en nuage et de l’hébergement              obligatoire de sécurité des systèmes d’information et
+                                                             le degré de son application des recommandations qui
+   Art. 12 - L’Agence attribue, renouvelle et retire le      en découlent.
+label « Fournisseur de services informatique en nuage
+gouvernemental (G-cloud) » et le label « Fournisseur             L’utilisation de l’organisme d’équipements et
+de services informatique en nuage national (N-cloud)         solutions homologués selon la législation en vigueur.
+» aux fournisseurs des services d’hébergement après
+avis des ministres de la défense nationale et de                 L’hébergement de l’organisme de ses systèmes
+l’intérieur.                                                 auprès d’un fournisseur de service d’hébergement
+                                                             classé conformément aux dispositions de l’article 8 du
+                                                             présent décret-loi.
+
+N° 26  Journal Officiel de la République Tunisienne — 11 mars 2023  Page 537
+   Les procédures et mécanismes de classification des         Désigner un point de contact national pour la
+organismes indiqués à l’article 6 du présent décret-loi   réponse aux urgences cybernétiques, qui coordonne
+et sa publication sont fixés par arrêté du ministre       avec les centres de réponse aux urgences
+chargé des technologies de la communication.              cybernétiques publics ou sectoriels ou privés
+                                                          mentionnés à l'article 19 du présent décret-loi.
+   Art. 16 - Le ministre chargé des technologies de la
+communication, sur proposition de l’Agence, met en           Art. 19 - Les organismes mentionnées à l'article 6
+demeure les organismes classés au troisième niveau        du présent décret-loi sont tenues de créer leurs propres
+pour se conformer aux normes appliquées dans le           centres de réponse aux urgences ou d’adhérer à des
+classement dans un délai ne dépassant pas une année.      centres de réponse aux urgences cybernétiques publics
+                                                          ou sectoriels ou privés.
+   Art. 17 - En cas d’incident ou d’attaque
+cybernétique aux organismes mentionnés à l’article 6         Les centres de réponse aux urgences cybernétiques
+du présent décret-loi, ayant entravé l’exploitation d’un  doivent obligatoirement coordonner avec le point de
+système d’information ou d'un réseau de                   contact national mentionné au dernier alinéa de
+communication ou ayant constitué un danger pour la        l’article 18 du présent décret-loi.
+sécurité de l’espace cybernétique national, l’Agence
+met en garde l’organisme concerné pour lever les             Art. 20 - Les organismes mentionnés à l'article 6
+défaillances dans un délai ne dépassant pas trente (30)   du présent décret-loi informent immédiatement le
+jours.                                                    point de contact national pour la réponse aux urgences
+                                                          cybernétiques ou le centre de réponse aux urgences
+   Le ministre chargé des technologies de la              cybernétiques des incidents et des attaques
+communication, dans le cas prévu au premier               cybernétiques et doivent se conformer aux mesures
+paragraphe du présent article, peut prendre une           urgentes arrêtées par ces derniers.
+décision pour isoler temporairement les systèmes
+d'information et les réseaux afin de protéger le                                  Chapitre VIII
+cyberespace, et ce en vertu d'une décision sur rapport
+motivé de l'Agence.                                         Des dispositions spécifiques aux infrastructures
+                                                                      numériques d’importance vitale
+                         Chapitre VII
+                                                             Art. 21 - La liste des structures qui gèrent les
+      De la réponse aux urgences cybernétiques            infrastructures numériques d’importance vitale est
+                                                          fixée par décret.
+   Art. 18 - Dans le cadre de réponse aux urgences
+cybernétiques, l'Agence assure les missions                  Art. 22 - Les structures qui gèrent des
+suivantes :                                               infrastructures numériques d’importance vitale sont
+                                                          tenues de prendre les mesures de sécurité suivantes :
+    Elaborer et appliquer le plan national de
+réponse aux urgences cybernétiques en collaboration           Utiliser des logiciels et équipements ayant le
+avec les centres de réponse aux urgences                  label « sécurisé ».
+cybernétiques sectoriels publics et privés.
+                                                              Avoir son propre centre d'hébergement
+    Mettre en place les modalités techniques             principal et un centre de backup auprès d’un
+nécessaires à la détection précoce des incidents et       fournisseur de services informatique en nuage ayant
+attaques cybernétiques qui menacent l’espace              obtenu le label.
+cybernétique national.
+                                                              Respecter les mesures et les procédures
+    Mettre en place et exploiter les canaux de           nécessaires pour assurer la continuité d'activité et
+signalement des incidents et attaques cybernétiques.      protéger les bases de données sensibles dont l'atteinte
+                                                          à l'intégrité pourrait affecter à la sécurité nationale en
+    Réduire les répercussions des incidents et           cas de crise cybernétique, et ce selon un manuel de
+attaques cybernétiques et garantir la continuité de       procédure approuvé par décret sur proposition du
+l’activité et la récupération rapide de leurs effets.     ministre chargé des technologies de la
+                                                          communication.
+    Alerter les institutions, les administrations et
+les individus, renforcer les systèmes d’information,
+gérer les incidents, organiser et coordonner les efforts
+pour remédier aux faiblesses, les étudier, les analyser
+et prévoir les solutions appropriées.
+
+Page 538  Journal Officiel de la République Tunisienne — 11 mars 2023  N° 26
+                         Chapitre IX                              Section 3 - Des sanctions financières
+
+            Des infractions et des sanctions               Art. 25 - Est puni d’une amende de cinquante mille
+                                                        (50 000) dinar à cent mille (100 000) dinar les
+Section première - De la constatation des infractions   organismes mentionnés à l'article 6 du présent décret-
+                                                        loi, et classés au troisième niveau, et ce dans les cas
+   Art. 23 - Les infractions aux dispositions du        suivants :
+présent décret-loi sont constatées, sur la base d'un
+rapport de l'Agence adressé au ministre chargé des          La non-réalisation de l’audit obligatoire et
+technologies de la communication, par des procès-       périodique de sécurité des systèmes d’information.
+verbaux dressés par deux des agents suivants :
+                                                            La non-exécution des recommandations du
+    Les officiers de police judiciaire visés aux       rapport d'audit ou leur exécution partielle dans un
+numéros 3 et 4 de l'article 10 du code de procédure     délai n'excédant pas une année.
+pénale.
+                                                            Le non-respect des mesures d'urgence
+    Les agents assermentés du ministère chargé         prescrites par le point de contact national pour la
+des technologies de la communication.                   réponse aux urgences cybernétiques ou les centres de
+                                                        réponse aux urgences cybernétiques suite à la
+    Les Agents assermentés du ministère de             survenance d'un incident ou d'une attaque
+l'intérieur.                                            cybernétique.
+
+   Les procès-verbaux sont transmis au ministre             Le non-relève des défaillances dans le délai
+chargé des technologies de la communication qui les     mentionné à l'article 17 du présent décret-loi.
+transmet, pour poursuite, au procureur de la
+République territorialement compétent.                      La non-création d’un centre de réponse aux
+                                                        urgences cybernétiques ou la non adhésion aux
+        Section 2 - Des sanctions administratives       centres de réponse aux urgences cybernétiques.
+
+   Art. 24 - Le ministre chargé des technologies de la                            Chapitre X
+communication peut, sur rapport motivé de l’Agence,
+dégrader les organismes mentionnés à l'article 6 du                         Dispositions finales
+présent décret-loi, et classés aux premier et deuxième
+niveaux, et ce dans les cas suivants :                     Art. 26 - Les règles de conclusion, d’exécution et
+                                                        de contrôle des marchés et consultations liées à la
+    La non-réalisation de l’audit obligatoire et       spécificité des attributions de l'Agence sont fixées par
+périodique de sécurité des systèmes d’information.      décret.
+
+    Le défaut de remise à l'Agence d'une copie            Art. 27 - L'Agence créée par l'article 4 du présent
+électronique protégée du rapport d'audit dans le délai  décret-loi se substitue à l'Agence nationale de sécurité
+mentionné à l'article 8 du présent décret-loi.          informatique créée par l'article 2 de la loi n° 2004-5
+                                                        du 3 février 2004 relative à la sécurité informatique.
+    La non-exécution des recommandations du            Tous ses biens, droits et obligations lui sont transférés.
+rapport d'audit ou leur exécution partielle dans un
+délai n'excédant pas une année.                            En cas de dissolution de l'Agence, ses biens feront
+                                                        retour à l'Etat qui exécutera ses obligations et ses
+    Le non-respect des mesures d'urgence               engagements conformément à la législation en
+prescrites par le point de contact national pour la     vigueur.
+réponse aux urgences cybernétiques ou les centres de
+réponse aux urgences cybernétiques suite à la              Art. 28 - Sont abrogées, à compter de la date
+survenance d'un incident ou d'une attaque               d'entrée en vigueur du présent décret-loi, toutes les
+cybernétique.                                           dispositions qui lui sont contraires, notamment celles
+                                                        de la loi n° 2004-05 du 3 février 2004 relative à la
+    Le non-relève des défaillances dans le délai       sécurité informatique.
+mentionné à l'article 17 du présent décret-loi.
+                                                           Art. 29 - L’expression « Agence nationale de la
+    La non-création d’un centre de réponse aux         sécurité informatique » est remplacée là où elle figure
+urgences cybernétiques ou la non-adhésion aux           dans les textes législatifs et réglementaires par
+centres de réponse aux urgences cybernétiques.          L’expression « Agence nationale de la cybersécurité ».
+
+    Le non-respect du référentiel mentionné à             Art. 30 - Les dispositions du présent décret-loi entrent
+l'article 14 du présent décret-loi.                     en vigueur six (6) mois après la date de sa publication au
+                                                        Journal officiel de la République tunisienne.
+
+                                                           Art. 31 - Le présent décret-loi sera publié au
+                                                        Journal officiel de la République tunisienne.
+
+                                                           Tunis, le 11 mars 2023.
+
+                                                                                     Le Président de la République
+
+                                                                                                  Kaïs Saïed
+
+N° 26  Journal Officiel de la République Tunisienne — 11 mars 2023  Page 539
+

@@ -1,0 +1,19 @@
+{% for c in conversation %}
+<article class="echange" data-echange="{{ c.id }}">
+  <div class="q" dir="auto">{{ c.question }}</div>
+  <div class="r" dir="auto">{{ c.reponse|md }}
+    {% if c.sources %}<details><summary>{{ t('Sources') }} ({{ c.sources|length }})</summary>
+      {% for s in c.sources %}<div class="source" id="s{{ c.id }}-{{ loop.index }}"><b>[S{{ loop.index }}]</b>
+        <a href="/referentiel/{{ s.document_id }}{{ '?article=' ~ s.article if s.article }}">{{ s.titre }}</a>{% if s.article %}, art. {{ s.article }}{% endif %}, p. {{ s.page }}
+        · <span class="doux">{{ s.nature }} · {{ s.statut }} · {{ s.origine }}</span>
+        {% if s.url %} · <a href="{{ s.url }}" target="_blank" rel="noopener">source officielle</a>{% endif %}
+        <div class="doux" dir="auto">{{ s.extrait[:300] }}</div></div>{% endfor %}</details>{% endif %}
+    {% if c.outils and c.sources %}<details><summary>Outils utilisés ({{ c.outils|length }})</summary><ul class="etapes">{% for o in c.outils %}<li>{{ o.outil }} {{ o.arguments }}</li>{% endfor %}</ul></details>{% endif %}
+    {% if c.modele and 'lite' in c.modele %}<div class="avert">Réponse d'un modèle allégé : vérifiez les sources.</div>{% endif %}
+    <div class="pied doux"><span>{{ c.duree }} s</span>
+      <button type="button" class="lien-discret" data-copier hidden>Copier</button>
+      <details class="en-ligne"><summary>{{ t('Signaler une erreur') }}</summary>
+        <form method="post" action="/assistant/signaler/{{ c.id }}" data-signaler><input type="text" name="commentaire" placeholder="Qu'est-ce qui est faux ?" aria-label="Qu'est-ce qui est faux ?"> <button class="petit">{{ t('Envoyer') }}</button></form></details></div>
+  </div>
+</article>
+{% endfor %}

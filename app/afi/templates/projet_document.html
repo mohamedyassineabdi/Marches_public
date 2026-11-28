@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="ligne-actions no-print"><a href="javascript:history.back()">← {{ t('Retour') }}</a> <button onclick="window.print()">{{ t('Imprimer') }}</button>
+<span class="doux">Modifiable avant impression : cliquez dans le texte.</span></div>
+{% if type_doc in ('pieces_manquantes', 'lettre_rejet', 'mise_en_demeure') %}
+<form method="get" class="carte champs no-print">
+  <input type="hidden" name="procedure_id" value="{{ procedure_id or '' }}"><input type="hidden" name="marche_id" value="{{ marche_id or '' }}">
+  <input type="hidden" name="langue" value="{{ langue_doc }}">
+  {% if type_doc != 'mise_en_demeure' %}<div><label for="d-soum">Soumissionnaire</label><input id="d-soum" type="text" name="soumissionnaire" value="{{ soumissionnaire }}" dir="auto"></div>{% endif %}
+  <div class="large"><label for="d-pieces">{{ {'pieces_manquantes': 'Pièces demandées', 'lettre_rejet': 'Motifs du rejet', 'mise_en_demeure': 'Obligations non remplies'}[type_doc] }}</label><textarea id="d-pieces" name="pieces" dir="auto">{{ pieces }}</textarea></div>
+  <div><button class="petit">Mettre à jour le projet</button></div>
+</form>{% endif %}
+<div class="carte" dir="{{ 'rtl' if langue_doc == 'ar' else 'ltr' }}" contenteditable="true">{{ contenu|safe }}</div>
+{% endblock %}

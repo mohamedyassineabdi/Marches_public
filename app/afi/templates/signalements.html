@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Signalements de réponses erronées</h1>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Par</th><th>Question</th><th>Commentaire</th><th>Statut</th><th></th></tr>
+{% for s in lignes %}<tr><td>{{ s.date[:16] }}</td><td>{{ s.utilisateur }}</td><td dir="auto">{{ s.question }}<details><summary>réponse</summary><div class="passage" dir="auto">{{ s.reponse }}</div></details></td>
+<td dir="auto">{{ s.commentaire }}</td><td>{{ s.statut }}{% if s.correction %}<div class="doux">{{ s.correction }}</div>{% endif %}</td>
+<td>{% if peut('valider_regles') %}<form method="post" action="/signalements/{{ s.id }}"><input type="text" name="correction" placeholder="correction apportée" value="{{ s.correction }}">
+<select name="statut"><option>traite</option><option>ouvert</option><option>rejete</option></select><button class="petit">{{ t('Enregistrer') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="doux">Aucun signalement.</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Besoins et programmation</h1>
+<p class="doux">Expression d'un besoin et proposition de l'application : nature, procédure selon les seuils, organes compétents, contrôle du fractionnement (art. 9) et rétroplanning. La proposition est modifiable ; rien n'est inscrit au plan ni lancé sans action d'une personne habilitée.</p>
+{% if b and prop %}
+<div class="carte"><h2>{{ b.objet }}</h2>
+<p class="doux">{{ b.service }} · exprimé par {{ b.cree_par }} le {{ fr(b.cree_le) }} · statut : <b>{{ b.statut }}</b></p>
+<table>
+<tr><th>Nature proposée</th><td>{{ prop.nature_libelle }}</td></tr>
+<tr><th>Procédure</th><td>{% if prop.seuil %}<b>{{ prop.seuil.conclusion }}</b><div class="doux">{{ prop.seuil.source }}</div>{% else %}Estimation manquante{% endif %}</td></tr>
+<tr><th>Organes compétents</th><td>{% for o in prop.organes %}<div>{{ phrase(o.organe) }} <span class="doux">{{ epure(o.fondement) }}</span></div>{% endfor %}</td></tr>
+{% if prop.allotissement %}<tr><th>Allotissement</th><td>{{ prop.allotissement }}</td></tr>{% endif %}
+<tr><th>Fractionnement</th><td>{% if prop.fractionnement.alerte %}<div class="danger">{{ prop.fractionnement.alerte }}</div>{% else %}Aucun cumul suspect repéré.{% endif %}
+  {% for o, m in prop.fractionnement.proches %}<div class="doux">besoin proche : {{ o[:90] }} ({{ montant(m) }})</div>{% endfor %}</td></tr>
+</table>
+{% if prop.retroplanning %}<h3>Rétroplanning</h3><p><b>{{ prop.conclusion }}</b></p>
+<table><tr><th>Étape</th><th>Au plus tard le</th><th>Hypothèse</th></tr>
+{% for e in prop.retroplanning %}<tr><td>{{ e.etape }}</td><td class="num {{ 'danger' if e.depasse }}">{{ fr(e.au_plus_tard) }}</td><td class="doux">{{ e.hypothese }}</td></tr>{% endfor %}</table>{% endif %}
+{% if peut('saisir_passation') and b.statut == 'exprime' %}<form method="post" class="ligne-actions"><input type="hidden" name="id" value="{{ b.id }}">
+  <button name="action" value="plan">Inscrire au plan prévisionnel</button><button name="action" value="procedure" class="second">Créer la procédure</button>
+  <button name="action" value="abandonner" class="second">Abandonner</button></form>{% endif %}
+</div>{% endif %}
+
+<details class="carte" {{ 'open' if not b }}><summary><b>Exprimer un besoin</b></summary>
+<form method="post" class="champs">
+  <div class="large"><label>Objet</label><input type="text" name="objet" dir="auto"></div>
+  <div><label>Service demandeur</label><input type="text" name="service"></div>
+  <div><label>Nature (vide : déduite de l'objet)</label><select name="nature"><option value=""></option>{% for k, v in NATURES.items() %}<option value="{{ k }}">{{ libelle(v) }}</option>{% endfor %}</select></div>
+  <div><label>Estimation TTC (DT)</label><input type="text" name="estimation_ttc"></div>
+  <div><label>Nombre de lots</label><input type="text" name="lots" value="1"></div>
+  <div><label>Démarrage souhaité</label><input type="date" name="date_besoin"></div>
+  <div><label>Délai d'exécution (jours)</label><input type="text" name="delai_execution_jours"></div>
+  <div class="large"><label>Justification du besoin</label><textarea name="justification"></textarea></div>
+  <div><button>Calculer la proposition</button></div></form></details>
+
+<h2>Besoins exprimés</h2>
+<div class="carte table-boite"><table><tr><th>Objet</th><th>Service</th><th class="num">Estimation</th><th>Démarrage</th><th>Statut</th></tr>
+{% for x in besoins %}<tr><td><a href="/besoins?bid={{ x.id }}">{{ x.objet[:90] }}</a></td><td>{{ x.service }}</td><td class="num">{{ montant(x.estimation_ttc) }}</td><td>{{ fr(x.date_besoin) }}</td><td>{{ x.statut }}</td></tr>
+{% else %}<tr><td colspan="5" class="doux">Aucun besoin.</td></tr>{% endfor %}</table></div>
+{% endblock %}

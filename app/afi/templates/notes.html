@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs %}
+{% block contenu %}
+<h1>{{ t('Notes internes') }} <span class="doux">(Direction Générale)</span></h1>
+<p class="doux">Une note fixant un délai interne doit être validée par l'administrateur juridique et liée à la règle (code, par ex. EVAL_RAPPORT) avant que cette règle puisse être activée. Une note qui fixe une durée contraire à un texte supérieur (par exemple un avis de la commission en plus de 20 jours, art. 72) est <b>bloquée</b> : elle ne peut pas être validée ni appliquée. Voir aussi <a href="/coherence">Cohérence</a>.</p>
+<div class="carte table-boite"><table>
+<tr><th>Référence</th><th>Date</th><th>Objet</th><th>Règles liées</th><th>Statut</th><th></th></tr>
+{% for n in notes %}<tr><td>{{ n.reference }}</td><td>{{ fr(n.date) }}</td><td dir="auto">{{ n.objet }}<details><summary>texte</summary><div class="passage" dir="auto">{{ n.texte }}</div></details></td>
+<td>{{ n.regles_liees }}{% if n.duree_proposee %}<div class="doux">{{ n.duree_proposee }} jours {{ n.unite }}</div>{% endif %}</td>
+<td>{% if n.statut in ('validee', 'bloquee') %}<span class="badge {{ 'b-validee' if n.statut == 'validee' else 'b-depassee' }}">{{ libelle(n.statut) }}</span>{% endif %} {{ n.valide_par or '' }}
+{% if n.conflit %}<div class="danger">Contraire à un texte supérieur : {{ n.conflit }}</div>{% endif %}</td>
+<td>{% if peut('valider_regles') and n.statut != 'validee' %}<form method="post"><input type="hidden" name="valider" value="{{ n.id }}"><button class="petit">{{ t('Valider') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="doux">Aucune note.</td></tr>{% endfor %}
+</table></div>
+{% if peut('gerer_referentiel') %}<details class="carte"><summary>{{ t('Ajouter') }} une note</summary><form method="post" class="champs">{{ champs(spec, {}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+{% endblock %}

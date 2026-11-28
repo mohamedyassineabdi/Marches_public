@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs %}
+{% block contenu %}
+<h1>{{ t(titre) }}</h1>
+<div class="carte">
+  <form method="post" action="{{ action }}" class="champs">
+    {{ champs(spec, v, t) }}
+    <div class="large"><button>{{ t('Enregistrer') }}</button> <a class="bouton second" href="javascript:history.back()">{{ t('Retour') }}</a></div>
+  </form>
+</div>
+{% endblock %}

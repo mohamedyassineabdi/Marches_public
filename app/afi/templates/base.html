@@ -1,0 +1,165 @@
+<!doctype html>
+{% set theme_ck = request.cookies.get('theme') if request is defined and request else None %}
+{% set theme = theme_ck if theme_ck in ('clair', 'sombre') else 'auto' %}
+<html lang="{{ langue }}" dir="{{ 'rtl' if langue == 'ar' else 'ltr' }}" data-theme="{{ theme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="{{ {'clair': 'light', 'sombre': 'dark'}.get(theme, 'light dark') }}">
+<title>{% block titre %}{{ t('Agent marches publics AFI') }}{% endblock %}</title>
+<link rel="icon" type="image/png" href="/static/icone-afi.png">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+{% if u %}<script src="/static/chat.js" defer></script>{% endif %}
+</head>
+{% macro lien(href, libelle, prefixes=None) -%}
+{% set c = request.url.path %}
+{% set ns = namespace(actif=False) %}
+{% for p in (prefixes or [href]) %}{% if (p == '/' and c == '/') or (p != '/' and c.startswith(p)) %}{% set ns.actif = True %}{% endif %}{% endfor %}
+<a href="{{ href }}"{% if ns.actif %} class="actif" aria-current="page"{% endif %}>{{ t(libelle) }}</a>
+{%- endmacro %}
+<body class="{{ '' if u else 'page-connexion' }}">
+<a class="saut" href="#contenu">{{ t('Aller au contenu') }}</a>
+{% if ENV != 'production' and not u %}<div class="bandeau-env" role="status"><b>{{ t('Environnement de') }} {{ ENV }}</b> : données anonymisées.</div>{% endif %}
+{% if u %}
+<div class="app">
+  <aside class="lateral" id="lateral" aria-label="{{ t('Navigation') }}">
+    <div class="filet-afi" aria-hidden="true"></div>
+    <a class="logo-afi" href="/" title="{{ t('Tableau de bord') }}"><img src="/static/logo-afi.png" width="128" alt="AFI · Agence Foncière Industrielle · الوكالة العقارية الصناعية"></a>
+    <div class="app-nom">{{ t('Marches publics') }}</div>
+    <nav>
+      <details class="nav-groupe g-pilotage" data-groupe="pilotage" open>
+        <summary class="nav-titre">{{ t('Pilotage') }}</summary>
+        {{ lien('/', 'Tableau de bord') }}
+        {{ lien('/alertes', 'Alertes', ['/alertes', '/echeancier']) }}
+        {{ lien('/plan', 'Plan annuel', ['/plan', '/projets']) }}
+        {{ lien('/scenarios', 'Scenarios DG') }}
+      </details>
+      <details class="nav-groupe g-passation" data-groupe="passation" open>
+        <summary class="nav-titre">{{ t('Marches') }}</summary>
+        {{ lien('/procedures', 'Procedures') }}
+        {{ lien('/marches', 'Marches') }}
+        {{ lien('/commissions', 'Commissions') }}
+        {{ lien('/calendrier', 'Calendrier des commissions') }}
+        {{ lien('/besoins', 'Besoins et programmation') }}
+        {{ lien('/entreprises', 'Entreprises') }}
+      </details>
+      <details class="nav-groupe g-juridique" data-groupe="juridique" open>
+        <summary class="nav-titre">{{ t('Juridique') }}</summary>
+        {{ lien('/assistant', 'Assistant') }}
+        {{ lien('/referentiel', 'Referentiel') }}
+        {{ lien('/regles', 'Regles et delais') }}
+        {{ lien('/parcours', 'Parcours par type de procedure') }}
+        {{ lien('/notes', 'Notes internes') }}
+        {{ lien('/onmp', 'Questions ONMP') }}
+        {{ lien('/veille', 'Veille') }}
+      </details>
+      <details class="nav-groupe g-donnees" data-groupe="administration">
+        <summary class="nav-titre">{{ t('Administration') }}</summary>
+        {{ lien('/outils', 'Outils de calcul') }}
+        {% if peut('importer') or peut('saisir_execution') %}{{ lien('/import', 'Import Excel') }}{% endif %}
+        {{ lien('/connecteurs', 'Connecteurs et API') }}
+        {{ lien('/rapprochement', 'Rapprochement financier') }}
+        {{ lien('/notifications', 'Alertes par courriel') }}
+        {{ lien('/coherence', 'Coherence et versions') }}
+        {{ lien('/relecture', 'Relecture des transcriptions') }}
+        {{ lien('/historique', 'Historique') }}
+        {{ lien('/signalements', 'Signalements') }}
+        {{ lien('/droits', 'Droits et classification') }}
+        {% if peut('voir_journal') %}{{ lien('/journal', 'Journal') }}{% endif %}
+        {% if peut('gerer_utilisateurs') %}{{ lien('/utilisateurs', 'Utilisateurs') }}{% endif %}
+      </details>
+    </nav>
+  </aside>
+  <div class="voile" data-fermer-menu aria-hidden="true"></div>
+
+  <div class="zone">
+    <header class="haut">
+      <button type="button" class="bouton-menu" data-menu aria-controls="lateral" aria-expanded="false" aria-label="{{ t('Menu') }}"><span></span></button>
+      <span class="titre-court">AFI · {{ t('Marches publics') }}</span>
+      <form class="recherche-globale" method="get" action="/referentiel" role="search">
+        <input type="search" name="q" dir="auto" placeholder="{{ t('Rechercher dans les textes (ex. article 72)') }}" aria-label="{{ t('Rechercher dans les textes (ex. article 72)') }}">
+      </form>
+      <div class="droite">
+        <div class="choix-theme" role="group" aria-label="{{ t('Theme') }}" data-choix-theme>
+          <button type="button" data-theme-valeur="clair" aria-pressed="{{ 'true' if theme == 'clair' else 'false' }}" title="{{ t('Theme clair') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+            <span class="lib-theme">{{ t('Clair') }}</span></button>
+          <button type="button" data-theme-valeur="sombre" aria-pressed="{{ 'true' if theme == 'sombre' else 'false' }}" title="{{ t('Theme sombre') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+            <span class="lib-theme">{{ t('Sombre') }}</span></button>
+          <button type="button" data-theme-valeur="auto" aria-pressed="{{ 'true' if theme == 'auto' else 'false' }}" title="{{ t('Theme automatique (reglage de Windows)') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg>
+            <span class="lib-theme">{{ t('Auto') }}</span></button>
+        </div>
+        <a class="pastille" href="/langue/{{ 'fr' if langue == 'ar' else 'ar' }}" lang="{{ 'fr' if langue == 'ar' else 'ar' }}">{{ 'Français' if langue == 'ar' else 'العربية' }}</a>
+        {% if notif %}
+        <details class="cloche" data-cloche>
+          <summary class="pastille cloche-bouton" title="{{ t('Notifications') }}" aria-label="{{ t('Notifications') }}{% if notif.non_lues %} : {{ notif.non_lues }} {{ t('non lue(s)') }}{% endif %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.9a.4.4 0 0 1-.3.6H4.7a.4.4 0 0 1-.3-.6L6 16.5ZM9.8 21a2.4 2.4 0 0 0 4.4 0"/></svg>
+            {% if notif.non_lues %}<span class="cloche-compte nombre">{{ notif.non_lues if notif.non_lues < 100 else '99+' }}</span>{% endif %}
+          </summary>
+          <div class="cloche-panneau" role="region" aria-label="{{ t('Notifications') }}">
+            <div class="cloche-tete">
+              <b>{{ t('Notifications') }}</b>
+              {% if notif.non_lues %}<form method="post" action="/notifications/tout-lu"><input type="hidden" name="retour" value="{{ request.url.path }}"><button class="cloche-lien">{{ t('Tout marquer comme lu') }}</button></form>{% endif %}
+            </div>
+            <p class="cloche-perimetre">{{ t(ROLES[u.role]) }} · {{ notif.perimetre.resume }}</p>
+            {% if notif.elements %}
+            <p class="cloche-section">{{ t('En cours') }}</p>
+            <ul class="cloche-liste">
+              {% for n in notif.elements %}
+              <li><a class="cloche-element{{ '' if n.lu else ' non-lue' }}" href="/notifications/ouvrir?cle={{ n.cle|urlencode }}">
+                <span class="cloche-point ton-{{ n.ton }}" aria-hidden="true"></span>
+                <span class="cloche-corps">
+                  <span class="cloche-titre">{{ libelle(n.libelle) }}{% if not n.lu %}<span class="visually-hidden"> ({{ t('non lue') }})</span>{% endif %}</span>
+                  <span class="cloche-objet" dir="auto">{{ n.titre }}</span>
+                  <span class="cloche-quand ton-{{ n.ton }}">{{ n.quand }} · {{ fr(n.echeance) }}</span>
+                </span>
+              </a></li>
+              {% endfor %}
+            </ul>
+            {% if notif.autres %}<p class="cloche-autres">+ {{ notif.autres }} {{ t('autre(s) dans la page Alertes') }}</p>{% endif %}
+            {% endif %}
+            {% if notif.anciennes %}
+            <p class="cloche-section">{{ t('Plus anciennes') }}</p>
+            <ul class="cloche-liste">
+              {% for n in notif.anciennes %}
+              <li><a class="cloche-element ancienne" href="/notifications/ouvrir?cle={{ n.cle|urlencode }}">
+                <span class="cloche-point ton-{{ n.ton }}" aria-hidden="true"></span>
+                <span class="cloche-corps">
+                  <span class="cloche-titre">{{ libelle(n.libelle) }}</span>
+                  <span class="cloche-objet" dir="auto">{{ n.titre }}</span>
+                  <span class="cloche-quand ton-{{ n.ton }}">{{ n.quand }}</span>
+                </span>
+                <time class="cloche-date nombre" datetime="{{ n.date_notification }}">{{ fr(n.date_notification) }}</time>
+              </a></li>
+              {% endfor %}
+            </ul>
+            {% if notif.nb_anciennes > notif.anciennes|length %}<a class="cloche-autres" href="/alertes/historique">{{ t('Voir tout l’historique') }} ({{ notif.nb_anciennes }}) →</a>{% endif %}
+            {% endif %}
+            {% if not notif.elements and not notif.anciennes %}
+            <p class="cloche-vide">{% if notif.perimetre.dedie or u.role == 'marches' %}{{ t('Aucune notification pour votre service.') }}{% else %}{{ notif.perimetre.resume }}{% endif %}</p>
+            {% endif %}
+            <div class="cloche-pied"><a href="/alertes">{{ t('Voir mes alertes') }} →</a><a href="/alertes/historique">{{ t('Historique') }}</a></div>
+          </div>
+        </details>
+        {% endif %}
+        <a class="pastille" href="/compte" title="{{ t(ROLES[u.role]) }}"><span class="avatar" aria-hidden="true">{{ (u.nom or u.login or '?')[:1]|upper }}</span>
+          <span class="nom-complet">{{ u.nom }}</span><span class="role">{{ t(ROLES[u.role]) }}</span></a>
+        <a class="pastille deconnexion" href="/logout" title="{{ t('Deconnexion') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg><span class="lib-deconnexion">{{ t('Deconnexion') }}</span></a>
+      </div>
+    </header>
+    {% if ENV != 'production' %}<div class="bandeau-env" role="status"><b>{{ t('Environnement de') }} {{ ENV }}</b> : données anonymisées, aucune alerte envoyée.</div>{% endif %}
+{% endif %}
+    <main id="contenu">
+    {% if message %}<div class="message" role="status"><span>{{ message }}</span><button type="button" class="message-fermer" data-fermer-message aria-label="{{ t('Fermer') }}">×</button></div>{% endif %}
+    {% block contenu %}{% endblock %}
+    </main>
+{% if u %}
+  </div>
+</div>
+{% if peut('assistant') and request.url.path != '/assistant' %}{% include "_chat.html" %}{% endif %}
+{% endif %}
+</body>
+</html>

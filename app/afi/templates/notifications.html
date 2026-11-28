@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Alertes par courriel</h1>
+<p class="doux">Chaque jour ouvrable (heure paramétrable), chaque utilisateur reçoit le récapitulatif des alertes de son périmètre : escalades pour la Direction Générale, phases de son rôle pour les autres. Sans serveur SMTP ou sans adresse, le récapitulatif reste consultable ici. Chaque envoi est conservé, même sans alerte.</p>
+<div class="carte">
+  {% if smtp.pret %}<p><span class="badge b-respectee">Envoi configuré</span> Les récapitulatifs partent par courriel chaque jour ouvrable à {{ (parametres|selectattr('cle', 'equalto', 'alertes_heure')|first).valeur }} h.</p>
+  {% else %}<p><span class="badge b-attention">Envoi non configuré</span> Il manque : {{ smtp.manque|join(', ') }}. Les récapitulatifs restent consultables ici.</p>{% endif %}
+  <form method="post" class="ligne-actions"><input type="hidden" name="essai" value="1">
+    {% if peut('gerer_utilisateurs') %}<label class="visually-hidden" for="adresse-essai">Adresse du courriel d'essai</label>
+    <input id="adresse-essai" type="email" name="adresse" value="{{ u.email or '' }}" placeholder="adresse du courriel d'essai" style="max-width: 320px">
+    {% endif %}
+    <button class="second">Envoyer un courriel d'essai{% if not peut('gerer_utilisateurs') %} à {{ u.email or 'mon adresse' }}{% endif %}</button>
+  </form>
+  <p class="doux">L'essai n'écrit qu'à cette adresse. Le bouton ci-dessous écrit à tous les utilisateurs qui ont une adresse.</p>
+  {% if peut('gerer_utilisateurs') or peut('saisir_passation') %}<form method="post"><button>Générer les récapitulatifs maintenant</button></form>{% endif %}
+</div>
+
+<h2>Aperçu de votre récapitulatif</h2>
+<div class="carte"><b>{{ apercu[0] }}</b><div class="passage">{{ apercu[1] }}</div>
+<p class="doux">Votre adresse et votre choix de recevoir les alertes se règlent dans <a href="/compte">Mon compte</a>.</p></div>
+
+<h2>Envois</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Destinataire</th><th>Canal</th><th>Sujet</th><th class="num">Alertes</th><th>Statut</th></tr>
+{% for n in lignes %}<tr><td>{{ n.date }}</td><td>{{ n.destinataire }} <span class="doux">{{ n.adresse }}</span></td><td>{{ n.canal }}</td>
+<td><a href="/notifications?nid={{ n.id }}">{{ n.sujet }}</a></td><td class="num">{{ n.nb_alertes }}</td>
+<td><span class="badge {{ 'b-respectee' if n.statut == 'envoye' else ('b-depassee' if n.statut == 'echec' else '') }}">{{ n.statut }}</span> <span class="doux">{{ n.erreur }}</span></td></tr>
+{% else %}<tr><td colspan="6" class="doux">Aucun envoi.</td></tr>{% endfor %}</table></div>
+{% if detail %}<div class="carte"><b>{{ detail.sujet }}</b><div class="passage">{{ detail.contenu }}</div></div>{% endif %}
+
+{% if peut('gerer_utilisateurs') %}<h2>Serveur d'envoi</h2>
+<div class="carte"><form method="post" class="champs"><input type="hidden" name="parametres" value="1">
+{% for p in parametres %}<div><label>{{ p.libelle }}</label><input type="text" name="{{ p.cle }}" value="{{ p.valeur }}"></div>{% endfor %}
+<div><button class="petit">{{ t('Enregistrer') }}</button></div></form>
+<p class="doux">Le mot de passe SMTP n'est jamais saisi ici : ajoutez <code>SMTP_MOT_DE_PASSE=...</code> dans le fichier <code>.env</code> du serveur.</p></div>{% endif %}
+{% endblock %}

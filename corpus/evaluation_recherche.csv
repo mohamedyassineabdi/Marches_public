@@ -1,0 +1,91 @@
+﻿id;langue;question;article;theme;reponse_attendue;rang;top1;top5;premier
+Q01;fr;A partir de quel montant un marché écrit est-il obligatoire pour des travaux ?;5;seuils;200 000 DT TTC pour les travaux;;False;False;mp_loi_89_9_entreprises_publiques_fr art. 20
+Q02;fr;Quand l'acheteur public doit-il établir son plan prévisionnel annuel de passation des marchés ?;8;programmation;au début de chaque année, conformément au projet de budget;1;True;True;jort_2014_022_fr art. 8
+Q03;fr;Est-il permis de fractionner les commandes pour éviter un seuil ?;9;programmation;interdiction de fractionner les commandes;1;True;True;jort_2014_022_fr art. 9
+Q04;fr;Qu'est-ce qu'un marché cadre ?;14;types de marches;besoins de même nature à caractère permanent et prévisible;;False;False;jort_2014_022_fr art. 49
+Q05;fr;Quel pourcentage des marchés est réservé aux petites entreprises ?;20;petites entreprises;dans la limite de 20 % du montant estimé;1;True;True;jort_2014_022_fr art. 20
+Q06;fr;Quelles sont les composantes des cahiers des charges (CCAG, CCAP, CCTP) ?;29;cahier des charges;documents généraux et particuliers, dérogations au CCAG indiquées dans le CCAP;;False;False;mp_evaluation_maps2_2023 art. 2
+Q07;fr;Quelles mentions le marché doit-il obligatoirement comporter ?;30;contrat;12 mentions dont parties, objet, prix, délai, pénalités, résiliation, litiges;2;False;True;jort_2014_022_fr art. 25
+Q08;fr;Peut-on exiger une marque commerciale dans les spécifications techniques ?;31;cahier des charges;interdit si cela favorise ou élimine des candidats;1;True;True;jort_2014_022_fr art. 31
+Q09;fr;Dans quel délai un candidat peut-il contester des clauses discriminatoires du cahier des charges ?;32;recours;10 jours après la publication de l'avis, 5 jours si le délai de réception est de 15 jours;2;False;True;mp_evaluation_maps2_2023 art. 
+Q10;fr;Les soumissionnaires peuvent-ils présenter des offres variantes ?;33;offres;oui sauf dispositions contraires des cahiers des charges;1;True;True;jort_2014_022_fr art. 33
+Q11;fr;Quelle est la différence entre un prix ferme et un prix révisable ?;36;prix;prix ferme non modifiable pendant l'exécution, actualisation possible;;False;False;jort_2014_022_fr art. 35
+Q12;fr;Dans quels cas peut-on recourir à la négociation directe ?;49;procedures;cas limitativement énumérés;2;False;True;jort_2014_022_fr art. 140
+Q13;fr;Quelles sont les fourchettes de la procédure simplifiée pour les fournitures et services ?;50;procedure simplifiee;de 100 000 à 300 000 DT TTC;2;False;True;jort_2014_022_fr art. 2
+Q14;fr;Combien de membres doit compter la commission d'achats de la procédure simplifiée ?;51;procedure simplifiee;au moins quatre membres y compris le président, réunion en présence de tous;1;True;True;jort_2014_022_fr art. 51
+Q15;fr;Combien de jours avant la date limite l'avis d'appel d'offres doit-il être publié ?;53;publicite;30 jours au moins, 15 en cas d'urgence;1;True;True;jort_2014_022_fr art. 53
+Q16;fr;Pendant combien de temps les soumissionnaires sont-ils liés par leurs offres ?;54;validite des offres;60 jours sauf autre délai du cahier des charges, 120 jours au plus;2;False;True;jort_2018_070_fr art. 8
+Q17;fr;Quels documents doivent accompagner l'offre ?;56;offres;cautionnement provisoire, attestation fiscale, CNSS, non-faillite, registre de commerce, déclarations sur l'honneur;;False;False;jort_2014_022_fr art. 55
+Q18;fr;Quel est le montant du cautionnement provisoire ?;57;garanties;entre 0,5 % et 1,5 % du montant estimatif;1;True;True;jort_2014_022_fr art. 57
+Q19;fr;Combien de jours avant l'ouverture des offres les membres de la commission doivent-ils être invités ?;58;ouverture;trois jours ouvrables au minimum;1;True;True;jort_2014_022_fr art. 58
+Q20;fr;La commission d'ouverture peut-elle demander les pièces manquantes ?;60;ouverture;oui par écrit dans un délai prescrit sous peine d'élimination;1;True;True;jort_2014_022_fr art. 60
+Q21;fr;Que faire d'une offre jugée anormalement basse ?;65;evaluation;demande écrite de précisions puis proposition de rejet;1;True;True;jort_2014_022_fr art. 65
+Q22;fr;L'acheteur public peut-il négocier les prix ?;66;evaluation;non sauf autorisation de la commission de contrôle pour baisser des prix excessifs;1;True;True;jort_2014_022_fr art. 66
+Q23;fr;Quel est le délai d'avis de la commission de contrôle sur le rapport d'évaluation ?;72;controle;20 jours à compter de la réception du dossier complet;3;False;True;jort_2014_022_fr art. 70
+Q24;fr;Quand le marché peut-il être signé après l'avis d'attribution ?;74;attribution;après cinq jours ouvrables à compter de la publication de l'avis d'attribution;1;True;True;jort_2014_022_fr art. 74
+Q25;fr;Quand le cautionnement provisoire est-il restitué ?;76;garanties;après constitution du cautionnement définitif, dans un délai de vingt jours;2;False;True;jort_2014_022_fr art. 108
+Q26;fr;Une variation de la masse des travaux de plus de 20 % exige-t-elle un avenant ?;85;execution;oui, projet d'avenant soumis à l'avis préalable de la commission;1;True;True;jort_2014_022_fr art. 85
+Q27;fr;Quel est le délai de mandatement des sommes dues au titulaire ?;103;paiement;30 jours (45 dans le cas prévu);1;True;True;jort_2014_022_fr art. 103
+Q28;fr;Dans quel délai le règlement définitif doit-il être soumis à la commission de contrôle ?;104;cloture;90 jours à compter de la réception définitive, examen en 20 jours;1;True;True;jort_2014_022_fr art. 104
+Q29;fr;Quel est le plafond de la retenue de garantie ?;110;garanties;10 % des acomptes, cumul avec le cautionnement définitif limité à 15 %;4;False;True;jort_2014_022_fr art. 117
+Q30;fr;Quel est le plafond des pénalités de retard ?;171;penalites;5 % du montant définitif sauf dérogation des cahiers des charges;4;False;True;mp_evaluation_maps2_2023 art. 32
+Q31;ar;ما هو المبلغ الذي يصبح انطلاقا منه إبرام صفقة كتابية وجوبيا بالنسبة للأشغال ؟;5;seuils;200 ألف دينار;5;False;True;mp_guide_travaux_fr art. 
+Q32;ar;متى يتم إعداد المخطط التقديري السنوي لإبرام الصفقات ؟;8;programmation;في بداية كل سنة;1;True;True;jort_2014_022_ar art. 8
+Q33;ar;هل يجوز تجزئة الطلبات ؟;9;programmation;يمنع تجزئة الطلبات;1;True;True;jort_2014_022_ar art. 9
+Q34;ar;ما هي الوثائق التي تتكون منها كراسات الشروط ؟;29;cahier des charges;كراسات الشروط الإدارية العامة والخاصة والفنية;3;False;True;mp_ccag_etudes_1994 art. 4
+Q35;ar;ما هي البيانات الوجوبية التي يجب أن تتضمنها الصفقة ؟;30;contrat;هوية الأطراف والموضوع والثمن والأجل وغرامات التأخير;3;False;True;mp_circulaire_19_2011 art. 
+Q36;ar;ما هي حدود الإجراءات المبسطة بالنسبة لصفقات الأشغال ؟;50;procedure simplifiee;من 200 ألف إلى 500 ألف دينار;;False;False;jort_2014_022_ar art. 93
+Q37;ar;ما هي تركيبة لجنة الشراءات الخاصة بالإجراءات المبسطة ؟;51;procedure simplifiee;أربعة أعضاء على الأقل;1;True;True;jort_2014_022_ar art. 51
+Q38;ar;ما هو أجل نشر إعلان طلب المنافسة قبل آخر أجل لقبول العروض ؟;53;publicite;ثلاثون يوما على الأقل;1;True;True;jort_2014_022_ar art. 53
+Q39;ar;ما هي مدة صلوحية العروض ؟;54;validite des offres;ستون يوما;;False;False;jort_2014_022_ar art. 8
+Q40;ar;ما هي الوثائق التي يجب أن ترفق بالعرض ؟;56;offres;الضمان الوقتي والشهادة الجبائية;4;False;True;jort_2014_022_ar art. 63
+Q41;ar;ما هو مبلغ الضمان الوقتي ؟;57;garanties;بين 0,5 و1,5 بالمائة;1;True;True;jort_2014_022_ar art. 57
+Q42;ar;ما هي تركيبة لجنة فتح العروض ومتى تتم دعوة أعضائها ؟;58;ouverture;ثلاثة أعضاء، ثلاثة أيام عمل;3;False;True;jort_2014_022_ar art. 45
+Q43;ar;هل يمكن للجنة فتح العروض طلب الوثائق الناقصة ؟;60;ouverture;نعم كتابيا;2;False;True;mp_circulaire_19_2011 art. 
+Q44;ar;كيف يتم التعامل مع العرض المنخفض بشكل مفرط ؟;65;evaluation;طلب توضيحات كتابية ثم اقتراح الرفض;1;True;True;jort_2014_022_fr art. 65
+Q45;ar;هل يمكن للمشتري العمومي التفاوض في الأسعار ؟;66;evaluation;لا إلا بترخيص من لجنة المراقبة;2;False;True;jort_2014_022_ar art. 65
+Q46;ar;ما هو أجل إبداء رأي لجنة مراقبة الصفقات في تقارير تقييم العروض ؟;72;controle;عشرون يوما;;False;False;mp_guide_fournitures_services_fr art. 
+Q47;ar;أين يتم نشر نتائج المنافسة واسم صاحب الصفقة ؟;73;attribution;لوحة إعلانات وموقع الصفقات العمومية;2;False;True;mp_guide_travaux_fr art. 
+Q48;ar;متى يمكن إمضاء الصفقة بعد نشر إعلان الإسناد ؟;74;attribution;بعد خمسة أيام عمل;1;True;True;jort_2014_022_ar art. 74
+Q49;ar;ما هي شروط منح التسبقة لصاحب الصفقة ؟;92;paiement;أجل تنفيذ يفوق ثلاثة أشهر;1;True;True;jort_2014_022_ar art. 92
+Q50;ar;ما هي شروط صرف الدفعات على الحساب ؟;97;paiement;أجل التنفيذ يفوق ثلاثة أشهر;;False;False;jort_2014_022_ar art. 91
+Q51;ar;ما هو أجل إعلام صاحب الصفقة بأسباب رفض الخلاص ؟;102;paiement;خمسة عشر يوما;4;False;True;mp_ccag_fournitures_services_1996 art. 8
+Q52;ar;ما هو أجل عرض الختم النهائي على لجنة مراقبة الصفقات ؟;104;cloture;تسعون يوما;1;True;True;jort_2014_022_ar art. 104
+Q53;ar;ما هو الحد الأقصى للضمان النهائي ؟;105;garanties;ثلاثة بالمائة;1;True;True;jort_2014_022_ar art. 105
+Q54;ar;ما هو سقف الحجز بعنوان الضمان ؟;110;garanties;عشرة بالمائة;1;True;True;jort_2014_022_ar art. 110
+Q55;ar;متى يتم فسخ الصفقة وجوبا ؟;118;resiliation;في حالة وفاة صاحب الصفقة أو إفلاسه;5;False;True;mp_guide_general_portail_fr art. 
+Q56;ar;هل رأي لجنة مراقبة الصفقات ملزم بالنسبة للمنشآت العمومية ؟;163;controle;رأي استشاري لا يلزم مجلس الإدارة;;False;False;jort_2014_022_ar art. 162
+Q57;ar;ما هي حدود اختصاص لجان مراقبة الصفقات ؟;164;controle;حسب المبالغ وطبيعة الصفقات;1;True;True;jort_2014_022_ar art. 164
+Q58;ar;ما هو سقف غرامات التأخير ؟;171;penalites;خمسة بالمائة من المبلغ النهائي;2;False;True;mp_ccag_travaux_2011 art. 20
+Q59;ar;كيف يتم تقديم التظلم في نتائج المنافسة ؟;180;recours;تظلم لدى المشتري العمومي;;False;False;jort_2014_022_ar art. 75
+Q60;ar;متى دخل الأمر عدد 1039 لسنة 2014 حيز التنفيذ ؟;193;transitoire;غرة جوان 2014;;False;False;jort_2018_070_ar art. 9
+Q61;tn;قداش لازم يكون المبلغ باش نعملو صفقة مكتوبة في الأشغال ؟;5;seuils;200 ألف دينار;;False;False;jort_2014_022_ar art. 8
+Q62;tn;نجمو نقسمو الطلبات باش ما نوصلوش للسقف ؟;9;programmation;ممنوع;1;True;True;jort_2014_022_ar art. 9
+Q63;tn;شنوة لازم يكون مكتوب في الصفقة ؟;30;contrat;البيانات الوجوبية;;False;False;jort_2014_022_ar art. 8
+Q64;tn;نجمو نطلبو ماركة معينة في كراس الشروط ؟;31;cahier des charges;ممنوع إذا تفضل بعض المترشحين;1;True;True;jort_2014_022_ar art. 31
+Q65;tn;وقتاش نجمو نعملو الإجراءات المبسطة في التزود بالخدمات ؟;50;procedure simplifiee;بين 100 و300 ألف دينار;;False;False;jort_2014_022_ar art. 49
+Q66;tn;لجنة الشراءات في الإجراءات المبسطة قداش فيها من عضو ؟;51;procedure simplifiee;أربعة على الأقل والكل لازم يحضرو;2;False;True;jort_2018_070_ar art. 3
+Q67;tn;قداش من نهار قبل آخر أجل لازم ننشرو إعلان طلب العروض ؟;53;publicite;30 يوم و15 في الاستعجال;4;False;True;jort_2014_022_ar art. 8
+Q68;tn;العارضين قداش يقعدو ملتزمين بعروضهم ؟;54;validite des offres;60 يوم وأقصى حد 120;;False;False;mp_ccap_type_fournitures_services art. 12
+Q69;tn;شنية الوثائق اللي لازم يحطها العارض مع العرض متاعو ؟;56;offres;الضمان الوقتي والشهائد;3;False;True;jort_2014_022_ar art. 67
+Q70;tn;قداش الضمان الوقتي ؟;57;garanties;بين نص في المية ومية ونص في المية;4;False;True;jort_2014_022_fr art. 105
+Q71;tn;قداش من نهار قبل فتح العروض لازم نستدعيو لجنة الفتح ؟;58;ouverture;3 أيام عمل;1;True;True;jort_2014_022_ar art. 58
+Q72;tn;كي يكون عرض رخيص برشا شنعملو ؟;65;evaluation;نطلبو توضيحات كتابية;1;True;True;jort_2014_022_fr art. 65
+Q73;tn;نجمو نتفاوضو مع العارض على الأسوام ؟;66;evaluation;لا كان بترخيص لجنة المراقبة;1;True;True;jort_2014_022_ar art. 66
+Q74;tn;اللجنة قداش عندها وقت باش تعطي رأيها في تقرير الفرز ؟;72;controle;20 يوم;;False;False;jort_2014_022_ar art. 8
+Q75;tn;وقتاش نجمو نمضيو الصفقة بعد ما ننشرو نتيجة الإسناد ؟;74;attribution;بعد 5 أيام عمل;1;True;True;jort_2014_022_ar art. 74
+Q76;tn;وقتاش نرجعو الضمان الوقتي للعارضين ؟;76;garanties;بعد اختيار صاحب الصفقة;1;True;True;jort_2014_022_ar art. 76
+Q77;tn;كان الكمية تزيد بأكثر من 20 في المية لازمنا ملحق ؟;85;execution;نعم ملحق برأي اللجنة;2;False;True;mp_ccag_travaux_2011 art. 15
+Q78;tn;نجمو نبدلو بنود الصفقة بعد المصادقة عليها من غير ملحق ؟;87;execution;لا لازم ملحق مكتوب بعد موافقة اللجنة;1;True;True;jort_2014_022_ar art. 87
+Q79;tn;صاحب الصفقة ينجم يعطي جزء من الخدمة لشركة أخرى ؟;88;execution;المناولة مسموحة بشروط;;False;False;mp_ccag_etudes_1994 art. 18
+Q80;tn;قداش نسبة التسبقة في صفقات الأشغال ؟;93;paiement;عشرة في المية;2;False;True;jort_2014_022_ar art. 94
+Q81;tn;قداش عندنا وقت باش نعملو الإذن بالدفع ؟;103;paiement;30 يوم;;False;False;mp_ccag_fournitures_services_1996 art. 8
+Q82;tn;الختم النهائي قداش عندنا وقت باش نعرضوه على اللجنة ؟;104;cloture;90 يوم;2;False;True;jort_2014_022_ar art. 20
+Q83;tn;الحجز بعنوان الضمان قداش أقصى حد متاعو ؟;110;garanties;10 في المية;1;True;True;jort_2014_022_ar art. 110
+Q84;tn;وقتاش نرجعو الحجز بعنوان الضمان ؟;111;garanties;بعد انتهاء أجل الضمان;4;False;True;jort_2014_022_ar art. 108
+Q85;tn;المقاول ما خدمش كيما لازم، نجمو نفسخو الصفقة ؟;119;resiliation;بعد التنبيه عليه برسالة مضمونة;1;True;True;jort_2014_022_ar art. 119
+Q86;tn;المقاول ينجم يطلب فسخ الصفقة كان الخدمة وقفت مدة طويلة ؟;121;resiliation;إذا توقفت أكثر من 12 شهر;;False;False;mp_ccag_travaux_2011 art. 48
+Q87;tn;رأي اللجنة يلزمنا ولا لا باعتبار الوكالة منشأة عمومية ؟;163;controle;استشاري;;False;False;jort_2014_022_ar art. 162
+Q88;tn;غرامات التأخير قداش أقصى حد ؟;171;penalites;5 في المية;2;False;True;mp_ccag_travaux_2011 art. 20
+Q89;tn;المعلومات السرية متاع الصفقة شكون ينجم يطلع عليها ؟;174;integrite;واجب كتمان السر;3;False;True;mp_ccag_etudes_1994 art. 4
+Q90;tn;الملفات اللي تنشرت قبل 2014 بأي قانون نخدموها ؟;191;transitoire;بالتراتيب السارية عند النشر;;False;False;jort_2022_114_ar art. 

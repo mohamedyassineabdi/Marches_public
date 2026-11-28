@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Import Excel') }}</h1>
+{% if peut('importer') or peut('saisir_execution') %}
+<div class="carte">
+  <form method="post" enctype="multipart/form-data" class="champs">
+    <div><label>{{ t('Fichier') }} (.xlsx)</label><input type="file" name="fichier" accept=".xlsx"></div>
+    <div><label>Type</label><select name="type">{% if peut('importer') %}<option value="suivi">Suivi des appels d'offres (آجال الصفقات)</option><option value="plan">Plan prévisionnel annuel</option>{% endif %}<option value="execution">Marchés en exécution (modèle de l'application)</option></select></div>
+    <div><label><input type="checkbox" name="simulation" value="1"> simulation (marchés en exécution : vérifier sans enregistrer)</label></div>
+    <div><button>{{ t('Importer') }}</button></div>
+  </form>
+  <p><a class="bouton second" href="/import/modele-execution.xlsx">Télécharger le modèle des marchés en exécution</a>
+    <span class="doux">Feuilles : marchés, ordres de service, décomptes, avenants, garanties, avancements.</span></p>
+  {% if peut('importer') %}<form method="post"><input type="hidden" name="reimporter" value="1"><button class="second">Réimporter les fichiers du dossier du projet</button></form>{% endif %}
+  <p class="doux">Import répétable : une valeur présente dans Excel remplace la valeur en base ; une valeur absente d'Excel n'efface jamais une saisie de l'application. Chaque changement est tracé dans le journal.</p>
+</div>{% endif %}
+<h2>Imports</h2>
+<div class="carte table-boite"><table><tr><th>N°</th><th>Date</th><th>Fichier</th><th>Résumé</th><th>Par</th></tr>
+{% for i in imports %}<tr><td><a href="/import?import_id={{ i.id }}">{{ i.id }}</a></td><td>{{ i.date[:16] }}</td><td dir="auto">{{ i.fichier }}</td><td class="doux">{{ i.resume }}</td><td>{{ i.utilisateur }}</td></tr>{% endfor %}
+</table></div>
+<h2>{{ t('Anomalies') }} ({{ anomalies|length }})</h2>
+<form class="filtres" method="get"><input type="hidden" name="import_id" value="{{ dernier if request.query_params.get('import_id') else '' }}">
+  <div><label>Gravité</label><select name="gravite"><option value=""></option>{% for g in ['erreur', 'attention', 'info'] %}<option {{ 'selected' if gravite == g }}>{{ g }}</option>{% endfor %}</select></div>
+  <div><button>{{ t('Filtrer') }}</button></div></form>
+<div class="carte table-boite"><table><tr><th>Gravité</th><th>Fichier</th><th>Feuille</th><th>Ligne</th><th>Col.</th><th>Message</th><th>{{ t('Valeur') }}</th></tr>
+{% for a in anomalies %}<tr><td><span class="badge b-{{ a.gravite }}">{{ a.gravite }}</span></td><td class="doux" dir="auto">{{ a.fichier }}</td><td dir="auto">{{ a.feuille }}</td>
+<td class="num">{{ a.ligne or '' }}</td><td>{{ a.colonne }}</td><td>{{ a.message }}</td><td dir="auto" class="doux">{{ a.valeur }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

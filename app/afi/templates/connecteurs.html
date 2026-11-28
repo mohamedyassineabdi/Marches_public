@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Connecteurs</h1>
+<p class="doux">Étude et documentation : <code>CONNECTEURS.md</code> à la racine du projet.</p>
+
+<h2>TUNEPS (lecture seule)</h2>
+<div class="carte"><p>Aucune interface de programmation ni autorisation d'accès à TUNEPS n'a été fournie : l'application n'interroge pas TUNEPS directement. Un agent habilité télécharge l'export des consultations depuis TUNEPS et le dépose ici. Les différences de dates deviennent des propositions, appliquées seulement après validation.</p>
+{% if peut('importer') %}<form method="post" action="/connecteurs/tuneps" enctype="multipart/form-data" class="champs">
+<div><label>Export TUNEPS (.xlsx ou .csv)</label><input type="file" name="fichier"></div><div><button>Importer</button></div></form>{% endif %}
+<p class="doux">Colonnes reconnues : référence (ex. 16/2026), objet, date de publication, date limite, date d'ouverture.</p></div>
+
+<h2>Propositions à examiner</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Procédure</th><th>Champ</th><th>Actuel</th><th>Proposé</th><th>Source</th><th>Statut</th><th></th></tr>
+{% for x in propositions %}<tr><td>{{ x.date }}</td><td><a href="/procedures/{{ x.procedure_id }}">{{ x.reference }}</a></td><td>{{ x.champ }}</td>
+<td>{{ fr(x.valeur_actuelle) }}</td><td><b>{{ fr(x.valeur_proposee) }}</b></td><td class="doux">{{ x.source }}</td><td>{{ x.statut }} {{ x.traite_par or '' }}</td>
+<td>{% if x.statut == 'a examiner' and peut('saisir_passation') %}<form method="post" action="/connecteurs/propositions/{{ x.id }}" class="ligne-actions">
+<button class="petit" name="decision" value="accepter">accepter</button><button class="petit second" name="decision" value="rejeter">rejeter</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="doux">Aucune proposition.</td></tr>{% endfor %}</table></div>
+
+<h2>API en lecture seule pour les outils de l'AFI</h2>
+<div class="carte">
+<p>Points d'accès JSON : <code>/api/v1/procedures</code>, <code>/api/v1/alertes</code>, <code>/api/v1/marches</code>. En-tête : <code>X-API-Jeton: &lt;jeton&gt;</code>. Les offres confidentielles et les pièces n'y figurent jamais.</p>
+<p>Jeton : {{ 'configuré (seule son empreinte est conservée)' if a_jeton else 'aucun' }}.</p>
+{% if jeton %}<div class="message">Nouveau jeton (affiché une seule fois) : <code>{{ jeton }}</code></div>{% endif %}
+{% if peut('gerer_utilisateurs') %}<form method="post" action="/connecteurs/jeton"><button class="second">{{ 'Remplacer' if a_jeton else 'Créer' }} le jeton</button></form>{% endif %}
+</div>
+{% endblock %}

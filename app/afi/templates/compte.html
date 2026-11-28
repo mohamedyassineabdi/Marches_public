@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Mon compte') }}</h1>
+<div class="carte">
+  <p>{{ u.nom }} ({{ u.login }}) · {{ ROLES[u.role] }}</p>
+  <form method="post" class="champs">
+    <div><label>Mot de passe actuel</label><input type="password" name="actuel"></div>
+    <div><label>Nouveau mot de passe (10 caracteres minimum)</label><input type="password" name="nouveau"></div>
+    <div><label>{{ t('Langue') }}</label><select name="langue"><option value="fr" {{ 'selected' if u.langue == 'fr' }}>Français</option>
+      <option value="ar" {{ 'selected' if u.langue == 'ar' }}>العربية</option></select></div>
+    <div><button>{{ t('Enregistrer') }}</button></div>
+  </form>
+</div>
+<h2>Alertes par courriel</h2>
+<div class="carte"><form method="post" action="/compte/alertes" class="champs">
+  <div><label>Adresse électronique professionnelle</label><input type="text" name="email" value="{{ u.email or '' }}"></div>
+  <div><label><input type="checkbox" name="recevoir_alertes" value="1" {{ 'checked' if u.recevoir_alertes != 0 }}> recevoir le récapitulatif quotidien</label></div>
+  <div><button>{{ t('Enregistrer') }}</button></div></form>
+  <p class="doux">Aperçu et historique des envois : <a href="/notifications">Alertes par courriel</a>.</p></div>
+{% endblock %}

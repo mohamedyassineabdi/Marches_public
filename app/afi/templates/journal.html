@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Journal') }} <span class="doux">(non modifiable)</span></h1>
+<form class="filtres" method="get"><div><label>{{ t('Rechercher') }}</label><input type="search" name="q" value="{{ q }}"></div>
+<div><label>Objet</label><input type="text" name="objet" value="{{ objet }}"></div><div><button>{{ t('Filtrer') }}</button></div>
+<div><a href="/signalements">Signalements de réponses erronées</a></div></form>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Objet</th><th>Détails</th></tr>
+{% for l in lignes %}<tr><td class="num">{{ l.date[:19] }}</td><td>{{ l.utilisateur }}</td><td>{{ l.action }}</td><td>{{ l.objet }} {{ l.objet_id }}</td><td class="doux" dir="auto">{{ l.details[:400] }}</td></tr>{% endfor %}
+</table></div>
+<h2>Questions posées à l'assistant</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Utilisateur</th><th>Question</th><th>Modèle</th><th class="num">Durée</th></tr>
+{% for x in questions %}<tr><td>{{ x.date[:16] }}</td><td>{{ x.utilisateur }}</td><td dir="auto">{{ x.question[:200] }}</td><td>{{ x.modele }}</td><td class="num">{{ x.duree }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Utilisateurs') }}</h1>
+<div class="ligne-actions"><a class="bouton second" href="/sauvegarde">Créer une sauvegarde maintenant</a><span class="doux">Sauvegarde automatique quotidienne (30 conservées).</span></div>
+<div class="carte table-boite"><table><tr><th>Identifiant</th><th>Nom</th><th>Rôle</th><th>Direction</th><th>Périmètre</th><th>Actif</th><th></th></tr>
+{% for l in lignes %}<tr><td>{{ l.login }}</td><td>{{ l.nom }}</td><td>{{ ROLES[l.role] }}</td><td>{{ l.direction }}</td>
+<td class="doux">{% if l.acces_restreint and not l.global %}direction{{ ' + ' ~ l.dossiers if l.dossiers }}{% else %}tous les dossiers{% endif %}</td><td>{{ 'oui' if l.actif else 'non' }}</td>
+<td><details><summary>modifier</summary><form method="post" class="champs"><input type="hidden" name="id" value="{{ l.id }}">
+<div><label>Nom</label><input type="text" name="nom" value="{{ l.nom }}"></div>
+<div><label>Rôle</label><select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}" {{ 'selected' if l.role == k }}>{{ v }}</option>{% endfor %}</select></div>
+<div><label>Direction</label><input type="text" name="direction" value="{{ l.direction }}"></div>
+<div><label>Adresse électronique</label><input type="text" name="email" value="{{ l.email or '' }}"></div>
+<div><label>Nouveau mot de passe (optionnel)</label><input type="password" name="mot_de_passe"></div>
+<div><label><input type="checkbox" name="actif" value="1" {{ 'checked' if l.actif }}> actif</label></div>
+<div class="large"><label><input type="checkbox" name="acces_restreint" value="1" {{ 'checked' if l.acces_restreint }}> accès restreint à sa direction et aux dossiers attribués{% if l.global %} (sans effet pour ce rôle, qui voit tous les dossiers){% endif %}</label></div>
+<div class="large"><label>Dossiers attribués (références d'appels d'offres ou de marchés, séparées par des virgules)</label><input type="text" name="dossiers" value="{{ l.dossiers }}"></div>
+<div><button class="petit">{{ t('Enregistrer') }}</button></div></form></details></td></tr>{% endfor %}
+</table></div>
+<h2>{{ t('Ajouter') }}</h2>
+<div class="carte"><form method="post" class="champs">
+<div><label>Identifiant</label><input type="text" name="login"></div><div><label>Nom</label><input type="text" name="nom"></div>
+<div><label>Rôle</label><select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+<div><label>Direction</label><input type="text" name="direction"></div><div><label>Adresse électronique</label><input type="text" name="email"></div>
+<div><label>Mot de passe initial (10 caractères minimum)</label><input type="password" name="mot_de_passe"></div><div><button>{{ t('Ajouter') }}</button></div></form>
+<p class="doux">Rôles : l'administrateur technique gère les comptes mais ne valide pas les règles juridiques ; l'administrateur juridique valide textes, règles, seuils et nouveautés de veille.</p>
+<p class="doux">Accès restreint : le compte ne voit que les procédures et marchés dont la « direction gestionnaire » est la sienne, et les dossiers attribués nommément. Le service des marchés, la Direction Générale et les administrateurs voient tous les dossiers. Les offres restent réservées aux rôles habilités.</p></div>
+{% endblock %}

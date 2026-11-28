@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Assistant') }}</h1>
+<p class="doux">Comprend le français, l'arabe, l'anglais, le dialecte tunisien et l'arabizi, analyse les documents joints et cite les textes du référentiel [S1], [S2]… Les calculs sont faits par le moteur de règles. L'assistant ne décide rien et ne modifie aucune donnée ; les offres confidentielles ne lui sont jamais transmises. Il est aussi disponible sur toutes les pages, dans la bulle en bas à droite.</p>
+{% set mode_chat = 'page' %}
+{% include "_chat.html" %}
+{% endblock %}

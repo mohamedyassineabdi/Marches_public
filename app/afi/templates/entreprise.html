@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenu %}
+<p class="doux"><a href="/entreprises">← Entreprises</a></p>
+<h1 dir="auto">{{ nom }}</h1>
+<p class="doux">{{ roles|join(', ') }}</p>
+<h2>Lots attribués</h2>
+<div class="carte table-boite"><table><tr><th>Procédure</th><th>Lot</th><th class="num">Montant TTC</th><th>Signature</th><th>Notification</th></tr>
+{% for l in lots %}<tr><td><a href="/procedures/{{ l.pid }}">{{ l.reference }}</a> <span class="doux" dir="auto">{{ l.objet[:70] }}</span></td><td>{{ l.numero }} {{ l.intitule }}</td>
+<td class="num">{{ montant(l.montant_ttc) }}</td><td>{{ fr(l.date_signature) }}</td><td>{{ fr(l.date_notification) }}</td></tr>
+{% else %}<tr><td colspan="5" class="doux">Aucun lot.</td></tr>{% endfor %}</table></div>
+<h2>Marchés et suivi</h2>
+<div class="carte table-boite"><table><tr><th>Marché</th><th>Fin contractuelle</th><th class="num">Retard</th><th>Alertes</th></tr>
+{% for m in marches %}<tr><td><a href="/marches/{{ m.id }}">{{ m.reference }}</a> <span class="doux">{{ m.objet[:60] }}</span></td>
+<td>{{ fr(m.retard.fin) if m.retard else 'OS de commencement manquant' }}</td><td class="num">{{ m.retard.retard if m.retard else '' }}</td>
+<td>{% for a in m.alertes %}<div>{{ a.libelle }} : {{ a.etat }}</div>{% endfor %}</td></tr>
+{% else %}<tr><td colspan="4" class="doux">Aucun marché saisi.</td></tr>{% endfor %}</table></div>
+<h2>Correspondances</h2>
+<div class="carte table-boite"><table><tr><th>Date</th><th>Marché</th><th>Sens</th><th>Objet</th><th>Réponse attendue</th><th>Répondu</th></tr>
+{% for c in correspondances %}<tr><td>{{ fr(c.date) }}</td><td>{{ c.reference }}</td><td>{{ c.sens }}</td><td>{{ c.objet }}</td><td>{{ fr(c.reponse_attendue_le) }}</td><td>{{ fr(c.repondu_le) }}</td></tr>
+{% else %}<tr><td colspan="6" class="doux">Aucune correspondance.</td></tr>{% endfor %}</table></div>
+{% if participations is not none %}<h2>Participations <span class="badge b-attention">confidentiel</span></h2>
+<div class="carte table-boite"><table><tr><th>Procédure</th><th>Lot</th><th class="num">Montant lu</th><th>Décision</th></tr>
+{% for o in participations %}<tr><td>{{ o.reference }}</td><td>{{ o.lot_numero }}</td><td class="num">{{ montant(o.montant_lu) }}</td><td>{{ o.decision or '' }}</td></tr>
+{% else %}<tr><td colspan="4" class="doux">Aucune.</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

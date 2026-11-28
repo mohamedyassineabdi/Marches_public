@@ -1,0 +1,63 @@
+{% set page_chat = mode_chat == 'page' %}
+<div class="chat {{ 'chat--page' if page_chat else 'chat--bulle' }}" data-chat data-mode="{{ mode_chat }}">
+  {% if not page_chat %}
+  <a class="chat-bouton no-print" href="/assistant" data-chat-bascule aria-controls="chat-panneau" aria-expanded="false" aria-label="{{ t('Ouvrir l assistant') }}" title="{{ t('Assistant') }} (Alt+A)">
+    <svg class="ic-ouvrir" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.92 2 11.75c0 2.3 1.02 4.4 2.69 5.96L4 21.25a.6.6 0 0 0 .84.66l4.37-1.96c.9.22 1.83.33 2.79.33 5.52 0 10-3.92 10-8.53S17.52 3 12 3Z"/><g class="points"><circle cx="8" cy="11.75" r="1.25"/><circle cx="12" cy="11.75" r="1.25"/><circle cx="16" cy="11.75" r="1.25"/></g></svg>
+    <svg class="ic-fermer" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="chat-pastille" data-chat-pastille hidden></span>
+  </a>
+  {% endif %}
+  <section class="chat-panneau" id="chat-panneau" {% if not page_chat %}role="dialog" aria-label="{{ t('Assistant') }}" inert{% endif %}>
+    <header class="chat-tete">
+      <span class="chat-avatar" aria-hidden="true"><img src="/static/icone-afi.png" alt=""></span>
+      <div class="chat-identite"><b>{{ t('Assistant') }} AFI</b><span>{{ t('Marches publics') }} · {{ t('cite ses sources') }}</span></div>
+      <button type="button" class="chat-icone" data-chat-nouveau title="{{ t('Nouvelle conversation') }}" aria-label="{{ t('Nouvelle conversation') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      {% if not page_chat %}
+      <button type="button" class="chat-icone chat-agrandir" data-chat-agrandir aria-pressed="false" title="{{ t('Agrandir') }}" aria-label="{{ t('Agrandir') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="chat-icone" data-chat-fermer title="{{ t('Fermer') }} (Esc)" aria-label="{{ t('Fermer') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      {% endif %}
+    </header>
+    <div class="chat-fil conv" data-chat-fil tabindex="0" aria-label="{{ t('Assistant') }}">
+      <div class="chat-accueil" data-chat-accueil {% if conversation %}hidden{% endif %}>
+        <p class="chat-bonjour">{{ t('Bonjour') }}</p>
+        <p class="doux">Posez votre question en français, arabe, anglais, tunisien ou arabizi. Je cite les textes, je calcule les délais et les seuils, et j'analyse un document joint. Je ne décide rien.</p>
+        <div class="chat-suggestions">
+          {% if contexte_chat %}
+            <button type="button" data-suggestion>Où en est {{ contexte_chat.ce }} et quelles sont les prochaines étapes ?</button>
+            <button type="button" data-suggestion>Quels sont les risques et les échéances de {{ contexte_chat.ce }} ?</button>
+          {% endif %}
+          <button type="button" data-suggestion>Quelle commission est compétente pour un appel d'offres de travaux de 3 millions de dinars ?</button>
+          <button type="button" data-suggestion>Comment sont calculés les intérêts moratoires en cas de retard de paiement ?</button>
+          <button type="button" data-suggestion>Présente les marchés les plus critiques et les décisions attendues.</button>
+          <button type="button" data-suggestion dir="auto">ما هي آجال نشر إعلان طلب العروض؟</button>
+        </div>
+      </div>
+      <div data-chat-messages aria-live="polite">{% if conversation %}{% include "_echanges.html" %}{% endif %}</div>
+      <div data-chat-attente></div>
+    </div>
+    <form class="chat-saisie" method="post" action="/assistant" enctype="multipart/form-data" data-chat-form>
+      <div class="chat-puces">
+        {% if contexte_chat %}<label class="chat-puce" title="La question portera sur la fiche affichée"><input type="checkbox" name="page" value="{{ contexte_chat.chemin }}" checked> <span>À propos de : {{ contexte_chat.libelle }}</span></label>{% endif %}
+        <span class="chat-puce" data-puce-fichier hidden><span data-joindre-nom></span><button type="button" data-retirer-fichier aria-label="Retirer le document">×</button></span>
+        <label class="chat-puce" data-puce-confidentiel hidden title="Offre, rapport d'évaluation, prix non publics : contrôles faits sur place, rien n'est envoyé au modèle externe"><input type="checkbox" name="confidentiel" value="1"> <span>document confidentiel (analyse locale)</span></label>
+      </div>
+      <div class="chat-champ">
+        <label class="chat-icone" title="Joindre un document (PDF, Word, Excel, image…) ou le glisser ici">
+          <input type="file" name="document" accept=".pdf,.docx,.xlsx,.xlsm,.txt,.md,.csv,.html,.htm,.jpg,.jpeg,.png,.tif,.tiff" data-joindre class="visuellement-cache" aria-label="Joindre un document">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-7.8 7.8a5 5 0 0 1-7-7l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4L15 6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+        <textarea name="question" rows="1" dir="auto" data-chat-question aria-label="{{ t('Poser une question') }}" placeholder="{{ 'اكتب سؤالك…' if langue == 'ar' else 'Écrivez votre question…' }}"></textarea>
+        <span class="chat-micro" data-vocal-zone hidden>
+          <span class="chat-chrono nombre" data-vocal-chrono hidden>0:00</span>
+          <button type="button" class="chat-icone" data-vocal-bouton aria-pressed="false" title="Message vocal : cliquez pour parler, cliquez à nouveau pour envoyer (français, arabe, tunisien, anglais)" aria-label="Enregistrer un message vocal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
+        </span>
+        <button class="chat-envoyer" data-chat-envoyer aria-label="{{ t('Envoyer') }}" title="{{ t('Envoyer') }} (Entrée)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="chat-note">Ne donnez pas le nom des soumissionnaires ; les montants d'offre saisis sont masqués. Vérifiez les sources.</p>
+    </form>
+  </section>
+</div>

@@ -1,0 +1,54 @@
+﻿id;categorie;fichier;sha256;etat;pages;a_transcrire;copies
+mp_ccag_etudes_1994;03_ccag;corpus/03_ccag/mp_ccag_etudes_1994/original.pdf;1315cd97c739910d6236b834ecf74538d5f6fdf5c0863a82a70fabdc076295dc;texte corrompu;42;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42;
+mp_ccag_fournitures_services_1996;03_ccag;corpus/03_ccag/mp_ccag_fournitures_services_1996/original.pdf;ebe2c7e9006843d5de56df96a238f02c37997574f86c9f80f147090e0d7ba044;texte corrompu;24;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24;
+mp_ccag_travaux_2011;03_ccag;corpus/03_ccag/mp_ccag_travaux_2011/original.pdf;0450a32815d32b2904d6e5993047f5b354085d4c3a08dd6ee86dfc8e0f76717c;texte corrompu;56;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56;
+mp_circulaire_14_2021_penalites_covid;02_textes;corpus/02_textes/mp_circulaire_14_2021_penalites_covid/original.pdf;b19fbad30207601d5bb01dd2b86222bf3fb160f0a6e309a3e32c931768acedfe;scan;3;1 2 3;
+mp_circulaire_16_2015_penalites;02_textes;corpus/02_textes/mp_circulaire_16_2015_penalites/original.pdf;71250cb41d2f0c89f3e55a784fbe568a4b72a63617f756aa15afca91978e156a;scan;2;1 2;
+mp_circulaire_04_2023_revision_prix;02_textes;corpus/02_textes/mp_circulaire_04_2023_revision_prix/original.pdf;5fcdbe10629316a2a474354efe1a892c52168bc1de68af496b4bd0e5073481d1;scan;5;1 2 3 4 5;
+mp_circulaire_05_2023_financement_etranger;02_textes;corpus/02_textes/mp_circulaire_05_2023_financement_etranger/original.pdf;99bf2106daa9ce67ffec534a34621d0065aa6f9e89cb2f017d51445821335080;scan;2;1 2;
+mp_circulaire_10_2020;02_textes;corpus/02_textes/mp_circulaire_10_2020/original.pdf;f704f791a5bd6f99204777b89433cbcee91f3381e5dd4649adb8b3c545b7ae4c;scan;2;1 2;
+mp_circulaire_19_2011;02_textes;corpus/02_textes/mp_circulaire_19_2011/original.pdf;a434dcfd0902d79cfba3ab4ec95e6a19c06caaa306db31ad11d5e740998801cd;scan;11;1 2 3 4 5 6 7 8 9 10 11;
+mp_circulaire_26_2008;02_textes;corpus/02_textes/mp_circulaire_26_2008/original.pdf;b3ea288dcba3ac39d0a85e70ac0b95c95481e3f78e724dda13e6d179c23ae94e;texte corrompu;2;1 2;
+mp_circulaire_27_2024_acceleration;02_textes;corpus/02_textes/mp_circulaire_27_2024_acceleration/original.pdf;48f8711f01ae88de4635f78a78fd977625cb9e0cde88b896bf80af96154ce09e;scan;7;1 2 3 4 5 6 7;
+mp_circulaire_assurance_decennale;02_textes;corpus/02_textes/mp_circulaire_assurance_decennale/original.pdf;21bdf05aa8eea298d6de2e8c5cf79e3c28dccf0069ac0b69cc2a8ef791e7a47a;scan;3;1 2 3;
+mp_circulaire_gouvernance_entreprises_publiques;02_textes;corpus/02_textes/mp_circulaire_gouvernance_entreprises_publiques/original.pdf;06836f41584ec741eef616831509d6a3cf08fe0326b0e25761defd632cd11eae;scan;6;1 2 3 4 5 6;mp_circulaire_gouvernance_entreprises_publiques_ar
+jort_2011_075_ar;03_ccag;corpus/03_ccag/jort_2011_075_ar/original.pdf;f055a4c9476e4e1bf25eb25f382cd5f20bf923d62119c6f36529da36fd91c6e3;ok;40;39 40;
+jort_2011_075_fr;03_ccag;corpus/03_ccag/jort_2011_075_fr/original.pdf;b7c50216cfa47b75828d1a442538140559855de1f790a6efd4e7b527cf46605a;ok;40;39;
+jort_2014_022_ar;02_textes;corpus/02_textes/jort_2014_022_ar/original.pdf;56bf3277c0be4db680be0e9a4ddeb3033cd8db40465c129ce506e995fca4414f;ok;64;45 64;
+jort_2018_070_ar;02_textes;corpus/02_textes/jort_2018_070_ar/original.pdf;2b3957102572a1e7ac6b79e08ebfa3f90dc6e6cb663a1ba2ce6937733e03f2c2;ok;40;4 7 9 10 11;
+mp_arrete_2023_modeles_cautions_ar;02_textes;corpus/02_textes/mp_arrete_2023_modeles_cautions_ar/original.pdf;d85d8ad17e84350768ac24bce83e7da325b54ec2627e2a024bca3827adde3752;ok;7;2 3 4 5 6 7;
+mp_arrete_2023_modeles_cautions_fr;02_textes;corpus/02_textes/mp_arrete_2023_modeles_cautions_fr/original.pdf;344265ee6b5fc2179a7e1aacad09c991abd7c423f5690e0def265cd26135b236;ok;7;2 3 4 5 6 7;
+mp_arrete_ccag_etudes_1994_ar;03_ccag;corpus/03_ccag/mp_arrete_ccag_etudes_1994_ar/original.pdf;8dcf2df0aff08dfb2c1e36dfdc861d0e1760c22973ca74ae0169c144e7b5e693;scan;1;1;
+mp_decret_2002_2199_liste_epna;02_textes;corpus/02_textes/mp_decret_2002_2199_liste_epna/original.pdf;4b6cd64ad0d41483c289d3673a0387fba37bc29851a6b7b83bc34d160d64d8ad;texte corrompu;2;1 2;
+mp_loi_2004_63_donnees_personnelles;02_textes;corpus/02_textes/mp_loi_2004_63_donnees_personnelles/original.pdf;0796a1456b475a6f24906b57afba3abd757cbc836edce2abaf64514bfa24e9ed;texte corrompu;10;1 2 3 4 5 6 7 8 9 10;
+mp_loi_89_9_entreprises_publiques_fr;02_textes;corpus/02_textes/mp_loi_89_9_entreprises_publiques_fr/original.pdf;70f829bfae98d2c0e0921d90f1858c44f9dfe5d92b0f25473b3ccc89ba607915;scan;3;1 2 3;
+mp_manuel_grands_projets_2024_ar;02_textes;corpus/02_textes/mp_manuel_grands_projets_2024_ar/original.pdf;c9e4ece2888a511fa6b0748024679262a51c29393a7ddfa633766301b26a3b44;ok;8;2 3 4 5 6 7 8;
+afi_activite_2021;01_afi;corpus/01_afi/afi_activite_2021/original.pdf;95ad1b3882e70b255d44c88977fc6e5d3376f0ca686de29096bf197ae0aec996;ok;125;2 3 8 10 28 46 48 49 67 112 119 120 121 122 123 124 125;
+afi_activite_2022;01_afi;corpus/01_afi/afi_activite_2022/original.pdf;9c26418eea19050b784da39fe1190db9141adc3e88a3f12a1602aa61f1bda116;scan;9;1 2 3 4 5 6 7 8 9;
+afi_activite_2023;01_afi;corpus/01_afi/afi_activite_2023/original.pdf;a1d0d79843668908f51d4e6ca8b25a36a8807d8be064297cec03bc8bc65da380;scan;8;1 2 3 4 5 6 7 8;
+afi_activite_2024;01_afi;corpus/01_afi/afi_activite_2024/original.pdf;173d1cb82825301a770dd6fdabf0a6dccc3404e8040c41ce985d4f95369af99f;texte corrompu;7;1 2 3 4 5 6 7;
+afi_code_conduite;01_afi;corpus/01_afi/afi_code_conduite/original.pdf;f4f25877627817fefdc1c189f83c1b3dd6111d9bfbd2a72b1d84314937670b9f;scan;17;1 2 3 4 6 7 8 9 10 11 12 13 14 15 16 17;
+afi_commissaire_2022;01_afi;corpus/01_afi/afi_commissaire_2022/original.pdf;4a7ffd60027a65a95f6d4bbbf6b96874a9c6d35887c3864f2c0d3d0678ef564e;scan;14;1 2 3 4 5 6 7 8 9 10 11 12 13 14;
+afi_commissaire_2023;01_afi;corpus/01_afi/afi_commissaire_2023/original.pdf;457ec496514ffcd60bc8748a7334346c4d99c8d9713f72741b5de4b135a8ff95;scan;14;1 2 3 4 5 6 7 8 9 10 11 12 13 14;
+afi_controle_interne_2022;01_afi;corpus/01_afi/afi_controle_interne_2022/original.pdf;23b3018f03c4b752f9838fbfa73e8e272212295ca99dd8dd02db317ed296067d;scan;6;1 2 3 4 5 6;
+afi_controle_interne_2023;01_afi;corpus/01_afi/afi_controle_interne_2023/original.pdf;e2a7fc87781f3b22c52142d82eb3e10a89064ef7880d951712a3a7c97524e927;scan;5;1 2 3 4 5;
+afi_etats_financiers_2022;01_afi;corpus/01_afi/afi_etats_financiers_2022/original.pdf;8cfdb557e86ac66db201520db7e0f7ff802bad68af95ad949bfe4550c50549d9;texte corrompu;5;1 2 3 4 5;
+afi_etats_financiers_2023;01_afi;corpus/01_afi/afi_etats_financiers_2023/original.pdf;5c0cec4b89e2b120f0c4251edc58ea66701fbd4037318f211eb906c1e65a796b;scan;5;1 2 3 4 5;
+afi_organigramme;01_afi;corpus/01_afi/afi_organigramme/original.jpg;55e4841eb99ccb0acdab5a6b0354580fa8f3db5403c1022f02edad778892c15e;image;1;1;
+afi_plan_marches;01_afi;corpus/01_afi/afi_plan_marches/original.pdf;a1bacc74918d98df0826e8f34177c4ae70a32352b2064be7db148bd5d517212a;texte corrompu;2;1 2;
+guide_general_mp_2015;04_guides;corpus/04_guides/guide_general_mp_2015/original.pdf;7fb5f975fa2f456d151c7fbb7edafe9b92fe13d258599f4ac0b8d0c632e3adf5;ok;98;1;
+mp_ccap_type_assurances;06_modeles;corpus/06_modeles/mp_ccap_type_assurances/original.pdf;2edac971ba59cfd72e09d5f369aaab05cd6656e742afb63ba3dbf6cb4aa0a2aa;ok;61;5 24 45;
+mp_ccap_type_bureautique;06_modeles;corpus/06_modeles/mp_ccap_type_bureautique/original.pdf;7c1f3ba7cd65df6e69908482547ce723b73ee28965fba586311e814616545035;ok;59;4 36;
+mp_ccap_type_etudes;06_modeles;corpus/06_modeles/mp_ccap_type_etudes/original.pdf;5314a751398431f4b61fc77b871ecbedbdad5799e0521263544df8bca2b3d29d;ok;48;3 17 33;
+mp_ccap_type_fournitures_services;06_modeles;corpus/06_modeles/mp_ccap_type_fournitures_services/original.pdf;6112cfee4968a1ad400a64a01640a3b4de3d2eadf1bf07fab9f34f42c6b7c84c;ok;71;4 25 46;
+mp_ccap_type_informatique;06_modeles;corpus/06_modeles/mp_ccap_type_informatique/original.pdf;47ad0900223fc13d4e2c5e97142649de43c07eda939497746f4ac7e84493bbe1;ok;69;5 24 45;
+mp_ccap_type_nettoyage;06_modeles;corpus/06_modeles/mp_ccap_type_nettoyage/original.pdf;64ff5dbbda64c997e645f61b1709ad9d171f0863be564dc99848a1def4b8f8a5;ok;53;2 39;
+mp_ccap_type_travaux;06_modeles;corpus/06_modeles/mp_ccap_type_travaux/original.pdf;99690ffc9e3c94449544120449cfcfa922faca07736366852dc9156c74b6b4c0;ok;78;6 24 51;
+mp_evaluation_maps2_2023;04_guides;corpus/04_guides/mp_evaluation_maps2_2023/original.pdf;2a9117d237756d8caeb341caefcd9dd50102d41c61799475f45893d58ee30a4c;ok;288;269 270 279 280;
+mp_guide_fournitures_services_ar;04_guides;corpus/04_guides/mp_guide_fournitures_services_ar/original.pdf;5210d392690996cff124592bfc74eabdba4717249229865f36f8aeb86768c4e7;texte corrompu;57;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57;mp_guide_fournitures_services_fr
+mp_guide_travaux_ar;04_guides;corpus/04_guides/mp_guide_travaux_ar/original.pdf;5416637d6a48ffdd7436b1e42a3a0f49f271a0c98332c0faff3dfd3c000959f8;ok;65;65;mp_guide_travaux_fr
+mp_guide_tuneps_ar;04_guides;corpus/04_guides/mp_guide_tuneps_ar/original.pdf;603e5ba68d1def0b3dc95832d8ee218663ef418b0db7686e4972d2e60610c927;ok;39;2 6 18 32 34 39;mp_guide_tuneps_fr
+mp_methodologie_revision_prix_2025;04_guides;corpus/04_guides/mp_methodologie_revision_prix_2025/original.pdf;f9176b90df2155bc4589c1c70ee01594a322fe70ece02f46a699c301ff7951d5;scan;6;1 2 3 4 5 6;
+jort_1990_067_fr;03_ccag;corpus/03_ccag/jort_1990_067_fr/original.pdf;f644d67a518fab9cc94f9bc7d8659339e91f908b035039802f6dcba267492591;scan;32;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32;
+mp_decret_2002_3158_ancien;02_textes;corpus/02_textes/mp_decret_2002_3158_ancien/original.pdf;45fbe49b35ba9c1b135f3926bff685e6550a73cd7a55e8308b3e77ddaa05a41b;texte corrompu;21;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21;
+mp_guide_risques_ancien_fr;04_guides;corpus/04_guides/mp_guide_risques_ancien_fr/original.pdf;ab3185b654e56b281b6fca9a9bb20d526995192ae1da9d02252739761de7e1dd;texte corrompu;87;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87;

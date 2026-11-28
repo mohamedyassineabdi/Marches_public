@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import table_echeances %}
+{% block contenu %}
+<div class="entete-page">
+  <div>
+    <h1>{{ t('Mes alertes') if vue == 'moi' else t('Alertes') }} <span class="doux">({{ alertes|length }})</span></h1>
+    <p class="doux">{{ ROLES[u.role] }} · {{ perimetre.resume }}</p>
+  </div>
+  {% if u.role not in ('marches',) %}
+  <nav class="bascule" aria-label="{{ t('Alertes') }}">
+    <a href="/alertes?vue=moi" {{ 'aria-current=page' if vue == 'moi' }}>{{ t('Mes alertes') }} ({{ nb_mes }})</a>
+    <a href="/alertes?vue=toutes" {{ 'aria-current=page' if vue == 'toutes' }}>{{ t('Toutes les alertes') }} ({{ nb_toutes }})</a>
+  </nav>
+  {% endif %}
+</div>
+
+{% if perimetre.regles %}
+<details class="carte perimetre-role">
+  <summary>Règles dont vous recevez les alertes ({{ perimetre.regles|length }})</summary>
+  <ul>{% for r in perimetre.regles %}<li>{{ libelle(r.libelle) }} <span class="doux">· {{ r.responsable }}</span></li>{% endfor %}</ul>
+</details>
+{% endif %}
+
+<form class="filtres" method="get">
+  <input type="hidden" name="vue" value="{{ vue }}">
+  <div><label>{{ t('Etat') }}</label><select name="etat"><option value=""></option>
+    {% for e in ['escalade', 'depassee', "aujourd'hui", 'imminente'] %}<option value="{{ e }}" {{ 'selected' if etat == e }}>{{ libelle(e) }}</option>{% endfor %}</select></div>
+  <div><label><input type="checkbox" name="inactives" value="1" {{ 'checked' if inactives }}> inclure les règles inactives</label></div>
+  <div><button>{{ t('Filtrer') }}</button> <a class="bouton second" href="/echeancier">échéancier à venir</a></div>
+</form>
+<p class="doux">Niveaux : imminente (dans le délai de rappel de la règle), aujourd'hui, dépassée, escalade (dépassement supérieur au paramètre « escalade_jours », information de la Direction Générale). Chaque alerte affiche son origine, sa date de référence et son calcul.</p>
+{% if alertes %}
+{{ table_echeances(alertes, fr, CATEGORIES, True) }}
+{% else %}
+<div class="carte"><p class="doux">{% if vue == 'moi' %}Aucune échéance proche ou dépassée pour votre service.{% else %}Aucune alerte.{% endif %}</p></div>
+{% endif %}
+{% endblock %}

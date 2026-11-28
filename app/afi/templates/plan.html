@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Plan annuel') }} <span class="doux">({{ lignes|length }} lignes)</span></h1>
+<form class="filtres" method="get">
+  <div><label>Type</label><select name="type"><option value=""></option><option value="AO" {{ 'selected' if type == 'AO' }}>Appels d'offres</option>
+    <option value="consultation" {{ 'selected' if type == 'consultation' }}>Consultations</option></select></div>
+  <div><label>Rattachement</label><select name="lien"><option value=""></option><option value="oui" {{ 'selected' if lien == 'oui' }}>avec procédure</option>
+    <option value="non_lance" {{ 'selected' if lien == 'non_lance' }}>non lancées</option></select></div>
+  <div><button>{{ t('Filtrer') }}</button></div>
+</form>
+<p class="doux">Dates prévues au mois (plan prévisionnel). Le rapprochement avec les procédures est automatique (par objet) : corrigez-le dans la fiche de la procédure si besoin. Le contrôle du seuil suppose une estimation TTC et une nature déduite de l'objet.</p>
+<div class="carte table-boite"><table>
+<tr><th>N°</th><th>{{ t('Objet') }}</th><th>Zone</th><th class="num">kDT</th><th class="num">Délai</th><th>Procédure prévue</th><th>Financement</th><th>Cahier</th><th>Annonce</th><th>Ouverture</th><th>Notification</th><th>Démarrage</th><th>Seuil</th><th>Procédure</th></tr>
+{% for l in lignes %}
+<tr><td>{{ l.type[:2] }} {{ l.numero }}</td><td dir="auto">{{ l.objet }}</td><td dir="auto" class="doux">{{ l.projet or '' }}</td>
+<td class="num">{{ l.estimation_kdt }}</td><td class="num">{{ l.delai_jours|int if l.delai_jours }}</td><td dir="auto">{{ l.procedure }}</td><td dir="auto" class="doux">{{ l.financement }}</td>
+<td>{{ l.d_cahier or '' }}</td><td><b>{{ l.d_annonce or '' }}</b></td><td>{{ l.d_ouverture or '' }}</td><td>{{ l.d_notification or '' }}</td><td>{{ l.d_demarrage or '' }}</td>
+<td class="doux">{{ {'simplifiee': 'simplifiée possible', 'appel_offres': 'AO', 'consultation': 'consultation'}.get(l.seuil.procedure) if l.seuil and l.seuil.ok else '' }}</td>
+<td>{% for p in l.procedures %}<a href="/procedures/{{ p.id }}">{{ p.reference or 'fiche' }}</a> {% if not p.date_insertion_tuneps %}<span class="badge b-attention">non lancée</span>{% endif %}<br>{% else %}
+  {% if peut('saisir_passation') %}<a class="doux" href="/procedures/nouvelle?plan={{ l.id }}">créer</a>{% endif %}{% endfor %}</td></tr>
+{% endfor %}
+</table></div>
+{% endblock %}

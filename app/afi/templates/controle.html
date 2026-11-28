@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs, constats %}
+{% block contenu %}
+<p class="doux"><a href="/procedures/{{ p.id }}">← {{ p.reference or 'procédure' }}</a></p>
+<h1>Contrôle du dossier · <span dir="auto">{{ p.reference or '' }} {{ p.objet[:90] }}</span></h1>
+<p class="doux">Chaque constat cite sa source. Aucun constat n'élimine une offre ni n'arrête la procédure. Étape atteinte : <b>{{ STATUTS[statut] }}</b>.</p>
+
+<h2 id="parcours">Parcours {{ {'appel_offres': "de l'appel d'offres", 'simplifiee': 'de la procédure simplifiée (art. 50 et 51)', 'consultation': 'de la consultation'}.get(p.type_procedure or 'appel_offres', p.type_procedure) }}</h2>
+<p class="doux">Étapes paramétrables dans la page <a href="/parcours">{{ t('Parcours par type de procedure') }}</a>.</p>
+<div class="carte table-boite"><table>
+<tr><th>#</th><th>Étape</th><th>Source</th><th>Constat automatique</th><th>État</th><th>Suivi</th></tr>
+{% for e in parcours %}<tr>
+<td>{{ e.ordre }}</td>
+<td>{{ epure(e.libelle) }}{% if e.categorie == 'interne' %} <span class="badge b-attention">interne AFI</span>{% endif %}
+  <div class="doux">Pièce : {{ e.piece }}</div></td>
+<td class="doux">{{ epure(e.source) }} {{ epure(e.article) }}</td>
+<td class="doux">{{ epure(e.detail) }}</td>
+<td><span class="badge {{ {'conforme': 'b-respectee', 'ecart': 'b-depassee', 'fait': 'b-ok'}.get(e.etat, 'b-attention') }}">{{ e.etat }}</span></td>
+<td>{% if e.suivi %}<div class="doux">{{ fr(e.suivi.fait_le) }} {{ e.suivi.piece }} {{ e.suivi.commentaire }} ({{ e.suivi.saisi_par }})</div>{% endif %}
+  {% if peut('saisir_passation') %}<details><summary>saisir</summary>
+  <form method="post" action="/procedures/{{ p.id }}/etape" class="champs"><input type="hidden" name="etape_code" value="{{ e.code }}">
+    <div><label>Fait le</label><input type="date" name="fait_le" value="{{ (e.suivi.fait_le or '')[:10] }}"></div>
+    <div><label>Pièce (référence)</label><input type="text" name="piece" value="{{ e.suivi.piece or '' }}"></div>
+    <div><label>Appréciation</label><select name="conforme"><option value="">(non appréciée)</option>
+      <option value="1" {{ 'selected' if e.suivi.conforme == 1 }}>conforme</option><option value="0" {{ 'selected' if e.suivi.conforme == 0 }}>écart</option></select></div>
+    <div class="large"><label>Commentaire</label><input type="text" name="commentaire" value="{{ e.suivi.commentaire or '' }}"></div>
+    <div><button class="petit">{{ t('Enregistrer') }}</button></div></form></details>{% endif %}</td>
+</tr>{% else %}<tr><td colspan="6" class="doux">Aucune étape paramétrée pour ce type de procédure.</td></tr>{% endfor %}
+</table></div>
+
+<h2>Pièces attendues à cette étape</h2>
+<div class="carte table-boite"><table><tr><th>Pièce</th><th>Source</th><th>État</th></tr>
+{% for x in pieces_attendues %}<tr><td>{{ x.libelle }}</td><td class="doux">{{ x.source }}</td>
+<td><span class="badge {{ {'presente': 'b-respectee', 'manquante': 'b-depassee'}.get(x.etat, '') }}">{{ x.etat }}</span></td></tr>{% endfor %}
+</table><p class="doux">Les pièces sont déposées dans la fiche de la procédure (bloc « Pièces jointes »), avec leur type.</p></div>
+
+<h2>Dates et montants</h2>
+<div class="carte">{{ constats(dates) }}</div>
+
+<h2 id="seances">Séances des commissions</h2>
+<div class="carte">
+{% for s in seances %}<h3>{{ s.commission }} · {{ fr(s.date) }} {{ s.heure }}</h3>{{ constats(s.controles) }}
+{% else %}<p class="doux">Aucune séance saisie pour cette procédure.</p>{% endfor %}
+{% if peut('saisir_passation') %}<details><summary>Ajouter une séance</summary>
+<form method="post" action="" onsubmit="this.action='/commissions/'+this.commission.value+'/seances'" class="champs">
+  <input type="hidden" name="retour" value="/procedures/{{ p.id }}/controle#seances">
+  <input type="hidden" name="procedure_id" value="{{ p.id }}">
+  <div><label>Commission</label><select name="commission">{% for c in commissions %}<option value="{{ c.id }}">{{ c.nom }}</option>{% endfor %}</select></div>
+  {{ champs(F_SEANCE[:1] + F_SEANCE[1:2] + F_SEANCE[3:], {}, t) }}
+  <div><button class="petit">{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+</div>
+
+<h2 id="clauses">Contrôle des mentions et clauses (art. 29, 30, 31, 54, 57, 171)</h2>
+<div class="carte">
+  <form method="get" class="filtres"><div><label>Pièce à analyser (CCAP, cahier des charges, marché)</label>
+    <select name="piece">{% for x in pieces_proc %}<option value="{{ x.id }}" {{ 'selected' if piece_ctrl and piece_ctrl.id == x.id }}>{{ x.nom }} ({{ x.type_piece }})</option>{% else %}<option value="">(aucune pièce déposée)</option>{% endfor %}</select></div>
+    <div><button>Analyser</button></div></form>
+  <p class="doux">L'analyse est faite sur le poste, sans envoi au modèle externe. Un scan est d'abord transcrit par Tesseract (qualité moindre).</p>
+  {% if clauses is not none %}<h3>Résultat : {{ piece_ctrl.nom }}</h3>{{ constats(clauses) }}{% endif %}
+  <details><summary>Ou coller le texte du CCAP ou du marché</summary>
+    <form method="post" action="/procedures/{{ p.id }}/controle-texte"><textarea name="texte" dir="auto" class="texte-long"></textarea><button>Analyser le texte</button></form></details>
+</div>
+{% endblock %}

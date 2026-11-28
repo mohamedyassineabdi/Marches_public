@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Outils') }}</h1>
+<p class="doux">Calculs déterministes, affichés avec leur détail.</p>
+<div class="grille2">
+<div class="carte">
+  <h2>{{ t('Verifier le seuil') }} et organes compétents</h2>
+  <form method="get" class="champs">
+    <div><label>{{ t('Nature') }}</label><select name="nature">{% for k, v in NATURES.items() %}<option value="{{ k }}" {{ 'selected' if q.get('nature') == k }}>{{ libelle(v) }}</option>{% endfor %}</select></div>
+    <div><label>Estimation TTC (DT)</label><input type="text" name="montant" value="{{ q.get('montant', '') }}"></div>
+    <div><label>Type de procédure envisagé</label><select name="type_procedure">{% for k, v in TYPES_PROC[:3] %}<option value="{{ k }}" {{ 'selected' if q.get('type_procedure') == k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div><button>{{ t('Calculer') }}</button></div>
+  </form>
+  {% if res.seuil %}<div class="carte"><b>{{ res.seuil.conclusion }}</b><ul class="etapes">{% for s in res.seuil.etapes %}<li>{{ s }}</li>{% endfor %}</ul>
+    <p class="doux">{{ res.seuil.source }} · {{ res.seuil.avertissement }}</p>
+    <table>{% for o in res.organes %}<tr><td><b>{{ phrase(o.organe) }}</b><div class="doux">{{ phrase(o.role) }}</div></td><td class="doux">{{ epure(o.fondement) }}</td></tr>{% endfor %}</table></div>{% endif %}
+</div>
+<div class="carte">
+  <h2>{{ t('Penalites de retard') }}</h2>
+  <form method="get" class="champs">
+    <div><label>Montant de base HT (marché ou partie en retard)</label><input type="text" name="base" value="{{ q.get('base', '') }}"></div>
+    <div><label>Fraction journalière (400, 600, 1000…)</label><input type="text" name="fraction" value="{{ q.get('fraction', '') }}"></div>
+    <div><label>Jours de retard</label><input type="text" name="jours" value="{{ q.get('jours', '') }}"></div>
+    <div><label>Montant final HT (plafond), si connu</label><input type="text" name="final" value="{{ q.get('final', '') }}"></div>
+    <div><button>{{ t('Calculer') }}</button></div>
+  </form>
+  {% if res.penalite %}<div class="carte">{% if res.penalite.ok %}<b>{{ montant(res.penalite.montant) }}</b>{% endif %}<ul class="etapes">{% for s in res.penalite.etapes %}<li>{{ phrase(s) }}</li>{% endfor %}</ul>
+    <p class="doux">{{ res.penalite.source }}</p><p class="avert">{{ res.penalite.avertissement }}</p></div>{% endif %}
+</div>
+<div class="carte">
+  <h2>{{ t('Calcul de delai') }}</h2>
+  <form method="get" class="champs">
+    <div><label>Date de départ</label><input type="date" name="depart" value="{{ q.get('depart', '') }}"></div>
+    <div><label>Durée (jours)</label><input type="text" name="duree" value="{{ q.get('duree', '') }}"></div>
+    <div><label>Unité</label><select name="unite"><option value="calendaires">calendaires</option><option value="ouvrables" {{ 'selected' if q.get('unite') == 'ouvrables' }}>ouvrables</option></select></div>
+    <div><label>Sens</label><select name="sens"><option value="apres">après</option><option value="avant" {{ 'selected' if q.get('sens') == 'avant' }}>avant</option></select></div>
+    <div><button>{{ t('Calculer') }}</button></div>
+  </form>
+  {% if res.delai %}<div class="carte"><b>{{ fr(res.delai.date) }}</b><ul class="etapes">{% for s in res.delai.etapes %}<li>{{ s }}</li>{% endfor %}</ul>
+  <p class="doux">Jours fériés religieux estimés et jours de repos paramétrables (page Règles et délais).</p></div>{% endif %}
+</div>
+</div>
+{% endblock %}

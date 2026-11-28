@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Entreprises et bureaux d'études</h1>
+<p class="doux">Annuaire constitué à partir des titulaires, des intervenants et des soumissionnaires (ces derniers visibles par les seuls rôles habilités). Chaque fiche regroupe les marchés, les retards, les alertes et les correspondances.</p>
+<div class="carte table-boite"><table><tr><th>Nom</th><th>Rôles</th><th class="num">Lots attribués</th><th class="num">Marchés</th><th class="num">Montant attribué TTC</th></tr>
+{% for e in entreprises %}<tr><td dir="auto"><a href="/entreprises/fiche?nom={{ e.nom|urlencode }}">{{ e.nom }}</a></td><td class="doux">{{ e.roles|join(', ') }}</td>
+<td class="num">{{ e.lots }}</td><td class="num">{{ e.marches }}</td><td class="num">{{ montant(e.montant) }}</td></tr>
+{% else %}<tr><td colspan="5" class="doux">Aucune entreprise.</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs %}
+{% block contenu %}
+<h1>{{ t('Questions ONMP') }}</h1>
+<p class="doux">Questions déposées par l'AFI et réponses reçues (annexe 1.4). Une question sans réponse n'est jamais une position de l'ONMP ; une réponse particulière est un éclairage, contextualisé, qui ne prime pas sur le texte. La FAQ publique du portail est consultable ci-dessous par recherche.</p>
+<form class="filtres" method="get">
+  <div class="extensible"><label>{{ t('Rechercher') }}</label><input type="search" name="q" value="{{ q }}" dir="auto"></div>
+  <div><label>Thème</label><select name="theme"><option value=""></option>{% for o in spec[2][3] %}<option {{ 'selected' if theme == o[0] }}>{{ o[0] }}</option>{% endfor %}</select></div>
+  <div><button>{{ t('Rechercher') }}</button></div>
+</form>
+<div class="carte table-boite"><table><tr><th>Question</th><th>Thème</th><th>Dépôt</th><th>Statut</th><th>Réponse</th><th></th></tr>
+{% for x in questions %}<tr><td dir="auto">{{ x.question }}{% if x.faits %}<div class="doux">Faits : {{ x.faits }}</div>{% endif %}</td><td>{{ x.theme }}</td><td>{{ fr(x.date_depot) }} {{ x.reference }}</td>
+<td>{{ x.statut }}</td><td dir="auto">{% if x.reponse %}{{ x.reponse }}<div class="doux">{{ fr(x.date_reponse) }} · portée : {{ x.portee or 'à préciser' }}</div>{% else %}<span class="doux">aucune réponse : ne vaut pas position de l'ONMP</span>{% endif %}</td>
+<td>{% if peut('gerer_referentiel') %}<details><summary>modifier</summary><form method="post" class="champs"><input type="hidden" name="id" value="{{ x.id }}">{{ champs(spec, x, t) }}<div><button class="petit">{{ t('Enregistrer') }}</button></div></form></details>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="doux">Aucune question enregistrée par l'AFI.</td></tr>{% endfor %}</table>
+{% if peut('gerer_referentiel') %}<details><summary>{{ t('Ajouter') }} une question</summary><form method="post" class="champs">{{ champs(spec, {'statut': 'en preparation'}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+</div>
+{% if q %}<h2>FAQ du portail national ({{ faq|length }})</h2>
+{% for r in faq %}<div class="carte" dir="auto"><div class="doux">{{ r.titre }} · p. {{ r.page }} · éclairage officiel (doctrine)</div>{{ r.extrait }}</div>{% endfor %}{% endif %}
+{% endblock %}

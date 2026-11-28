@@ -1,0 +1,91 @@
+id;langue;question;article;theme;reponse_attendue
+Q01;fr;A partir de quel montant un marché écrit est-il obligatoire pour des travaux ?;5;seuils;200 000 DT TTC pour les travaux
+Q02;fr;Quand l'acheteur public doit-il établir son plan prévisionnel annuel de passation des marchés ?;8;programmation;au début de chaque année, conformément au projet de budget
+Q03;fr;Est-il permis de fractionner les commandes pour éviter un seuil ?;9;programmation;interdiction de fractionner les commandes
+Q04;fr;Qu'est-ce qu'un marché cadre ?;14;types de marches;besoins de même nature à caractère permanent et prévisible
+Q05;fr;Quel pourcentage des marchés est réservé aux petites entreprises ?;20;petites entreprises;dans la limite de 20 % du montant estimé
+Q06;fr;Quelles sont les composantes des cahiers des charges (CCAG, CCAP, CCTP) ?;29;cahier des charges;documents généraux et particuliers, dérogations au CCAG indiquées dans le CCAP
+Q07;fr;Quelles mentions le marché doit-il obligatoirement comporter ?;30;contrat;12 mentions dont parties, objet, prix, délai, pénalités, résiliation, litiges
+Q08;fr;Peut-on exiger une marque commerciale dans les spécifications techniques ?;31;cahier des charges;interdit si cela favorise ou élimine des candidats
+Q09;fr;Dans quel délai un candidat peut-il contester des clauses discriminatoires du cahier des charges ?;32;recours;10 jours après la publication de l'avis, 5 jours si le délai de réception est de 15 jours
+Q10;fr;Les soumissionnaires peuvent-ils présenter des offres variantes ?;33;offres;oui sauf dispositions contraires des cahiers des charges
+Q11;fr;Quelle est la différence entre un prix ferme et un prix révisable ?;36;prix;prix ferme non modifiable pendant l'exécution, actualisation possible
+Q12;fr;Dans quels cas peut-on recourir à la négociation directe ?;49;procedures;cas limitativement énumérés
+Q13;fr;Quelles sont les fourchettes de la procédure simplifiée pour les fournitures et services ?;50;procedure simplifiee;de 100 000 à 300 000 DT TTC
+Q14;fr;Combien de membres doit compter la commission d'achats de la procédure simplifiée ?;51;procedure simplifiee;au moins quatre membres y compris le président, réunion en présence de tous
+Q15;fr;Combien de jours avant la date limite l'avis d'appel d'offres doit-il être publié ?;53;publicite;30 jours au moins, 15 en cas d'urgence
+Q16;fr;Pendant combien de temps les soumissionnaires sont-ils liés par leurs offres ?;54;validite des offres;60 jours sauf autre délai du cahier des charges, 120 jours au plus
+Q17;fr;Quels documents doivent accompagner l'offre ?;56;offres;cautionnement provisoire, attestation fiscale, CNSS, non-faillite, registre de commerce, déclarations sur l'honneur
+Q18;fr;Quel est le montant du cautionnement provisoire ?;57;garanties;entre 0,5 % et 1,5 % du montant estimatif
+Q19;fr;Combien de jours avant l'ouverture des offres les membres de la commission doivent-ils être invités ?;58;ouverture;trois jours ouvrables au minimum
+Q20;fr;La commission d'ouverture peut-elle demander les pièces manquantes ?;60;ouverture;oui par écrit dans un délai prescrit sous peine d'élimination
+Q21;fr;Que faire d'une offre jugée anormalement basse ?;65;evaluation;demande écrite de précisions puis proposition de rejet
+Q22;fr;L'acheteur public peut-il négocier les prix ?;66;evaluation;non sauf autorisation de la commission de contrôle pour baisser des prix excessifs
+Q23;fr;Quel est le délai d'avis de la commission de contrôle sur le rapport d'évaluation ?;72;controle;20 jours à compter de la réception du dossier complet
+Q24;fr;Quand le marché peut-il être signé après l'avis d'attribution ?;74;attribution;après cinq jours ouvrables à compter de la publication de l'avis d'attribution
+Q25;fr;Quand le cautionnement provisoire est-il restitué ?;76;garanties;après constitution du cautionnement définitif, dans un délai de vingt jours
+Q26;fr;Une variation de la masse des travaux de plus de 20 % exige-t-elle un avenant ?;85;execution;oui, projet d'avenant soumis à l'avis préalable de la commission
+Q27;fr;Quel est le délai de mandatement des sommes dues au titulaire ?;103;paiement;30 jours (45 dans le cas prévu)
+Q28;fr;Dans quel délai le règlement définitif doit-il être soumis à la commission de contrôle ?;104;cloture;90 jours à compter de la réception définitive, examen en 20 jours
+Q29;fr;Quel est le plafond de la retenue de garantie ?;110;garanties;10 % des acomptes, cumul avec le cautionnement définitif limité à 15 %
+Q30;fr;Quel est le plafond des pénalités de retard ?;171;penalites;5 % du montant définitif sauf dérogation des cahiers des charges
+Q31;ar;ما هو المبلغ الذي يصبح انطلاقا منه إبرام صفقة كتابية وجوبيا بالنسبة للأشغال ؟;5;seuils;200 ألف دينار
+Q32;ar;متى يتم إعداد المخطط التقديري السنوي لإبرام الصفقات ؟;8;programmation;في بداية كل سنة
+Q33;ar;هل يجوز تجزئة الطلبات ؟;9;programmation;يمنع تجزئة الطلبات
+Q34;ar;ما هي الوثائق التي تتكون منها كراسات الشروط ؟;29;cahier des charges;كراسات الشروط الإدارية العامة والخاصة والفنية
+Q35;ar;ما هي البيانات الوجوبية التي يجب أن تتضمنها الصفقة ؟;30;contrat;هوية الأطراف والموضوع والثمن والأجل وغرامات التأخير
+Q36;ar;ما هي حدود الإجراءات المبسطة بالنسبة لصفقات الأشغال ؟;50;procedure simplifiee;من 200 ألف إلى 500 ألف دينار
+Q37;ar;ما هي تركيبة لجنة الشراءات الخاصة بالإجراءات المبسطة ؟;51;procedure simplifiee;أربعة أعضاء على الأقل
+Q38;ar;ما هو أجل نشر إعلان طلب المنافسة قبل آخر أجل لقبول العروض ؟;53;publicite;ثلاثون يوما على الأقل
+Q39;ar;ما هي مدة صلوحية العروض ؟;54;validite des offres;ستون يوما
+Q40;ar;ما هي الوثائق التي يجب أن ترفق بالعرض ؟;56;offres;الضمان الوقتي والشهادة الجبائية
+Q41;ar;ما هو مبلغ الضمان الوقتي ؟;57;garanties;بين 0,5 و1,5 بالمائة
+Q42;ar;ما هي تركيبة لجنة فتح العروض ومتى تتم دعوة أعضائها ؟;58;ouverture;ثلاثة أعضاء، ثلاثة أيام عمل
+Q43;ar;هل يمكن للجنة فتح العروض طلب الوثائق الناقصة ؟;60;ouverture;نعم كتابيا
+Q44;ar;كيف يتم التعامل مع العرض المنخفض بشكل مفرط ؟;65;evaluation;طلب توضيحات كتابية ثم اقتراح الرفض
+Q45;ar;هل يمكن للمشتري العمومي التفاوض في الأسعار ؟;66;evaluation;لا إلا بترخيص من لجنة المراقبة
+Q46;ar;ما هو أجل إبداء رأي لجنة مراقبة الصفقات في تقارير تقييم العروض ؟;72;controle;عشرون يوما
+Q47;ar;أين يتم نشر نتائج المنافسة واسم صاحب الصفقة ؟;73;attribution;لوحة إعلانات وموقع الصفقات العمومية
+Q48;ar;متى يمكن إمضاء الصفقة بعد نشر إعلان الإسناد ؟;74;attribution;بعد خمسة أيام عمل
+Q49;ar;ما هي شروط منح التسبقة لصاحب الصفقة ؟;92;paiement;أجل تنفيذ يفوق ثلاثة أشهر
+Q50;ar;ما هي شروط صرف الدفعات على الحساب ؟;97;paiement;أجل التنفيذ يفوق ثلاثة أشهر
+Q51;ar;ما هو أجل إعلام صاحب الصفقة بأسباب رفض الخلاص ؟;102;paiement;خمسة عشر يوما
+Q52;ar;ما هو أجل عرض الختم النهائي على لجنة مراقبة الصفقات ؟;104;cloture;تسعون يوما
+Q53;ar;ما هو الحد الأقصى للضمان النهائي ؟;105;garanties;ثلاثة بالمائة
+Q54;ar;ما هو سقف الحجز بعنوان الضمان ؟;110;garanties;عشرة بالمائة
+Q55;ar;متى يتم فسخ الصفقة وجوبا ؟;118;resiliation;في حالة وفاة صاحب الصفقة أو إفلاسه
+Q56;ar;هل رأي لجنة مراقبة الصفقات ملزم بالنسبة للمنشآت العمومية ؟;163;controle;رأي استشاري لا يلزم مجلس الإدارة
+Q57;ar;ما هي حدود اختصاص لجان مراقبة الصفقات ؟;164;controle;حسب المبالغ وطبيعة الصفقات
+Q58;ar;ما هو سقف غرامات التأخير ؟;171;penalites;خمسة بالمائة من المبلغ النهائي
+Q59;ar;كيف يتم تقديم التظلم في نتائج المنافسة ؟;180;recours;تظلم لدى المشتري العمومي
+Q60;ar;متى دخل الأمر عدد 1039 لسنة 2014 حيز التنفيذ ؟;193;transitoire;غرة جوان 2014
+Q61;tn;قداش لازم يكون المبلغ باش نعملو صفقة مكتوبة في الأشغال ؟;5;seuils;200 ألف دينار
+Q62;tn;نجمو نقسمو الطلبات باش ما نوصلوش للسقف ؟;9;programmation;ممنوع
+Q63;tn;شنوة لازم يكون مكتوب في الصفقة ؟;30;contrat;البيانات الوجوبية
+Q64;tn;نجمو نطلبو ماركة معينة في كراس الشروط ؟;31;cahier des charges;ممنوع إذا تفضل بعض المترشحين
+Q65;tn;وقتاش نجمو نعملو الإجراءات المبسطة في التزود بالخدمات ؟;50;procedure simplifiee;بين 100 و300 ألف دينار
+Q66;tn;لجنة الشراءات في الإجراءات المبسطة قداش فيها من عضو ؟;51;procedure simplifiee;أربعة على الأقل والكل لازم يحضرو
+Q67;tn;قداش من نهار قبل آخر أجل لازم ننشرو إعلان طلب العروض ؟;53;publicite;30 يوم و15 في الاستعجال
+Q68;tn;العارضين قداش يقعدو ملتزمين بعروضهم ؟;54;validite des offres;60 يوم وأقصى حد 120
+Q69;tn;شنية الوثائق اللي لازم يحطها العارض مع العرض متاعو ؟;56;offres;الضمان الوقتي والشهائد
+Q70;tn;قداش الضمان الوقتي ؟;57;garanties;بين نص في المية ومية ونص في المية
+Q71;tn;قداش من نهار قبل فتح العروض لازم نستدعيو لجنة الفتح ؟;58;ouverture;3 أيام عمل
+Q72;tn;كي يكون عرض رخيص برشا شنعملو ؟;65;evaluation;نطلبو توضيحات كتابية
+Q73;tn;نجمو نتفاوضو مع العارض على الأسوام ؟;66;evaluation;لا كان بترخيص لجنة المراقبة
+Q74;tn;اللجنة قداش عندها وقت باش تعطي رأيها في تقرير الفرز ؟;72;controle;20 يوم
+Q75;tn;وقتاش نجمو نمضيو الصفقة بعد ما ننشرو نتيجة الإسناد ؟;74;attribution;بعد 5 أيام عمل
+Q76;tn;وقتاش نرجعو الضمان الوقتي للعارضين ؟;76;garanties;بعد اختيار صاحب الصفقة
+Q77;tn;كان الكمية تزيد بأكثر من 20 في المية لازمنا ملحق ؟;85;execution;نعم ملحق برأي اللجنة
+Q78;tn;نجمو نبدلو بنود الصفقة بعد المصادقة عليها من غير ملحق ؟;87;execution;لا لازم ملحق مكتوب بعد موافقة اللجنة
+Q79;tn;صاحب الصفقة ينجم يعطي جزء من الخدمة لشركة أخرى ؟;88;execution;المناولة مسموحة بشروط
+Q80;tn;قداش نسبة التسبقة في صفقات الأشغال ؟;93;paiement;عشرة في المية
+Q81;tn;قداش عندنا وقت باش نعملو الإذن بالدفع ؟;103;paiement;30 يوم
+Q82;tn;الختم النهائي قداش عندنا وقت باش نعرضوه على اللجنة ؟;104;cloture;90 يوم
+Q83;tn;الحجز بعنوان الضمان قداش أقصى حد متاعو ؟;110;garanties;10 في المية
+Q84;tn;وقتاش نرجعو الحجز بعنوان الضمان ؟;111;garanties;بعد انتهاء أجل الضمان
+Q85;tn;المقاول ما خدمش كيما لازم، نجمو نفسخو الصفقة ؟;119;resiliation;بعد التنبيه عليه برسالة مضمونة
+Q86;tn;المقاول ينجم يطلب فسخ الصفقة كان الخدمة وقفت مدة طويلة ؟;121;resiliation;إذا توقفت أكثر من 12 شهر
+Q87;tn;رأي اللجنة يلزمنا ولا لا باعتبار الوكالة منشأة عمومية ؟;163;controle;استشاري
+Q88;tn;غرامات التأخير قداش أقصى حد ؟;171;penalites;5 في المية
+Q89;tn;المعلومات السرية متاع الصفقة شكون ينجم يطلع عليها ؟;174;integrite;واجب كتمان السر
+Q90;tn;الملفات اللي تنشرت قبل 2014 بأي قانون نخدموها ؟;191;transitoire;بالتراتيب السارية عند النشر

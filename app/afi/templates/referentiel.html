@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t('Referentiel') }}</h1>
+<form class="filtres" method="get">
+  <div class="extensible"><label>{{ t('Rechercher') }} (arabe ou français ; « article 72 » ou « الفصل 72 » pour un article du décret)</label>
+    <input type="search" name="q" value="{{ q }}" dir="auto"></div>
+  <div><label>{{ t('Nature') }}</label><select name="nature"><option value=""></option>
+    {% for k, v in NATURES_DOC.items() %}<option value="{{ k }}" {{ 'selected' if nature == k }}>{{ v[0] }}</option>{% endfor %}</select></div>
+  <div><label><input type="checkbox" name="abroges" value="1" {{ 'checked' if abroges }}> inclure abrogés</label></div>
+  <div><button>{{ t('Rechercher') }}</button></div>
+</form>
+{% if q %}
+<h2>Résultats ({{ resultats|length }})</h2>
+{% for r in resultats %}
+<div class="carte">
+  <b><a href="/referentiel/{{ r.document_id }}{{ '?article=' ~ r.article if r.article }}">{{ r.titre }}</a></b>{% if r.article %} · art. {{ r.article }}{% endif %} · p. {{ r.page }}
+  <div class="doux">{{ r.nature_libelle }} · statut : {{ r.statut }} · texte : {{ r.origine }}{% if r.depot %} · <span class="badge b-attention">document déposé</span>{% endif %}</div>
+  {% if r.version %}<div class="avert">{{ r.version }}</div>{% endif %}
+  <div dir="auto" class="extrait">{{ r.extrait }}</div>
+</div>
+{% else %}<p class="doux">Aucun résultat.</p>{% endfor %}
+{% endif %}
+{% if peut('gerer_referentiel') %}<details class="carte"><summary><b>Déposer un document</b> (PDF, Word, Excel, page web, texte, scan ou image)</summary>
+<form method="post" action="/referentiel-deposer" enctype="multipart/form-data" class="champs">
+  <div><label>Fichier (25 Mo maximum)</label><input type="file" name="fichier"></div>
+  <div><label>Titre</label><input type="text" name="titre" dir="auto"></div>
+  <div><label>{{ t('Nature') }}</label><select name="nature">{% for k, v in NATURES_DOC.items() %}<option value="{{ k }}" {{ 'selected' if k == 'interne' }}>{{ v[0] }}</option>{% endfor %}</select></div>
+  <div><label>Langue</label><select name="langue"><option value="ar">arabe</option><option value="fr">français</option><option value="ar+fr">les deux</option></select></div>
+  <div><label>Référence (n° de note, de circulaire…)</label><input type="text" name="reference"></div>
+  <div><label>Date du texte</label><input type="date" name="date_texte"></div>
+  <div class="large"><label>Lien officiel (optionnel)</label><input type="text" name="url"></div>
+  <div><button>Déposer</button></div>
+</form>
+<p class="doux">Le texte est extrait sur le poste (les scans passent par Tesseract, qualité moindre, à relire). Le document reste <b>inactif pour l'assistant</b> et ne produit aucune règle tant que l'administrateur juridique ne l'a pas qualifié et validé. Les formules d'instruction éventuellement cachées dans un document sont signalées et traitées comme de simples données.</p>
+</details>{% endif %}
+<p class="doux">Version d'un article à la date des faits (dossier ancien) : <a href="/coherence#version">outil de version temporelle</a>.</p>
+<h2>Documents ({{ documents|length }})</h2>
+{% if peut('valider_regles') or peut('gerer_utilisateurs') %}<form method="post" action="/referentiel-reindexer" class="ligne-actions"><button class="second">Réindexer le corpus</button>
+<span class="doux">À faire après de nouvelles transcriptions (reconnaissance de caractères) ; les qualifications saisies sont conservées.</span></form>{% endif %}
+<p class="doux">Hiérarchie : textes publiés au JORT (loi, décret, arrêté, CCAG), puis circulaires, puis doctrine ONMP/HAICOP (éclairage, pas un texte de même rang), modèles et documents AFI.</p>
+<div class="carte table-boite"><table>
+<tr><th>Document</th><th>{{ t('Nature') }}</th><th>Langue</th><th>{{ t('Statut') }}</th><th>Validation</th><th>Texte</th><th class="num">Passages</th></tr>
+{% for d in documents %}<tr><td dir="auto"><a href="/referentiel/{{ d.id }}">{{ d.titre }}</a></td><td class="doux">{{ NATURES_DOC.get(d.nature, (d.nature,))[0] }}</td>
+<td>{{ d.langue }}</td><td><span class="badge {{ 'b-depassee' if d.statut in ('abroge', 'remplace') }}">{{ d.statut }}</span></td>
+<td><span class="badge {{ 'b-validee' if d.validation.startswith('validee') else 'b-non_validee' }}">{{ d.validation }}</span></td><td class="doux">{{ d.qualite_texte }}</td><td class="num">{{ d.passages }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

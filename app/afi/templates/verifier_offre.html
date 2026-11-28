@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block contenu %}
+{% macro choix(nom, libelle, options, aide='') -%}
+<div><label for="v_{{ nom }}">{{ libelle }}</label>
+  <select id="v_{{ nom }}" name="{{ nom }}"><option value="">(non renseigné)</option>
+    {% for v, lib in options %}<option value="{{ v }}" {{ 'selected' if s.get(nom) == v }}>{{ lib }}</option>{% endfor %}</select>
+  {% if aide %}<div class="doux petit-texte">{{ aide }}</div>{% endif %}</div>
+{%- endmacro %}
+{% set badges = {'rejet': 'b-depassee', 'ecart': 'b-attention', 'regulariser': 'b-attention', 'incomplet': 'b-info', 'ok': 'b-respectee', 'sans_objet': 'b-sans_objet'} %}
+
+<p class="fil-ariane"><a href="/procedures/{{ p.id }}#evaluation">← Procédure {{ p.reference or '(sans référence)' }}</a></p>
+<h1>Vérifier une offre reçue</h1>
+<p dir="auto">{{ p.objet }}</p>
+<p class="doux">Contrôle de recevabilité au regard du décret 2014-1039. Aucun nom ni montant n'est demandé ; la saisie n'est ni enregistrée ni envoyée à l'assistant.</p>
+{% if p.type_procedure == 'consultation' %}<div class="avert">Cette procédure est une consultation : les conditions du dossier de consultation priment sur ces règles d'appel d'offres.</div>{% endif %}
+
+{% if res %}
+<section class="carte" id="resultat" aria-live="polite">
+  <div class="carte-tete"><h2><span class="badge {{ {'danger': 'b-depassee', 'attention': 'b-attention', 'info': 'b-info', 'ok': 'b-respectee'}[res.ton] }}">Résultat</span> {{ res.conclusion }}</h2></div>
+  {% if res.non_renseignes %}<p class="doux">{{ res.non_renseignes }} point(s) non renseigné(s).</p>{% endif %}
+  <div class="table-boite"><table>
+    <tr><th>Point contrôlé</th><th>Résultat</th><th>Explication</th><th>Source</th></tr>
+    {% for x in res.points %}
+    <tr><td>{{ x.point }}</td><td><span class="badge {{ badges[x.resultat] }}">{{ x.libelle }}</span></td><td>{{ x.detail }}</td><td class="doux">{{ x.source }}</td></tr>
+    {% endfor %}
+  </table></div>
+  <p class="doux">L'offre technique et le prix ne sont pas évalués ici. La décision revient aux commissions d'ouverture et d'évaluation.</p>
+</section>
+{% endif %}
+
+<form method="post" action="/procedures/{{ p.id }}/verifier-offre#resultat" class="carte">
+  <h3>Réception et garantie</h3>
+  <div class="grille-champs">
+    <div><label for="v_limite">Date et heure limites de réception</label>
+      <input id="v_limite" type="datetime-local" name="limite" value="{{ s.get('limite', '') }}">
+      <div class="doux petit-texte">Reprise de la fiche ; à modifier en cas de prorogation.</div></div>
+    <div><label for="v_arrivee">Arrivée de l'offre (bureau d'ordre ou TUNEPS)</label>
+      <input id="v_arrivee" type="datetime-local" name="arrivee" value="{{ s.get('arrivee', '') }}"></div>
+    {{ choix('caution', 'Cautionnement provisoire', [('oui', 'Joint'), ('non', 'Absent'), ('dispense', 'Candidat dispensé')]) }}
+    {{ choix('cahier_signe', 'Cahier des charges signé et paraphé', [('oui', 'Oui'), ('non', 'Non')]) }}
+  </div>
+
+  <h3>Validité et objet</h3>
+  <div class="grille-champs">
+    <div><label for="v_exigee">Validité exigée par le cahier des charges (jours)</label>
+      <input id="v_exigee" type="text" inputmode="numeric" name="validite_exigee" value="{{ s.get('validite_exigee', '') }}">
+      <div class="doux petit-texte">{% if validite_lue %}Reprise de la fiche.{% else %}La fiche ne la donne pas : à lire dans le cahier des charges (60 jours s'il ne prévoit rien, art. 54).{% endif %}</div></div>
+    <div><label for="v_offre">Validité indiquée dans l'offre (jours)</label>
+      <input id="v_offre" type="text" inputmode="numeric" name="validite_offre" value="{{ s.get('validite_offre', '') }}"></div>
+    {{ choix('couverture', "Couverture de l'objet", [('totale', "Tout l'objet ou des lots entiers"), ('partielle', 'Une partie seulement')]) }}
+  </div>
+
+  <h3>Pièces exigées par l'article 56</h3>
+  <div class="grille-champs">
+    {% for code, libelle_piece, numero in PIECES_OFFRE %}
+      {{ choix('piece_' ~ code, libelle_piece, [('oui', 'Jointe'), ('non', 'Absente ou expirée'), ('so', 'Sans objet')]) }}
+    {% endfor %}
+  </div>
+  <p class="ligne-actions"><button>Vérifier l'offre</button> <a class="bouton second" href="/procedures/{{ p.id }}/verifier-offre">Effacer</a></p>
+</form>
+{% endblock %}

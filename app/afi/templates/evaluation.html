@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block contenu %}
+<p class="doux"><a href="/procedures/{{ p.id }}">← {{ p.reference or 'procédure' }}</a></p>
+<h1>Évaluation assistée des offres <span class="badge b-attention">confidentiel</span></h1>
+<p class="doux">Art. 56 à 67 du décret 2014-1039. La commission d'évaluation reste seule responsable : l'application vérifie, compare et trace, mais <b>n'élimine, ne classe définitivement ni n'attribue aucune offre</b>. Toute offre écartée exige un motif écrit. Chaque saisie est journalisée.</p>
+<div class="ligne-actions">
+  <a class="bouton" href="/procedures/{{ p.id }}/rapport-evaluation">Projet de rapport d'évaluation (art. 67)</a>
+  <span class="doux">Critères {{ 'figés depuis la date limite' if figes else 'modifiables jusqu\'à la date limite' }} · indicateur des offres anormalement basses : {{ seuil_oab }} % (paramètre interne ; l'art. 65 ne fixe aucun seuil)</span>
+</div>
+{% if not criteres %}<div class="avert">Aucun critère saisi : reprendre la méthodologie publiée dans le cahier des charges (fiche de la procédure, bloc Évaluation) avant la date limite.</div>{% endif %}
+
+{% for s in synthese %}
+<h2>Lot {{ s.lot }} · {{ s.nb }} offre(s)</h2>
+<div class="carte table-boite"><table>
+<tr><th>Rang financier*</th><th>Soumissionnaire</th><th class="num">Montant lu</th><th class="num">Montant corrigé</th><th>Administratif</th><th>Technique</th><th>Constats financiers</th><th>Décision de la commission</th></tr>
+{% for l in s.offres %}{% set o = l.offre %}
+<tr id="o{{ o.id }}"><td class="num">{{ l.rang_financier or '–' }}</td><td dir="auto"><b>{{ o.soumissionnaire }}</b><div class="doux">{{ o.mode_depot }} · {{ fr(o.date_depot) }}</div></td>
+<td class="num">{{ montant(o.montant_lu) }}</td><td class="num">{{ montant(o.montant_corrige) if o.montant_corrige is not none else 'non saisi' }}</td>
+<td>{% for x in l.administratif if x.gravite %}<div class="{{ 'danger' if x.gravite == 'bloquant' else 'doux' }}">{{ x.piece }} : {{ x.etat }}</div>{% else %}<span class="badge b-ok">pièces vérifiées</span>{% endfor %}</td>
+<td>{{ o.conformite_technique or 'à apprécier' }}{% if l.notes.note_ponderee is not none %}<div>note : <b>{{ l.notes.note_ponderee }}</b> / {{ l.notes.poids }}</div>{% endif %}
+  {% for c in l.notes.non_conformes %}<div class="danger">{{ c }} : non conforme</div>{% endfor %}
+  {% if l.notes.non_evalues %}<div class="doux">{{ l.notes.non_evalues|length }} critère(s) non évalué(s)</div>{% endif %}</td>
+<td>{% for x in l.financier %}<div class="{{ 'avert' if x.gravite else 'doux' }}">{{ x.point }} : {{ x.constat }}</div>{% endfor %}</td>
+<td>{{ o.decision or 'à prendre' }}{% if o.motif_decision %}<div class="doux">{{ o.motif_decision }} ({{ o.decision_par }})</div>{% endif %}</td></tr>
+{% if peut('saisir_passation') %}<tr><td></td><td colspan="7"><details><summary>Saisir l'évaluation de cette offre</summary>
+<form method="post" action="/procedures/{{ p.id }}/evaluation/offre/{{ o.id }}" class="champs">
+  {% set pc = json.loads(o.pieces_admin or '{}') %}
+  {% for code, lib in PIECES %}<div><label>{{ lib }}</label><select name="piece_{{ code }}"><option value=""></option>{% for e in ETATS %}<option value="{{ e }}" {{ 'selected' if pc.get(code) == e }}>{{ e }}</option>{% endfor %}</select></div>{% endfor %}
+  <div><label>Montant corrigé (après vérification des calculs)</label><input type="text" name="montant_corrige" value="{{ '%.3f' % o.montant_corrige if o.montant_corrige is not none else '' }}"></div>
+  <div><label>Conformité technique</label><select name="conformite_technique">{% for v in ['', 'conforme', 'non conforme', 'a verifier'] %}<option value="{{ v }}" {{ 'selected' if (o.conformite_technique or '') == v }}>{{ libelle(v) if v else '(à apprécier)' }}</option>{% endfor %}</select></div>
+  <div class="large"><label>Motif technique</label><input type="text" name="motif_technique" value="{{ o.motif_technique or '' }}"></div>
+  <div><label>Décision de la commission</label><select name="decision">{% for v in ['', 'retenue', 'a examiner', 'ecartee'] %}<option value="{{ v }}" {{ 'selected' if (o.decision or '') == v }}>{{ v or '(à prendre)' }}</option>{% endfor %}</select></div>
+  <div class="large"><label>Motif écrit de la décision (obligatoire si écartée)</label><input type="text" name="motif_decision" value="{{ o.motif_decision or '' }}"></div>
+  <div class="large"><label>Observations et réserves</label><textarea name="observations">{{ o.observations or '' }}</textarea></div>
+  <div><button class="petit">{{ t('Enregistrer') }}</button></div></form>
+  {% if criteres %}<h4>Critères</h4><table>{% for c in criteres %}{% set sx = saisies.get((o.id, c.id)) %}
+  <tr><td>{{ c.libelle }} <span class="doux">({{ c.type }}{{ ', %s %%' % c.ponderation if c.ponderation }})</span></td>
+  <td><form method="post" action="/procedures/{{ p.id }}/evaluation/critere" class="ligne-actions"><input type="hidden" name="offre_id" value="{{ o.id }}"><input type="hidden" name="critere_id" value="{{ c.id }}">
+  {% if c.type == 'note' %}<input type="text" name="valeur" class="champ-note"placeholder="note /100" value="{{ sx.valeur if sx and sx.valeur is not none else '' }}">{% else %}
+  <select name="appreciation">{% for v in ['', 'conforme', 'non conforme'] %}<option value="{{ v }}" {{ 'selected' if sx and sx.appreciation == v }}>{{ v }}</option>{% endfor %}</select>{% endif %}
+  <input type="text" name="observation" placeholder="observation" value="{{ sx.observation if sx else '' }}"><button class="petit">ok</button></form>
+  {% if sx %}<span class="doux">{{ sx.saisi_par }}, {{ sx.saisi_le }}</span>{% endif %}</td></tr>{% endfor %}</table>{% endif %}
+</details></td></tr>{% endif %}
+{% endfor %}
+</table>
+<p class="doux">* Rang selon le montant (corrigé, à défaut lu) parmi les offres non écartées et non déclarées techniquement non conformes. Ce n'est pas une proposition d'attribution : la commission applique la méthodologie du cahier des charges.</p>
+{% if s.moins_disante %}<p>Offre la moins disante à ce stade : <b>{{ s.moins_disante.offre.soumissionnaire }}</b> ({{ montant(s.moins_disante.montant) }}).</p>{% endif %}
+</div>
+{% else %}<p class="doux">Aucune offre saisie (fiche de la procédure, bloc Offres).</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Cohérence du référentiel</h1>
+<p class="doux">Contradictions entre notes internes, règles, seuils et sources. L'application expose les sources en présence et demande une validation humaine ; elle ne tranche pas. Une note interne contraire à un texte supérieur est bloquée et ne peut pas être appliquée.</p>
+<div class="carte table-boite"><table><tr><th>Gravité</th><th>Type</th><th>Objet</th><th>Détail</th></tr>
+{% for c in contradictions %}<tr><td><span class="badge {{ 'b-depassee' if c.gravite == 'bloquant' else 'b-attention' }}">{{ c.gravite }}</span></td>
+<td>{{ c.type }}</td><td>{% if c.lien %}<a href="{{ c.lien }}">{{ c.objet }}</a>{% else %}{{ c.objet }}{% endif %}</td><td>{{ c.detail }}</td></tr>
+{% else %}<tr><td colspan="4" class="doux">Aucune contradiction détectée.</td></tr>{% endfor %}</table></div>
+
+<h2 id="version">Version d'un article à la date des faits</h2>
+<div class="carte">
+<form method="get" class="filtres"><div><label>Article du décret 2014-1039</label><input type="text" name="article" value="{{ article }}" placeholder="53"></div>
+<div><label>Date des faits</label><input type="date" name="date" value="{{ date }}"></div><div><button>Chercher</button></div></form>
+{% if version %}<p><b>{{ version.conclusion }}</b></p>
+{% for v in version.versions %}<div class="carte"><b>{{ v.source }}</b> · du {{ fr(v.date_debut) }} au {{ fr(v.date_fin) or "aujourd'hui" }}
+  {% if v.applicable %}<span class="badge b-respectee">applicable à cette date</span>{% else %}<span class="badge">non applicable à cette date</span>{% endif %}
+  <span class="badge b-non_validee">{{ v.statut }}</span><p>{{ v.resume }}</p>{% if v.extrait %}<div class="passage">{{ v.extrait }}</div>{% endif %}
+  <p class="doux"><a href="/referentiel/{{ v.document_id }}">document</a></p></div>{% endfor %}{% endif %}
+<h3>Modifications enregistrées</h3>
+<table><tr><th>Article</th><th>Paragraphe</th><th>Du</th><th>Au</th><th>Source</th></tr>
+{% for v in versions %}<tr><td>{{ v.article }}</td><td>{{ v.paragraphe }}</td><td>{{ fr(v.date_debut) }}</td><td>{{ fr(v.date_fin) }}</td><td class="doux">{{ v.source }}</td></tr>{% endfor %}</table>
+<p class="doux">Seules les modifications vérifiées sur le JORT sont enregistrées (décret 2018-416 : art. 53 et 77).</p>
+</div>
+{% endblock %}

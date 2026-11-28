@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs %}
+{% block contenu %}
+<h1>{{ t('Parcours par type de procedure') }}</h1>
+<p class="doux">Étapes contrôlées pour chaque type de procédure. Les étapes réglementaires viennent du décret 2014-1039. Les étapes se créent et se modifient ici, sans développement, par l'administrateur juridique.</p>
+{% for type_, lib in [('appel_offres', "Appel d'offres"), ('simplifiee', 'Procédure simplifiée (art. 50 et 51)'), ('consultation', 'Consultation (art. 5)')] %}
+<h2>{{ lib }}</h2>
+<div class="carte table-boite"><table><tr><th>Code</th><th>#</th><th>Étape</th><th>Catégorie</th><th>Source</th><th>Pièce</th><th>Contrôle auto</th><th>Statut</th><th></th></tr>
+{% for e in etapes if e.type_procedure == type_ %}<tr id="{{ e.code }}"><td>{{ e.code }}</td><td>{{ e.ordre }}</td><td>{{ epure(e.libelle) }}</td><td>{{ e.categorie }}</td>
+<td class="doux">{{ epure(e.source) }} {{ epure(e.article) }}</td><td class="doux">{{ e.piece }}</td><td class="doux">{{ e.controle }}</td>
+<td>{% if e.statut == 'validee' %}<span class="badge b-validee">validée</span>{% endif %}{% if not e.actif %} <span class="badge b-inactive">inactive</span>{% endif %}</td>
+<td>{% if peut('valider_regles') %}<details><summary>modifier</summary><form method="post" class="champs">{{ champs(F_ETAPE, e, t) }}
+  <div><label><input type="checkbox" name="valider" value="1"> valider</label></div><div><button class="petit">{{ t('Enregistrer') }}</button></div></form></details>{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% endfor %}
+{% if peut('valider_regles') %}<details class="carte"><summary>Ajouter une étape (par exemple tirée du manuel AFI)</summary>
+<form method="post" class="champs">{{ champs(F_ETAPE, {'actif': 1, 'categorie': 'interne', 'type_procedure': 'simplifiee'}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+<p class="doux">Le manuel de procédures numériques (texte imprimable) est dans <code>MANUEL_PROCEDURES.md</code> à la racine du projet.</p>
+{% endblock %}

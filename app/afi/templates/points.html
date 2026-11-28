@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Points à confirmer par l'AFI</h1>
+<p class="doux">Registre des informations, documents et décisions attendus. Chaque point a un responsable et un état ; la réponse et la pièce sont tracées. Tant qu'un point est ouvert, la fonction concernée reste en paramétrage provisoire.</p>
+<div class="carte table-boite"><table><tr><th>Code</th><th>Sujet</th><th>Question</th><th>Incidence</th><th>Responsable</th><th>État</th><th></th></tr>
+{% for x in points %}<tr id="{{ x.code }}"><td>{{ x.code }}</td><td><b>{{ x.sujet }}</b></td><td>{{ x.question }}</td><td class="doux">{{ x.impact }}</td><td>{{ x.responsable }}</td>
+<td><span class="badge {{ 'b-respectee' if x.etat == 'resolu' else ('b-attention' if x.etat == 'en cours' else 'b-non_validee') }}">{{ x.etat }}</span>
+{% if x.reponse %}<div class="doux">{{ x.reponse }} {{ x.piece }} ({{ x.traite_par }}, {{ fr(x.traite_le) }})</div>{% endif %}</td>
+<td><details><summary>traiter</summary><form method="post" action="/points/{{ x.code }}" class="champs">
+<div><label>État</label><select name="etat">{% for e in ['ouvert', 'en cours', 'resolu', 'sans objet'] %}<option {{ 'selected' if x.etat == e }}>{{ e }}</option>{% endfor %}</select></div>
+<div class="large"><label>Réponse</label><textarea name="reponse">{{ x.reponse }}</textarea></div><div><label>Pièce (référence)</label><input type="text" name="piece" value="{{ x.piece }}"></div>
+<div><button class="petit">{{ t('Enregistrer') }}</button></div></form></details></td></tr>{% endfor %}
+</table></div>
+{% endblock %}

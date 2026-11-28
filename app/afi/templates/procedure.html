@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% from "macros.html" import champs, etat, table_echeances %}
+{% from "macros.html" import bloc_pieces with context %}
+{% block contenu %}
+<p class="fil-ariane"><a href="/procedures">← {{ t('Procedures') }}</a></p>
+<h1>{{ p.reference or '(sans référence)' }} · <span dir="auto">{{ p.objet }}</span></h1>
+<div class="ligne-actions">
+  {{ etat(STATUTS[statut]) }}
+  <span class="badge">{{ libelle(NATURES.get(p.nature, p.nature or 'nature non renseignée')) }}</span>
+  <span class="badge">{{ {'appel_offres': "Appel d'offres", 'simplifiee': 'Procédure simplifiée', 'consultation': 'Consultation'}.get(p.type_procedure, p.type_procedure or 'type non renseigné') }}</span>
+  {% if p.forme %}<span class="badge">{{ {'cadre': 'marché-cadre'}.get(p.forme, p.forme) }}</span>{% endif %}
+  {% if p.non_programme %}<span class="badge b-attention">non programmée au plan</span>{% endif %}
+</div>
+
+{% set actives = echeances|selectattr('actif')|list %}
+{% set en_retard = actives|selectattr('etat', 'in', ['escalade', 'depassee', "aujourd'hui"])|sort(attribute='echeance')|list %}
+{% set a_venir = actives|selectattr('etat', 'in', ['imminente', 'a venir'])|sort(attribute='echeance')|list %}
+{% set prochaine = (en_retard + a_venir)|first if (en_retard + a_venir) else none %}
+<div class="resume-proc">
+  {% if prochaine %}
+  <a class="chiffre resume-principal ton-{{ 'danger' if prochaine.etat in ('escalade', 'depassee') else ('attention' if prochaine.etat in ("aujourd'hui", 'imminente') else 'info') }}" href="#echeances">
+    <span class="chiffre-lib">{{ t('Prochaine echeance') }}</span>
+    <span class="resume-titre">{{ libelle(prochaine.libelle) }}</span>
+    <span class="chiffre-valeur nombre">{{ fr(prochaine.echeance) }}</span>
+    <span class="resume-note">{% if prochaine.etat in ('escalade', 'depassee') %}dépassée de {{ prochaine.jours }} jour(s){% elif prochaine.etat == "aujourd'hui" %}aujourd'hui{% else %}dans {{ prochaine.jours }} jour(s){% endif %}{% if en_retard|length > 1 %} · {{ en_retard|length - 1 }} autre(s) en retard{% endif %}{% if prochaine.code in ('VAL_FIN', 'VAL_RAPPEL45') and not validite[1] %} · selon la validité par défaut{% endif %}</span>
+  </a>
+  {% else %}
+  <div class="chiffre resume-principal ton-ok"><span class="chiffre-lib">{{ t('Prochaine echeance') }}</span>
+    <span class="resume-titre">Aucune échéance en cours</span><span class="resume-note">Toutes les échéances calculées sont tenues ou passées.</span></div>
+  {% endif %}
+  <div class="resume-dates" aria-label="{{ t('Dates cles') }}">
+    {% for lib, v in [('Inscription au plan', p.date_plan), ('Insertion TUNEPS', p.date_insertion_tuneps), ('Ouverture des offres', p.date_ouverture), ('Envoi pour évaluation', p.date_envoi_evaluation), ("Rapport d'évaluation", p.date_rapport_evaluation)] %}
+    <div class="resume-date{{ '' if v else ' vide' }}"><span>{{ lib }}</span><b class="nombre">{{ fr(v) if v else '—' }}</b></div>
+    {% endfor %}
+    <div class="resume-date" title="Art. 54 : 60 jours si le cahier des charges ne prévoit rien, 120 au plus"><span>Validité des offres</span><b class="nombre">{{ validite[0] }} jours</b>
+      <small>{{ 'cahier des charges' if validite[1] else 'valeur par défaut' }}</small></div>
+  </div>
+</div>
+
+{% for x in ecarts %}<div class="avert">{{ x }}</div>{% endfor %}
+
+<nav class="onglets no-print" aria-label="Sections de la fiche">
+  <a href="#echeances">{{ t('Echeances') }}</a><a href="#organes">Organes et seuil</a><a href="#lots">{{ t('Lots') }}</a><a href="#evenements">{{ t('Evenements') }}</a>
+  <a href="#evaluation">Évaluation</a><a href="#documents">{{ t('Documents') }}</a><a href="#pieces">Pièces jointes</a>
+  <a class="onglet-action" href="/procedures/{{ p.id }}/controle">{{ t('Controle du dossier') }} →</a>
+</nav>
+<p class="doux petit-texte">{% if p.source %}Origine : {{ p.source|replace('as .xlsx', 'fichier de suivi des appels d’offres')|replace('- version 1.1.xlsx', 'fichier de suivi des appels d’offres') }}{% endif %}{% if plan %} · ligne n° {{ plan.numero }} du plan annuel ({{ plan.estimation_kdt }} kDT, annonce prévue {{ plan.d_annonce }}){% endif %}{% if p.progression %} · <span dir="auto">{{ p.progression|replace('
+', ' ') }}</span>{% endif %}</p>
+
+<h2 id="echeances">{{ t('Echeances') }}</h2>
+{{ table_echeances(echeances, fr, CATEGORIES) }}
+
+<div class="grille2" id="organes">
+  <div class="carte">
+    <h3>{{ t('Organes competents') }}</h3>
+    <table>{% for o in organes %}<tr><td><b>{{ phrase(o.organe) }}</b><div class="doux">{{ phrase(o.role) }}</div></td><td class="doux">{{ epure(o.fondement) }}</td></tr>{% endfor %}</table>
+    <p class="doux">Montant de référence : {{ montant(montant_ref) if montant_ref else "estimation non renseignée" }}.</p>
+  </div>
+  <div class="carte">
+    <h3>Contrôle du seuil</h3>
+    {% if seuil and seuil.ok %}<p><b>{{ phrase(seuil.conclusion) }}</b></p><ul class="etapes">{% for s in seuil.etapes %}<li>{{ phrase(s) }}</li>{% endfor %}</ul>
+      <p class="doux">{{ epure(seuil.source) }}</p>
+      {% if p.type_procedure and seuil.procedure != p.type_procedure and not (p.type_procedure == 'appel_offres' and seuil.procedure == 'simplifiee') %}
+        <div class="danger">Type de procédure saisi ({{ p.type_procedure }}) différent de celui qu’imposent les seuils ({{ seuil.procedure }}).</div>{% endif %}
+    {% else %}<p class="doux">{{ epure(seuil.conclusion) if seuil else 'Nature non renseignée.' }}</p>{% endif %}
+  </div>
+</div>
+
+<h2 id="lots">{{ t('Lots') }}</h2>
+<div class="carte table-boite"><table>
+<tr><th>Lot</th><th>Intitulé</th><th>{{ t('Titulaire') }}</th><th class="num">Montant TTC</th><th>Commission</th><th>Signature</th><th>Enregistrement</th><th></th></tr>
+{% for l in lots %}
+<tr><td>{{ l.numero }}</td><td dir="auto">{{ l.intitule }}</td><td dir="auto">{% if l.infructueux %}<span class="badge b-infructueux">infructueux</span>{% else %}{{ l.titulaire }}{% endif %}</td>
+<td class="num">{{ montant(l.montant_ttc) if l.montant_ttc else '' }}</td><td class="doux">{{ fr(l.date_soumission_commission) }} {{ l.avis_commission or '' }}</td>
+<td class="num">{{ fr(l.date_signature) }}</td><td class="num">{{ fr(l.date_enregistrement) }}</td>
+<td>{% if peut('saisir_passation') %}<details><summary>modifier</summary>
+  <form method="post" action="/procedures/{{ p.id }}/lots" class="champs"><input type="hidden" name="id" value="{{ l.id }}">{{ champs(F_LOT, l, t) }}<div><button class="petit">{{ t('Enregistrer') }}</button></div></form>
+  <form method="post" action="/supprimer/lots/{{ l.id }}"><input type="hidden" name="retour" value="/procedures/{{ p.id }}#lots"><button class="petit danger-b">{{ t('Supprimer') }}</button></form></details>{% endif %}
+  {% if peut('saisir_execution') and l.titulaire and not l.infructueux %}
+    <form method="post" action="/procedures/{{ p.id }}/marche"><input type="hidden" name="lot_id" value="{{ l.id }}"><button class="petit second">créer la fiche marché</button></form>{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% if peut('saisir_passation') %}<details><summary>{{ t('Ajouter') }} un lot</summary><form method="post" action="/procedures/{{ p.id }}/lots" class="champs">{{ champs(F_LOT, {'numero': lots|length + 1}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+</div>
+{% if marches %}<p>Fiches marché : {% for m in marches %}<a href="/marches/{{ m.id }}">{{ m.reference }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+
+<h2 id="evenements">{{ t('Evenements') }} <span class="doux">(publicité, questions, ouverture, commissions)</span></h2>
+<div class="carte table-boite"><table>
+<tr><th>{{ t('Date') }}</th><th>Événement</th><th>Date limite</th><th>Pièce</th><th>Commentaire</th><th>Saisi par</th><th></th></tr>
+{% for e in evenements %}<tr><td class="num">{{ fr(e.date) }}</td><td>{{ e.type }}</td><td class="num">{{ fr(e.date_limite) if e.date_limite else '' }}</td><td>{{ e.piece }}</td><td dir="auto">{{ e.commentaire }}</td><td class="doux">{{ e.saisi_par }} · {{ e.saisi_le[:16] }}</td>
+<td>{% if peut('saisir_passation') %}<form method="post" action="/supprimer/evenements/{{ e.id }}"><input type="hidden" name="retour" value="/procedures/{{ p.id }}#evenements"><button class="petit second">×</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="doux">Aucun événement saisi.</td></tr>{% endfor %}
+</table>
+{% if peut('saisir_passation') %}<details><summary>{{ t('Ajouter') }} un événement</summary><form method="post" action="/procedures/{{ p.id }}/evenements" class="champs">{{ champs(F_EVT, {}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form>
+<p class="doux">« dossier déclaré complet » renseigne la date de complétude qui déclenche le délai d'avis de 20 jours (art. 72). Pour une demande de pièces manquantes, une question d'un soumissionnaire ou des réserves de la commission, saisissez la date limite fixée : l'échéance est alors suivie et soldée par la réception des pièces, la réponse ou la levée des réserves.</p></details>{% endif %}
+</div>
+
+<h2 id="evaluation">Évaluation des offres <span class="doux">(la commission reste seule responsable)</span></h2>
+<p class="ligne-actions"><a class="bouton" href="/procedures/{{ p.id }}/verifier-offre">Vérifier une offre reçue</a>
+{% if peut('voir_confidentiel') %}<a class="bouton second" href="/procedures/{{ p.id }}/evaluation">Évaluation assistée : vérifications, comparatif, projet de rapport</a>{% endif %}</p>
+<div class="grille2">
+<div class="carte">
+  <h3>Critères annoncés dans le cahier des charges</h3>
+  <table>{% for c in criteres %}<tr><td>{{ c.libelle }}</td><td>{{ c.type }}</td><td class="num">{{ c.ponderation or '' }}</td><td class="doux">{{ c.cree_par }} {{ c.cree_le[:10] }}</td></tr>
+  {% else %}<tr><td class="doux">Aucun critère saisi.</td></tr>{% endfor %}</table>
+  {% if criteres_figes %}<p class="avert">Date limite de réception passée : aucun critère, sous-critère, pondération ou seuil ne peut plus être ajouté.</p>
+  {% elif peut('saisir_passation') %}<details><summary>{{ t('Ajouter') }} un critère</summary><form method="post" action="/procedures/{{ p.id }}/criteres" class="champs">{{ champs(F_CRITERE, {}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+</div>
+<div class="carte">
+  <h3>Offres <span class="badge b-attention">confidentiel</span></h3>
+  {% if offres is none %}<p class="doux">Votre rôle ne permet pas de consulter les offres.</p>
+  {% else %}
+  <div class="table-boite"><table><tr><th>Soumissionnaire</th><th>Lot</th><th class="num">Lu</th><th class="num">Corrigé</th><th>Contrôles</th></tr>
+  {% set montants = offres|selectattr('montant_corrige')|map(attribute='montant_corrige')|list + offres|rejectattr('montant_corrige')|selectattr('montant_lu')|map(attribute='montant_lu')|list %}
+  {% set moyenne = (montants|sum / montants|length) if montants else 0 %}
+  {% for o in offres %}{% set m = o.montant_corrige or o.montant_lu %}
+  <tr><td dir="auto">{{ o.soumissionnaire }}</td><td>{{ o.lot_numero }}</td><td class="num">{{ montant(o.montant_lu) }}</td><td class="num">{{ montant(o.montant_corrige) if o.montant_corrige else '' }}</td>
+  <td>{% if o.montant_corrige and o.montant_lu and (o.montant_corrige - o.montant_lu)|abs > 0.001 %}<span class="badge b-attention">écart de calcul {{ montant(o.montant_corrige - o.montant_lu) }}</span>{% endif %}
+      {% if m and moyenne and m < 0.8 * moyenne %}<span class="badge b-attention">offre potentiellement anormalement basse ({{ ((1 - m / moyenne) * 100)|round(1) }} % sous la moyenne)</span>{% endif %}
+      {% if o.pieces_manquantes %}<span class="badge b-attention">pièces manquantes : {{ o.pieces_manquantes }}</span>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="doux">Aucune offre saisie. Les offres ne figurent pas dans le fichier Excel de suivi : elles sont à saisir depuis le PV d'ouverture (TUNEPS) par le service des marchés ou la commission.</td></tr>{% endfor %}</table></div>
+  <p class="doux">Moyenne des offres ouvertes : {{ montant(moyenne) if moyenne else '—' }} (base de compétence de la commission de contrôle pour le rapport, art. 164). Les signalements ne valent pas élimination.</p>
+  {% if peut('saisir_passation') %}<details><summary>{{ t('Ajouter') }} une offre</summary><form method="post" action="/procedures/{{ p.id }}/offres" class="champs">{{ champs(F_OFFRE, {'lot_numero': 1}, t) }}<div><button>{{ t('Ajouter') }}</button></div></form></details>{% endif %}
+  {% endif %}
+</div>
+</div>
+
+<h2 id="documents">{{ t('Documents') }} <span class="doux">(modèles pré-remplis à partir de la fiche)</span></h2>
+<div class="carte ligne-actions">
+  {% for k, v in modeles.items() if k not in MODELES_MARCHE %}
+  <span>{{ v[1] if langue == 'ar' else v[0] }} : <a href="/documents/{{ k }}?procedure_id={{ p.id }}&langue=ar">عربي</a> · <a href="/documents/{{ k }}?procedure_id={{ p.id }}&langue=fr">FR</a></span>
+  {% endfor %}
+</div>
+
+{{ bloc_pieces('procedure', p.id, '/procedures/%d#pieces' % p.id) }}
+
+{% if peut('saisir_passation') %}
+<h2>Modifier la procédure</h2>
+<details class="carte"><summary>Ouvrir le formulaire</summary>
+<form method="post" action="/procedures/{{ p.id }}" class="champs">
+  {{ champs(F_PROCEDURE, p, t) }}
+  <div class="large"><label>Ligne du plan rattachée</label><select name="plan_ligne_id"><option value="">(aucune)</option>
+    {% for l in plans %}<option value="{{ l.id }}" {{ 'selected' if p.plan_ligne_id == l.id }}>n° {{ l.numero }} · {{ l.objet[:90] }}</option>{% endfor %}</select></div>
+  <div class="large"><label>Motif si une date déclencheuse change (historique des échéances)</label><input type="text" name="motif"></div>
+  <div class="large"><button>{{ t('Enregistrer') }}</button></div>
+</form></details>
+{% endif %}
+{% endblock %}

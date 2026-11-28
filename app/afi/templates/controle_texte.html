@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "macros.html" import constats %}
+{% block contenu %}
+<p class="doux"><a href="/procedures/{{ p.id }}/controle">← Contrôle du dossier</a></p>
+<h1>Contrôle des mentions et clauses</h1>
+<p class="doux">Texte saisi pour {{ p.reference or p.objet[:60] }}. Repérage par mots-clés en français et en arabe : une mention « non repérée » peut figurer sous une autre formulation ou dans une autre pièce.</p>
+<div class="carte">{{ constats(clauses) }}</div>
+{% endblock %}

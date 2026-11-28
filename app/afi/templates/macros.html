@@ -1,0 +1,86 @@
+{% macro champs(spec, v, t) -%}
+{% for f in spec %}
+  {% set nom, lib, type = f[0], f[1], f[2] %}
+  {% set val = v.get(nom) if v else None %}
+  <div class="{{ 'large' if type == 'textarea' }}">
+    {% if type == 'check' %}
+      <label><input type="checkbox" name="{{ nom }}" value="1" {{ 'checked' if val }}> {{ t(lib) }}</label>
+    {% else %}
+      <label for="c_{{ nom }}">{{ t(lib) }}</label>
+      {% if type == 'textarea' %}
+        <textarea id="c_{{ nom }}" name="{{ nom }}">{{ val or '' }}</textarea>
+      {% elif type == 'select' %}
+        <select id="c_{{ nom }}" name="{{ nom }}">
+          <option value=""></option>
+          {% for o in f[3] %}<option value="{{ o[0] }}" {{ 'selected' if (val or '') == o[0] }}>{{ t(o[1]) }}</option>{% endfor %}
+        </select>
+      {% elif type == 'date' %}
+        <input id="c_{{ nom }}" type="date" name="{{ nom }}" value="{{ (val or '')[:10] }}">
+      {% elif type == 'datetime' %}
+        <input id="c_{{ nom }}" type="datetime-local" name="{{ nom }}" value="{{ (val or '')[:16] }}">
+      {% elif type == 'number' %}
+        <input id="c_{{ nom }}" type="text" inputmode="decimal" name="{{ nom }}" value="{{ '' if val is none else ('%g' % val if val is number else val) }}">
+      {% else %}
+        <input id="c_{{ nom }}" type="text" name="{{ nom }}" value="{{ val or '' }}">
+      {% endif %}
+    {% endif %}
+  </div>
+{% endfor %}
+{%- endmacro %}
+
+{% macro bloc_pieces(objet, oid, retour) -%}
+{% set conf = peut('voir_confidentiel') %}
+<div class="carte" id="pieces">
+<h3>Pièces jointes <span class="doux">(chiffrées ; confidentielles visibles par les seuls rôles habilités)</span></h3>
+<div class="table-boite"><table><tr><th>Pièce</th><th>Type</th><th>Taille</th><th>Déposée</th><th>Empreinte</th><th></th></tr>
+{% for x in liste_pieces(objet, oid, conf) %}<tr>
+<td>{% if x.masquee %}<span class="doux">{{ x.nom }}</span>{% else %}<a href="/pieces/{{ x.id }}">{{ x.nom }}</a>{% endif %}
+  {% if x.confidentiel %}<span class="badge b-attention">confidentielle</span>{% endif %}<div class="doux">{{ x.notes }}</div></td>
+<td>{{ libelle(dict(TYPES_PIECES).get(x.type_piece, x.type_piece)) }}</td><td class="num">{{ (x.taille / 1024)|round(1) }} Ko</td>
+<td class="doux">{{ x.depose_par }}, {{ fr(x.depose_le) }}</td><td class="doux" title="{{ x.sha256 }}">{{ x.sha256[:12] }}…</td>
+<td>{% if not x.masquee and (x.depose_par == u.login or peut('saisir_passation')) %}<form method="post" action="/piece-supprimer/{{ x.id }}">
+  <input type="hidden" name="retour" value="{{ retour }}"><button class="petit second">retirer</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="doux">Aucune pièce.</td></tr>{% endfor %}</table></div>
+{% if peut('saisir_passation') or peut('saisir_execution') or peut('saisir_finance') or peut('gerer_referentiel') %}
+<form method="post" action="/pieces/{{ objet }}/{{ oid }}" enctype="multipart/form-data" class="champs">
+  <input type="hidden" name="retour" value="{{ retour }}">
+  <div><label>Fichier (25 Mo maximum)</label><input type="file" name="fichier"></div>
+  <div><label>Type de pièce</label><select name="type_piece">{% for k, v in TYPES_PIECES %}<option value="{{ k }}">{{ libelle(v) }}</option>{% endfor %}</select></div>
+  <div><label>Note</label><input type="text" name="notes"></div>
+  {% if conf %}<div><label><input type="checkbox" name="confidentiel" value="1"> confidentielle</label></div>{% endif %}
+  <div><button class="petit">Déposer</button></div>
+</form>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro constats(liste) -%}
+<div class="table-boite"><table><tr><th>Point contrôlé</th><th>État</th><th>Source</th><th>Détail</th></tr>
+{% for c in liste %}<tr><td>{{ c.point }}</td>
+<td><span class="badge {{ {'conforme': 'b-respectee', 'presente': 'b-respectee', 'anomalie': 'b-depassee', 'absente ou non reperee': 'b-attention', 'a verifier': 'b-attention'}.get(c.etat, '') }}">{{ libelle(c.etat) }}</span></td>
+<td class="doux">{{ epure(c.source) }}</td><td>{{ epure(c.detail) }}{% if c.extrait %}<details><summary>extrait</summary><div class="passage" dir="auto">{{ c.extrait }}</div></details>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="doux">Aucun constat.</td></tr>{% endfor %}</table></div>
+{%- endmacro %}
+
+{% macro etat(e) -%}
+<span class="badge b-{{ e|replace(' ', '_')|replace("'", '') }}">{{ libelle(e) }}</span>
+{%- endmacro %}
+
+{% macro table_echeances(echeances, fr, CATEGORIES, avec_objet=False) -%}
+<div class="table-boite"><table>
+<tr>{% if avec_objet %}<th>Objet</th>{% endif %}<th>Règle</th><th>Source</th><th>Départ</th><th>Échéance</th><th>Fait le</th><th>État</th><th>Calcul</th></tr>
+{% for e in echeances if e.actif %}
+<tr>
+  {% if avec_objet %}<td><a href="{{ e.lien }}">{{ e.titre }}</a><div class="doux">{{ e.responsable }}</div></td>{% endif %}
+  <td>{{ libelle(e.libelle) }}<div class="doux petit-texte">{{ libelle(CATEGORIES.get(e.categorie, e.categorie)) }}</div></td>
+  <td class="doux">{{ epure(e.source) }}{% if e.article %} · {{ epure(e.article) }}{% endif %}</td>
+  <td class="num">{{ fr(e.depart) }}</td>
+  <td class="num"><b>{{ fr(e.echeance) }}</b></td>
+  <td class="num">{{ fr(e.fait) }}</td>
+  <td>{{ etat(e.etat) }}{% if e.jours is not none and e.etat not in ('a venir', 'respectee', 'sans objet') %} <span class="doux nowrap">{{ e.jours }} j</span>{% endif %}</td>
+  <td><details><summary>détail</summary><ul class="etapes">{% for s in e.etapes %}<li>{{ phrase(s) }}</li>{% endfor %}</ul>
+      {% if e.note %}<div class="avert">{{ e.note }}</div>{% endif %}</details></td>
+</tr>
+{% else %}<tr><td colspan="8" class="doux">Aucune échéance calculable (dates déclencheuses manquantes).</td></tr>
+{% endfor %}
+</table></div>
+{%- endmacro %}
